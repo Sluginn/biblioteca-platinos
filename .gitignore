@@ -1,0 +1,4 @@
+programa/config.json
+programa/estado.json
+__pycache__/
+*.tmp

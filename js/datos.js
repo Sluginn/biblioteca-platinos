@@ -1,0 +1,202 @@
+// Datos: cargarlos, combinarlos con lo que se edita y hacer las cuentas.
+//
+//   datos/juegos.json      los juegos y sus objetivos
+//   datos/progreso.json    lo conseguido: { "id-juego": { "id-objetivo": "2026-12-24" } }
+//   datos/partidas.json    horas jugadas y uso de cada personaje; lo escribe programa/actualizar.py
+//   datos/personajes.json  { "id": [nombre, elemento, variantes con imagen propia] }
+//
+// Con el programa abierto en el PC, lo que se edita se guarda solo en esos archivos.
+// Sin él, se queda en este navegador (localStorage) hasta que se copia a mano.
+
+const CLAVE = "biblioteca-platinos";
+
+let juegosPublicados = [];
+let progresoPublicado = {};
+let partidas = {};
+let personajes = {};
+let conPrograma = false; // true si la web la sirve programa/actualizar.py
+let cambios = { progreso: {}, juegos: [] }; // en progreso, null = objetivo desmarcado
+
+// ---------- Cargar ----------
+
+async function cargar(ruta) {
+  const respuesta = await fetch(ruta, { cache: "no-cache" });
+  if (!respuesta.ok) throw new Error(`${ruta}: error ${respuesta.status}`);
+  return respuesta.json();
+}
+
+async function cargarDatos() {
+  [juegosPublicados, progresoPublicado, partidas] = await Promise.all(
+    ["datos/juegos.json", "datos/progreso.json", "datos/partidas.json"].map(cargar));
+}
+
+async function buscarPrograma() {
+  if (location.hostname !== "localhost") return false;
+  try {
+    return (await cargar("estado")).programa === true;
+  } catch {
+    return false;
+  }
+}
+
+// ---------- Juegos ----------
+
+function todosLosJuegos() {
+  // Si un juego añadido ya se ha publicado, manda el publicado.
+  const ids = new Set(juegosPublicados.map((juego) => juego.id));
+  return [...juegosPublicados, ...cambios.juegos.filter((juego) => !ids.has(juego.id))];
+}
+
+// Cada saga es una pestaña. Los juegos sueltos van juntos en la última.
+const SUELTOS = "Otros juegos";
+const sagaDe = (juego) => juego.saga || SUELTOS;
+const todasLasSagas = () => [...new Set(todosLosJuegos().map(sagaDe))].sort((a, b) => (a === SUELTOS) - (b === SUELTOS));
+
+// El juego elegido va en la dirección (#skylanders-giants), así se puede enlazar.
+// Si no hay ninguno, sale el último que se ha jugado.
+function juegoElegido() {
+  const juegos = todosLosJuegos();
+  const buscar = (id) => juegos.find((juego) => juego.id === id);
+  return buscar(location.hash.slice(1)) ?? buscar(partidas.ultimo) ?? juegos[0];
+}
+
+// ---------- Progreso ----------
+
+function fechaDe(juego, objetivo) {
+  const editado = cambios.progreso[juego.id]?.[objetivo.id];
+  return editado !== undefined ? editado : progresoPublicado[juego.id]?.[objetivo.id];
+}
+
+// Los objetivos que ya no se pueden conseguir ("noDisponible") no cuentan para el 100 %.
+const disponibles = (juego) => juego.objetivos.filter((objetivo) => !objetivo.noDisponible);
+
+// Ids de los objetivos conseguidos. Además de los marcados, cuentan:
+// - los incluidos en otro: terminar la historia incluye todos sus capítulos;
+// - el platino, cuando están todos los demás.
+function conseguidos(juego) {
+  const hechos = new Set();
+  const porId = new Map(juego.objetivos.map((objetivo) => [objetivo.id, objetivo]));
+  const anadir = (id) => {
+    if (hechos.has(id)) return;
+    hechos.add(id);
+    porId.get(id)?.incluye?.forEach(anadir);
+  };
+  juego.objetivos.filter((objetivo) => fechaDe(juego, objetivo)).forEach((objetivo) => anadir(objetivo.id));
+
+  const platino = juego.objetivos.find((objetivo) => objetivo.grado === "platino");
+  if (platino && disponibles(juego).every((otro) => otro === platino || hechos.has(otro.id))) hechos.add(platino.id);
+  return hechos;
+}
+
+// Se redondea hacia abajo para no enseñar 100 % si falta algo.
+const porciento = (parte, total) => (total ? Math.floor((parte / total) * 100) : 0);
+
+function calcular(juego) {
+  const ids = conseguidos(juego);
+  const total = disponibles(juego).length;
+  const hechos = disponibles(juego).filter((objetivo) => ids.has(objetivo.id)).length;
+  return { total, hechos, porcentaje: porciento(hechos, total) };
+}
+
+// ---------- Cambios ----------
+
+function hoy() {
+  const f = new Date();
+  const dos = (n) => String(n).padStart(2, "0");
+  return `${f.getFullYear()}-${dos(f.getMonth() + 1)}-${dos(f.getDate())}`;
+}
+
+function marcar(juego, idObjetivo, marcado) {
+  const publicado = progresoPublicado[juego.id]?.[idObjetivo];
+  const delJuego = (cambios.progreso[juego.id] ??= {});
+  if (marcado === Boolean(publicado)) delete delJuego[idObjetivo]; // vuelve a estar como en la web
+  else delJuego[idObjetivo] = marcado ? hoy() : null;
+  if (!Object.keys(delJuego).length) delete cambios.progreso[juego.id];
+}
+
+// "El Señor de los Anillos" -> "el-senor-de-los-anillos". Si ya existe, le añade un número.
+function crearId(texto, usados) {
+  const base = texto.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "sin-nombre";
+  let id = base;
+  for (let n = 2; usados.has(id); n++) id = `${base}-${n}`;
+  usados.add(id);
+  return id;
+}
+
+// Devuelve el juego nuevo, o un texto con lo que falla.
+function anadirJuego(datos) {
+  const nombre = datos.nombre.trim();
+  const lineas = datos.objetivos.split("\n").map((linea) => linea.trim()).filter(Boolean);
+  if (!nombre || !lineas.length) return "Escribe un nombre y al menos un objetivo.";
+
+  const juegos = todosLosJuegos();
+  if (juegos.some((juego) => juego.nombre.toLowerCase() === nombre.toLowerCase())) return "Ese juego ya está en la biblioteca.";
+
+  const usados = new Set();
+  const juego = {
+    id: crearId(nombre, new Set(juegos.map((otro) => otro.id))),
+    nombre,
+    saga: datos.saga.trim() || undefined,
+    anio: Number(datos.anio) || null,
+    color: datos.color,
+    horas: Number(datos.horas) || null,
+    objetivos: lineas.map((linea) => ({ id: crearId(linea, usados), nombre: linea })),
+  };
+  cambios.juegos.push(juego);
+  return juego;
+}
+
+function contarCambios() {
+  const marcas = Object.values(cambios.progreso).reduce((suma, juego) => suma + Object.keys(juego).length, 0);
+  return marcas + cambios.juegos.length;
+}
+
+function olvidarCambios() {
+  cambios = { progreso: {}, juegos: [] };
+  guardarEnNavegador();
+}
+
+// Une lo publicado con los cambios: es el contenido nuevo de cada archivo.
+function archivosNuevos() {
+  const progreso = structuredClone(progresoPublicado);
+  for (const [idJuego, marcas] of Object.entries(cambios.progreso)) {
+    progreso[idJuego] ??= {};
+    for (const [idObjetivo, fecha] of Object.entries(marcas)) {
+      if (fecha) progreso[idJuego][idObjetivo] = fecha;
+      else delete progreso[idJuego][idObjetivo];
+    }
+  }
+  const archivos = [];
+  if (Object.keys(cambios.progreso).length) archivos.push(["datos/progreso.json", progreso]);
+  if (cambios.juegos.length) archivos.push(["datos/juegos.json", todosLosJuegos()]);
+  return archivos;
+}
+
+// ---------- Guardar ----------
+
+function guardarEnNavegador() {
+  try {
+    localStorage.setItem(CLAVE, JSON.stringify(cambios));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function leerDelNavegador() {
+  try {
+    const guardado = JSON.parse(localStorage.getItem(CLAVE));
+    if (guardado?.progreso && Array.isArray(guardado.juegos)) cambios = guardado;
+  } catch { /* no hay nada guardado o no se puede leer */ }
+}
+
+// Envía los cambios al programa, que los escribe en los archivos.
+async function guardarEnPC() {
+  const enviados = JSON.stringify(cambios);
+  const respuesta = await fetch("guardar", { method: "POST", headers: { "Content-Type": "application/json" }, body: enviados });
+  if (!respuesta.ok) throw new Error(`error ${respuesta.status}`);
+  await cargarDatos();
+  // Si se ha marcado algo más mientras tanto, se conserva y va en su propio envío.
+  if (JSON.stringify(cambios) === enviados) olvidarCambios();
+}

@@ -1,0 +1,306 @@
+@font-face { font-family: "Lilita One"; src: url("fuentes/lilita-one.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Nunito Sans"; src: url("fuentes/nunito-sans.woff2") format("woff2"); font-weight: 400 800; font-display: swap; }
+
+/* ---------- Colores ----------
+   La página es siempre azul, como los logos de la saga.
+   Lo que cambia entre modo claro y oscuro es la hoja de los objetivos y las ventanas. */
+:root {
+  color-scheme: light dark;
+  --azul: #0a2a5c;
+  --hielo: #cfe5ff;
+  --amarillo: #ffd33d;
+  --hoja: light-dark(#ffffff, #0d1a2d);
+  --tinta: light-dark(#10264a, #eaf3ff);
+  --suave: light-dark(#4c5f7e, #a8bad3);
+  --linea: light-dark(#d8e1ed, #263b5b);
+  --aviso: light-dark(#ffefb8, #47380a);
+  --titulos: "Lilita One", "Arial Black", sans-serif;
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+/* Un color por elemento, para los haces de luz del ranking */
+.aire { --elemento: #4db8ff; } .agua { --elemento: #2f7df0; } .fuego { --elemento: #ff4a2b; }
+.tierra { --elemento: #c98328; } .vida { --elemento: #35bf3c; } .muertos { --elemento: #9c94a8; }
+.magia { --elemento: #a855d6; } .tecnologia { --elemento: #ff9226; } .luz { --elemento: #ffe066; }
+.oscuridad { --elemento: #4b6796; } .otro { --elemento: #7fa8dc; }
+
+/* ---------- Base ---------- */
+* { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+body:not(.cargada) :is(main, footer) { display: none; } /* nada se mueve de sitio mientras llegan los datos */
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+body { margin: 0; background: var(--azul); color: #fff; font: 16px/1.5 "Nunito Sans", system-ui, sans-serif; overflow-x: clip; }
+h1, h2, h3, p, ul, ol, figure, fieldset { margin: 0; padding: 0; border: 0; }
+ul, ol { list-style: none; }
+h1, h2, h3 { font-family: var(--titulos); font-weight: 400; line-height: 1.05; text-wrap: balance; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+.ancho { width: min(1280px, 100%); margin-inline: auto; padding-inline: max(16px, 2.5vw); }
+
+label { display: grid; gap: 4px; font-weight: 700; font-size: 14px; }
+input, select, textarea, button {
+  font: inherit; font-size: 16px; color: inherit;
+  min-height: 44px; padding: 8px 14px; border-radius: 10px;
+  border: 2px solid currentColor; background: transparent;
+}
+input, select, textarea { width: 100%; }
+select option { color: #10264a; background: #fff; }
+button { font-weight: 800; cursor: pointer; }
+button:hover { background: rgb(255 255 255 / .16); }
+button[aria-pressed="true"], button.principal { background: var(--amarillo); border-color: var(--amarillo); color: #10264a; }
+:focus-visible { outline: 3px solid var(--amarillo); outline-offset: 3px; }
+
+.barra { display: block; height: 8px; border-radius: 9px; background: rgb(255 255 255 / .25); overflow: hidden; }
+.barra i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(#ffe884, #ffbf1f); }
+
+.copa { width: 1.5em; height: 1.5em; flex: none; fill: currentColor; }
+.platino { color: #a5ecff; } .oro { color: #ffcb2e; } .plata { color: #cfd9e4; } .bronce { color: #eb9a5e; }
+#lista .platino { color: light-dark(#38b9de, #a5ecff); } #lista .oro { color: light-dark(#f0b400, #ffcb2e); }
+#lista .plata { color: light-dark(#9db0c4, #cfd9e4); } #lista .bronce { color: light-dark(#d58145, #eb9a5e); }
+
+/* ---------- Fondo del juego ---------- */
+#fondo {
+  position: absolute; inset: 0 0 auto; z-index: -1; height: 1000px; overflow: hidden;
+  background: linear-gradient(120deg, var(--azul) 30%, var(--color, var(--azul)));
+}
+#fondo img { width: 100%; height: 100%; object-fit: cover; }
+#fondo::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(rgb(10 42 92 / .75), rgb(10 42 92 / 0) 130px 82%, var(--azul)), linear-gradient(90deg, rgb(10 42 92 / .95), rgb(10 42 92 / .88) 36%, rgb(10 42 92 / .7) 57%, rgb(10 42 92 / 0) 80%);
+}
+
+/* ---------- Cabecera y pestañas ---------- */
+header { display: flex; align-items: center; gap: 8px 28px; padding-block: 16px; }
+h1 { display: flex; align-items: center; gap: 10px; font-size: clamp(22px, 2.4vw, 30px); }
+h1 .copa { color: var(--amarillo); }
+#resumen { margin-left: auto; font-weight: 600; }
+#resumen b { font: 400 22px/1 var(--titulos); }
+#editar { flex: none; }
+#editar[aria-pressed="false"]:not(:hover) { background: rgb(0 10 35 / .35); }
+
+#pestanas { display: flex; gap: 8px; overflow-x: auto; padding-block: 4px 12px; }
+#pestanas a { flex: none; padding: 9px 18px; border-radius: 10px; font-weight: 800; text-decoration: none; background: rgb(0 10 35 / .4); }
+#pestanas a[aria-current="true"] { background: #fff; color: #10264a; }
+
+/* ---------- Juego elegido ---------- */
+#juego {
+  display: grid; grid-template-columns: minmax(0, 1.36fr) minmax(0, 1fr); column-gap: clamp(16px, 3vw, 48px);
+  grid-template-areas: "nombre personaje" "porcentaje personaje" "trofeos personaje" "biblioteca personaje";
+  grid-template-rows: auto auto auto 1fr;
+  padding-block: 8px 40px;
+}
+#nombre { grid-area: nombre; display: flex; align-items: center; height: clamp(120px, 15vw, 200px); font-size: clamp(38px, 5vw, 64px); }
+#nombre img { height: 100%; width: auto; max-width: 100%; object-fit: contain; }
+
+#porcentaje { grid-area: porcentaje; display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 16px; margin-top: 14px; font-size: 20px; font-weight: 700; }
+#porcentaje b { font: 400 clamp(64px, 7vw, 92px)/1 var(--titulos); -webkit-text-stroke: 10px var(--azul); paint-order: stroke fill; }
+
+#trofeos { grid-area: trofeos; max-width: 640px; }
+#trofeos .barra { height: 22px; border: 3px solid #fff; background: rgb(0 12 40 / .6); }
+#trofeos ul { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 16px; }
+#trofeos li { display: flex; align-items: center; gap: 8px; line-height: 1.15; font-size: 14px; }
+#trofeos li b { display: block; font-size: 17px; }
+#trofeos li .copa { width: 34px; height: 34px; }
+#trofeos p { margin-top: 14px; font-weight: 600; color: var(--hielo); }
+
+/* El personaje, de pie en el portal */
+#personaje { grid-area: personaje; align-self: start; position: sticky; top: 12px; --alto: clamp(480px, 46vw, 620px); }
+.portal { position: relative; display: flex; align-items: end; justify-content: center; height: var(--alto); padding-bottom: 10%; }
+/* El aro de luz y el haz que sube de él */
+.portal::before {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; aspect-ratio: 3.3;
+  background: radial-gradient(closest-side, #fff 20%, rgb(196 236 255 / .8) 48%, #fff 66% 70%, rgb(120 205 255 / .55) 74%, rgb(120 205 255 / 0));
+}
+.portal::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 88%; margin-bottom: 7%;
+  background: linear-gradient(to top, rgb(214 243 255 / .62), rgb(214 243 255 / 0));
+  clip-path: polygon(0 0, 100% 0, 86% 89%, 81% 93.5%, 70% 97.5%, 60% 99.5%, 50% 100%, 40% 99.5%, 30% 97.5%, 19% 93.5%, 14% 89%);
+}
+.portal img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; }
+.portal .suelta { width: 62%; height: auto; margin-bottom: 4%; border-radius: 8px; }
+.portal .copa { position: relative; z-index: 1; width: 64%; height: auto; aspect-ratio: 1; margin-bottom: -4%; }
+#personaje figcaption {
+  position: relative; z-index: 1; width: fit-content; margin: -8px auto 0; padding: 8px 18px; border-radius: 10px;
+  text-align: center; background: var(--azul); font-size: 15px; line-height: 1.35;
+}
+#personaje figcaption strong { display: block; font: 400 22px/1.2 var(--titulos); }
+
+/* ---------- Biblioteca: las cajas de los juegos ---------- */
+#biblioteca { grid-area: biblioteca; margin-top: 28px; }
+#controles { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+#estanteria { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 20px; }
+#estanteria a { display: block; text-decoration: none; }
+#estanteria b { display: block; margin: 10px 0 4px; font: 400 20px/1 var(--titulos); }
+.nada { grid-column: 1 / -1; font-weight: 700; }
+
+/* Caja de plástico: lomo a la izquierda y la carátula dentro */
+.caja {
+  display: block; padding: 4px 4px 4px 11px; border-radius: 3px 7px 7px 3px;
+  background: linear-gradient(90deg, rgb(255 255 255 / .45) 2px, rgb(255 255 255 / 0) 3px 8px, rgb(0 10 35 / .45) 9px 11px, rgb(0 0 0 / 0) 12px), var(--caja);
+  box-shadow: 0 10px 18px rgb(0 8 30 / .5);
+  transition: transform .16s;
+}
+.caja img { width: 100%; height: auto; border-radius: 1px 4px 4px 1px; }
+.sin-imagen { display: grid; place-items: center; aspect-ratio: 5 / 7; padding: 8px; background: var(--color); border-radius: 1px 4px 4px 1px; text-align: center; font: 400 17px/1.1 var(--titulos); overflow-wrap: anywhere; }
+#estanteria a:hover .caja { transform: translateY(-6px); }
+#estanteria a[aria-current="true"] .caja { outline: 4px solid var(--amarillo); outline-offset: 2px; transform: translateY(-6px); }
+#abrir-anadir { width: 100%; aspect-ratio: 5 / 7; border-style: dashed; font-size: 15px; line-height: 1.2; }
+#abrir-anadir span { display: block; font: 400 40px/1 var(--titulos); }
+
+/* ---------- Objetivos ---------- */
+#lista { background: var(--hoja); color: var(--tinta); padding-block: clamp(28px, 4vw, 52px); }
+.cabecera { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; }
+.cabecera h2 { font-size: clamp(28px, 3.4vw, 40px); }
+#lista :focus-visible, dialog :focus-visible { outline-color: light-dark(#0b62c4, #ffd33d); }
+
+#ver { display: flex; border: 2px solid var(--tinta); border-radius: 10px; overflow: hidden; }
+#ver label { position: relative; font-size: 16px; }
+#ver input { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; margin: 0; opacity: 0; cursor: pointer; }
+#ver span { padding: 9px 16px; }
+#ver input:checked + span { background: var(--tinta); color: var(--hoja); }
+#ver input:focus-visible + span { text-decoration: underline; text-decoration-thickness: 3px; }
+
+#avisos p { margin-top: 18px; padding: 12px 16px; border-radius: 10px; background: var(--aviso); }
+#objetivos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(440px, 100%), 1fr)); column-gap: 56px; margin-top: 18px; }
+#objetivos li { border-bottom: 1px solid var(--linea); }
+#objetivos label { display: flex; align-items: center; gap: 14px; padding: 13px 0; font-size: 16px; font-weight: 400; color: var(--suave); height: 100%; }
+#objetivos .grado { flex: none; width: 58px; display: grid; justify-items: center; font-size: 13px; line-height: 1.2; color: var(--suave); }
+#objetivos .copa { width: 34px; height: 34px; }
+#objetivos .texto { flex: 1; }
+#objetivos .estado { flex: none; width: 82px; display: grid; justify-items: center; gap: 4px; font-size: 13px; line-height: 1; }
+#objetivos strong { display: block; color: var(--tinta); font-size: 17px; line-height: 1.3; }
+#objetivos em { font-style: normal; font-weight: 700; }
+#objetivos input {
+  flex: none; appearance: none; width: 30px; height: 30px; min-height: 0; margin: 0; padding: 0; border-radius: 50%;
+  border: 2px solid color-mix(in srgb, var(--suave) 60%, transparent); display: grid; place-items: center;
+}
+#objetivos input:checked { background: #18a058; border-color: #18a058; }
+#objetivos input:checked::after { content: ""; width: 8px; height: 14px; margin-top: -4px; border: solid #fff; border-width: 0 3px 3px 0; rotate: 45deg; }
+.editando #objetivos input:enabled { border-color: var(--tinta); cursor: pointer; }
+.editando #objetivos label:has(input:enabled) { cursor: pointer; }
+.imposible :is(.copa, input) { opacity: .5; }
+#fuentes { margin-top: 24px; font-size: 14px; color: var(--suave); }
+
+/* ---------- Ranking ---------- */
+#ranking {
+  padding-block: clamp(36px, 5vw, 72px); overflow: hidden;
+  background: radial-gradient(70% 520px at 30% 330px, #2f7fd6, rgb(47 127 214 / 0)), var(--azul);
+}
+#ranking-nota { margin-top: 10px; font-weight: 600; color: var(--hielo); }
+.general { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 28px clamp(24px, 4vw, 64px); align-items: end; margin-top: 12px; }
+
+#podio { display: grid; grid-template-columns: 1fr 1.14fr 1fr; align-items: end; }
+#podio li { position: relative; text-align: center; font-size: 15px; font-weight: 700; }
+#podio li:nth-child(1) { order: 2; } #podio li:nth-child(2) { order: 1; } #podio li:nth-child(3) { order: 3; }
+/* Haz de luz del color de su elemento */
+#podio li::before {
+  content: ""; position: absolute; inset: 0 -6% 20%;
+  background: linear-gradient(transparent, var(--elemento)); opacity: .7;
+  clip-path: polygon(0 0, 100% 0, 84% 100%, 16% 100%);
+}
+#podio img { position: relative; z-index: 1; width: 100%; height: clamp(120px, 21vw, 250px); object-fit: contain; object-position: 50% 100%; margin-bottom: -12px; padding-inline: 4px; }
+#podio li:nth-child(1) img { height: clamp(150px, 27vw, 330px); }
+.escalon { position: relative; padding: 22px 8px 0; color: #10264a; line-height: 1.3; background: linear-gradient(var(--canto) 12px, var(--cara) 12px); }
+.escalon strong { display: block; font: 400 clamp(17px, 2vw, 25px)/1.1 var(--titulos); margin-bottom: 4px; }
+.escalon::after { display: block; font: 400 clamp(44px, 5vw, 64px)/1 var(--titulos); opacity: .28; margin-top: 6px; }
+#podio li:nth-child(1) .escalon { --canto: #fff0a8; --cara: #ffcb2e; height: 210px; border-radius: 8px 8px 0 0; }
+#podio li:nth-child(2) .escalon { --canto: #f3f8fc; --cara: #c3d0de; height: 170px; border-radius: 8px 0 0 0; }
+#podio li:nth-child(3) .escalon { --canto: #ffd0a8; --cara: #e8955a; height: 144px; border-radius: 0 8px 0 0; }
+#podio li:nth-child(1) .escalon::after { content: "1"; } #podio li:nth-child(2) .escalon::after { content: "2"; } #podio li:nth-child(3) .escalon::after { content: "3"; }
+
+/* Filas: del cuarto al décimo, y los de cada juego */
+#ranking ol:not(#podio) li { display: flex; align-items: center; gap: 14px; line-height: 1.25; }
+#resto li > :last-child { flex: 1; }
+#resto .barra { height: 6px; margin-top: 5px; }
+#ranking ol:not(#podio) strong { display: block; font: 400 19px/1.15 var(--titulos); }
+#resto { display: grid; gap: 10px; counter-reset: puesto 3; }
+#resto:empty { display: none; }
+#resto li { counter-increment: puesto; }
+#resto li::before { content: counter(puesto); width: 1.2em; font: 400 24px/1 var(--titulos); color: var(--hielo); text-align: right; }
+.medalla { flex: none; width: 58px; height: 58px; padding: 3px; border-radius: 50%; background: radial-gradient(circle at 50% 30%, #fff, var(--elemento) 75%); }
+.medalla img { width: 100%; height: 100%; object-fit: contain; scale: 1.12; }
+
+#ranking h3 { margin-top: clamp(36px, 5vw, 64px); font-size: clamp(24px, 2.6vw, 32px); }
+#por-juego { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(218px, 1fr); gap: 16px; margin-top: 18px; padding-bottom: 10px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-color: rgb(255 255 255 / .5) transparent; }
+#por-juego > li { scroll-snap-align: start; border-radius: 14px; overflow: hidden; background: rgb(0 14 48 / .55); }
+.escena { position: relative; height: 270px; background: var(--color); text-align: center; }
+.escena .paisaje { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.escena .logo { position: absolute; top: 12px; left: 12%; width: 76%; height: 70px; object-fit: contain; }
+.escena strong { position: relative; display: block; padding: 20px 12px; font: 400 22px/1.1 var(--titulos); }
+.escena .estrella { position: absolute; left: 6%; bottom: 8px; width: 88%; height: 172px; object-fit: contain; object-position: 50% 100%; }
+.primero { display: grid; padding: 12px 10px; text-align: center; line-height: 1.3; background: rgb(255 255 255 / .1); }
+.primero strong { font: 400 23px/1.15 var(--titulos); }
+#por-juego ol { display: grid; gap: 10px; padding: 14px 14px 18px; font-size: 14px; }
+#por-juego ol strong { font-size: 17px; }
+#por-juego .medalla { width: 48px; height: 48px; }
+/* Sin datos: siluetas por descubrir */
+#sin-datos { align-self: center; max-width: 46ch; }
+#sin-datos h3 { margin: 0; }
+#sin-datos p { margin: 12px 0 20px; font-size: 17px; }
+.vacio #podio img, #por-juego .vacio .estrella { filter: brightness(0) opacity(.55); }
+.vacio #podio li:nth-child(n) .escalon { height: calc(70px + var(--extra, 0px)); }
+.vacio #podio li:nth-child(1) { --extra: 60px; } .vacio #podio li:nth-child(2) { --extra: 28px; }
+.vacio .escalon::after { display: none !important; }
+
+/* ---------- Pie, edición y ventanas ---------- */
+footer { padding-block: 24px 32px; background: #071f47; font-size: 14px; color: var(--hielo); }
+
+#barra-edicion {
+  position: sticky; bottom: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; justify-content: end; gap: 10px;
+  padding: 10px max(16px, 2.5vw); background: #071f47; border-top: 3px solid var(--amarillo);
+}
+#barra-edicion p { flex: 1 1 220px; font-weight: 700; }
+
+dialog { width: min(560px, calc(100% - 32px)); max-height: 90dvh; overflow: auto; border: 0; border-radius: 16px; padding: 24px; background: var(--hoja); color: var(--tinta); }
+dialog::backdrop { background: rgb(3 14 36 / .7); }
+dialog h2 { font-size: 30px; }
+dialog p { margin-top: 10px; }
+dialog form, #archivos { display: grid; gap: 14px; }
+#archivos { margin-top: 16px; }
+.fila { display: flex; flex-wrap: wrap; gap: 12px; }
+.fila label { flex: 1 1 120px; align-content: end; }
+.botones { margin-top: 16px; }
+.error { font-weight: 700; color: light-dark(#b3201a, #ffb1a8); }
+.error:empty { display: none; }
+input[type="color"] { padding: 4px; }
+#archivos textarea { font: 14px/1.4 ui-monospace, monospace; }
+
+/* ---------- Cambio de juego ---------- */
+#nombre { view-transition-name: nombre; }
+#personaje { view-transition-name: personaje; }
+::view-transition-group(*) { animation-duration: .35s; }
+::view-transition-new(personaje) { animation: entrar .35s; }
+@keyframes entrar { from { opacity: 0; translate: 60px 0; } }
+
+/* ---------- Pantallas pequeñas ---------- */
+@media (max-width: 900px) {
+  .general { grid-template-columns: minmax(0, 1fr); }
+  #personaje { --alto: 420px; }
+  header { flex-wrap: wrap; padding-block: 12px; }
+  #resumen { order: 3; margin-left: 0; width: 100%; line-height: 1.3; }
+  #editar { margin-left: auto; }
+}
+@media (max-width: 640px) {
+  #fondo::after { background: linear-gradient(rgb(10 42 92 / .8), rgb(10 42 92 / .45) 200px 340px, var(--azul) 600px); }
+  #juego { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "nombre nombre" "porcentaje personaje" "trofeos trofeos" "biblioteca biblioteca"; grid-template-rows: none; }
+  #nombre { justify-content: center; height: 130px; }
+  #porcentaje { display: block; align-self: end; margin: 0 0 18px; font-size: 17px; }
+  #porcentaje span { display: block; margin-top: 4px; }
+  #personaje { --alto: 215px; }
+  #personaje figcaption { margin-top: 0; padding: 4px 10px; font-size: 13px; background: none; }
+  #personaje figcaption strong { font-size: 18px; }
+  #trofeos ul { justify-content: space-between; gap: 8px; }
+  #trofeos li { gap: 6px; }
+  #trofeos li .copa { width: 28px; height: 28px; }
+  .largo { display: none; }
+  #controles { grid-template-columns: 1fr 1fr; }
+  #controles label:first-child { grid-column: 1 / -1; }
+  #estanteria { grid-auto-flow: column; grid-auto-columns: 112px; grid-template-columns: none; gap: 14px; overflow-x: auto; margin-inline: -16px; padding: 12px 16px; }
+  #podio li:nth-child(1) .escalon { height: 220px; } #podio li:nth-child(2) .escalon { height: 194px; } #podio li:nth-child(3) .escalon { height: 172px; }
+  #ver { width: 100%; }
+  #ver label { flex: 1; text-align: center; }
+  #ver span { padding-inline: 4px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

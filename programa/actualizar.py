@@ -1,0 +1,348 @@
+"""Mantiene la biblioteca al día mientras juegas.
+
+Cada 20 segundos mira los minutos jugados en Cemu y las figuras, marca los
+objetivos que puede comprobar y guarda el resultado en datos/.
+También abre la web en este PC, donde lo que marques se guarda solo.
+"""
+
+import hashlib
+import json
+import os
+import subprocess
+import threading
+import time
+import webbrowser
+import zipfile
+from datetime import date, datetime
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from urllib.parse import unquote, urlsplit
+
+import cemu
+import figuras
+
+PROGRAMA = Path(__file__).resolve().parent
+WEB = PROGRAMA.parent
+DATOS = WEB / "datos"
+ESTADO = PROGRAMA / "estado.json"
+
+CONFIG_INICIAL = {
+    "carpeta_cemu": "",  # vacía: la busca en %APPDATA%\Cemu
+    "carpeta_figuras": r"C:\projects\skylanders\figuras",
+    "carpeta_copias": r"C:\projects\skylanders\copias-partidas",
+    "puerto": 8765,
+    "publicar": False,  # True: sube los cambios a GitHub al terminar de jugar
+}
+SEGUNDOS_ENTRE_VUELTAS = 20
+SEGUNDOS_PARA_PUBLICAR = 180  # sin cambios durante este rato
+SEGUNDOS_ENTRE_COPIAS = 600
+SEGUNDOS_MAXIMOS_DE_USO = 24 * 3600  # un salto mayor es un dato mal guardado
+
+cerrojo = threading.RLock()  # la web y el vigilante no escriben a la vez
+
+
+def leer_json(ruta, por_defecto):
+    try:
+        return json.loads(ruta.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return por_defecto
+
+
+def escribir_json(ruta, contenido):
+    """Escribe en un archivo temporal y lo cambia de golpe, para no dejarlo a medias."""
+    temporal = ruta.with_suffix(".tmp")
+    temporal.write_text(json.dumps(contenido, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    os.replace(temporal, ruta)
+
+
+def cargar_config():
+    ruta = PROGRAMA / "config.json"
+    config = CONFIG_INICIAL | leer_json(ruta, {})
+    escribir_json(ruta, config)
+    return config
+
+
+# ---------- Vigilante ----------
+
+class Vigilante:
+    def __init__(self, config):
+        self.config = config
+        self.mlc = cemu.buscar_mlc(config["carpeta_cemu"])
+        # Lo que se vio la última vez, para saber qué ha cambiado.
+        self.estado = {"tiempos": {}, "huellas": {}, "segundos": None, "juego": None, "copias": {}} | leer_json(ESTADO, {})
+        self.partidas_vistas = {}
+        self.sin_publicar = config["publicar"]
+        self.ultimo_cambio = time.time()
+
+    def vuelta(self):
+        with cerrojo:
+            juegos = leer_json(DATOS / "juegos.json", [])
+            tiempos = self.leer_tiempos(juegos)
+            self.averiguar_juego(tiempos)
+            todas, tocadas = self.leer_figuras()
+            nuevos = self.marcar_objetivos(juegos, todas, tocadas)
+            self.guardar_partidas(tiempos, todas, self.medir_uso(todas))
+            self.copiar_partidas(juegos)
+            escribir_json(ESTADO, self.estado)
+        for nombre in nuevos:
+            print(f"{datetime.now():%H:%M}  Conseguido: {nombre}")
+        self.publicar_si_toca()
+
+    def leer_tiempos(self, juegos):
+        """Suma los minutos de las versiones europea y americana de cada juego."""
+        por_titulo = cemu.tiempo_jugado(self.mlc)
+        tiempos = {}
+        for juego in juegos:
+            vistos = [por_titulo[t] for t in juego.get("titulosCemu", []) if t in por_titulo]
+            if vistos:
+                tiempos[juego["id"]] = {
+                    "minutos": sum(v["minutos"] for v in vistos),
+                    "veces": sum(v["veces"] for v in vistos),
+                    "ultima": max(v["ultima"] for v in vistos),
+                }
+        return tiempos
+
+    def averiguar_juego(self, tiempos):
+        """El juego abierto es el único cuyo contador se ha movido."""
+        movidos = [id_ for id_, t in tiempos.items() if t != self.estado["tiempos"].get(id_)]
+        if len(movidos) == 1:
+            self.estado["juego"] = movidos[0]
+        elif movidos:
+            self.estado["juego"] = None  # dos a la vez: no se puede saber cuál fue
+        self.estado["tiempos"] = tiempos
+
+    def leer_figuras(self):
+        """Todas las figuras, y las que han cambiado desde la vuelta anterior."""
+        todas, tocadas, huellas = [], [], self.estado["huellas"]
+        for ruta in sorted(Path(self.config["carpeta_figuras"]).glob("*.sky")):
+            try:
+                figura = figuras.leer(ruta)
+                if figura is None:
+                    continue
+                huella = hashlib.sha256(json.dumps(figura).encode()).hexdigest()
+            except OSError:
+                continue  # el emulador la está usando: se leerá en la siguiente vuelta
+            todas.append(figura)
+            if huellas.get(ruta.name) != huella:
+                tocadas.append(figura)
+                huellas[ruta.name] = huella
+        return todas, tocadas
+
+    def marcar_objetivos(self, juegos, todas, tocadas):
+        juego = next((j for j in juegos if j["id"] == self.estado["juego"]), None)
+        if not juego or not tocadas:
+            return []
+        progreso = leer_json(DATOS / "progreso.json", {})
+        hechos = progreso.setdefault(juego["id"], {})
+        nuevos = [o for o in juego["objetivos"]
+                  if "auto" in o and o["id"] not in hechos and figuras.cumple(o["auto"], tocadas, todas)]
+        if nuevos:
+            hechos.update({o["id"]: date.today().isoformat() for o in nuevos})
+            escribir_json(DATOS / "progreso.json", progreso)
+            self.anotar_cambio()
+        return [o["nombre"] for o in nuevos]
+
+    def medir_uso(self, todas):
+        """Segundos que ha sumado cada personaje desde la vuelta anterior.
+
+        La figura solo guarda su tiempo total. Mirando cuánto crece se sabe
+        cuánto se ha usado en el juego que está abierto.
+        """
+        antes = self.estado["segundos"]
+        primera_vez = antes is None  # lo jugado antes de tener el programa no se puede repartir
+        antes = antes or {}
+        sumados = {}
+        for figura in todas:
+            if not figuras.es_personaje(figura["id"]):
+                continue
+            diferencia = figura["segundos"] - antes.get(figura["clave"], 0)
+            if not primera_vez and 0 < diferencia < SEGUNDOS_MAXIMOS_DE_USO:
+                sumados[figura["clave"]] = {"segundos": diferencia, "nivel": figura["nivel"]}
+        self.estado["segundos"] = antes | {f["clave"]: f["segundos"] for f in todas}
+        return sumados
+
+    def guardar_partidas(self, tiempos, todas, sumados):
+        ruta = DATOS / "partidas.json"
+        antes = leer_json(ruta, {})
+        uso = json.loads(json.dumps(antes.get("uso", {})))
+        if self.estado["juego"]:
+            for clave, datos in sumados.items():
+                del_juego = uso.setdefault(self.estado["juego"], {})
+                previo = del_juego.get(clave, {"segundos": 0})["segundos"]
+                del_juego[clave] = {"segundos": previo + datos["segundos"], "nivel": datos["nivel"]}
+        # Si un día falta una carpeta, se conserva lo que ya había.
+        lista = [{campo: f[campo] for campo in ("clave", "id", "nombre", "nivel", "oro", "segundos")}
+                 for f in todas if figuras.es_personaje(f["id"])]
+        ahora = {"ultimo": self.estado["juego"] or antes.get("ultimo"),
+                 "juegos": tiempos or antes.get("juegos", {}), "uso": uso,
+                 "figuras": lista or antes.get("figuras", [])}
+        if any(ahora[clave] != antes.get(clave) for clave in ahora):
+            escribir_json(ruta, {"actualizado": datetime.now().isoformat(timespec="minutes")} | ahora)
+            self.anotar_cambio()
+
+    def copiar_partidas(self, juegos):
+        """Guarda copias de las partidas, con el progreso de ese momento.
+
+        Comparándolas se podrá averiguar dónde apunta cada juego los capítulos.
+        """
+        for juego in juegos:
+            for titulo in juego.get("titulosCemu", []):
+                carpeta = cemu.carpeta_partida(self.mlc, titulo)
+                archivos = [a for a in sorted(carpeta.rglob("*")) if a.is_file()]
+                if not archivos:
+                    continue
+                try:
+                    contenido = {a.relative_to(carpeta).as_posix(): a.read_bytes() for a in archivos}
+                except OSError:
+                    continue
+                resumen = hashlib.sha256()
+                for nombre, datos in contenido.items():
+                    resumen.update(nombre.encode() + hashlib.sha256(datos).digest())
+                huella = resumen.hexdigest()
+                estable = self.partidas_vistas.get(titulo) == huella  # igual que hace una vuelta
+                self.partidas_vistas[titulo] = huella
+                ultima = self.estado["copias"].get(titulo, {"huella": "", "hora": 0})
+                if not estable or huella == ultima["huella"] or time.time() - ultima["hora"] < SEGUNDOS_ENTRE_COPIAS:
+                    continue
+                destino = Path(self.config["carpeta_copias"]) / juego["id"]
+                destino.mkdir(parents=True, exist_ok=True)
+                with zipfile.ZipFile(destino / f"{datetime.now():%Y-%m-%d_%H-%M-%S}.zip", "w", zipfile.ZIP_DEFLATED) as copia:
+                    for nombre, datos in contenido.items():
+                        copia.writestr(f"partida/{nombre}", datos)
+                    copia.write(DATOS / "progreso.json", "progreso.json")
+                self.estado["copias"][titulo] = {"huella": huella, "hora": time.time()}
+
+    # ---------- GitHub ----------
+
+    def anotar_cambio(self):
+        self.sin_publicar = True
+        self.ultimo_cambio = time.time()
+
+    def publicar_si_toca(self):
+        if self.config["publicar"] and self.sin_publicar and time.time() - self.ultimo_cambio > SEGUNDOS_PARA_PUBLICAR:
+            self.publicar()
+
+    def publicar(self):
+        def git(*orden):
+            return subprocess.run(["git", "-C", str(WEB), *orden], capture_output=True, text=True, timeout=120)
+
+        self.ultimo_cambio = time.time()  # si falla, se reintenta pasado un rato
+        try:
+            with cerrojo:
+                git("add", "datos")
+                if git("diff", "--cached", "--quiet", "--", "datos").returncode:
+                    git("commit", "-m", "Actualizar progreso", "--", "datos").check_returncode()
+                # Por si la web ha cambiado en GitHub desde la última vez.
+                if git("pull", "--rebase", "--autostash").returncode:
+                    git("rebase", "--abort")
+            git("push").check_returncode()
+        except (OSError, subprocess.SubprocessError) as error:
+            print("No se ha podido subir a GitHub:", getattr(error, "stderr", None) or error)
+            return
+        self.sin_publicar = False
+        print(f"{datetime.now():%H:%M}  Web actualizada en GitHub")
+
+
+# ---------- Web en este PC ----------
+
+def aplicar_cambios(cambios):
+    """Guarda lo que se ha marcado o añadido en la web."""
+    with cerrojo:
+        juegos = leer_json(DATOS / "juegos.json", [])
+        ids = {j["id"] for j in juegos}
+        anadidos = [j for j in cambios["juegos"] if isinstance(j["objetivos"], list) and j["id"] not in ids]
+        if anadidos:
+            escribir_json(DATOS / "juegos.json", juegos + anadidos)
+        progreso = leer_json(DATOS / "progreso.json", {})
+        for id_juego, marcas in cambios["progreso"].items():
+            hechos = progreso.setdefault(id_juego, {})
+            for id_objetivo, fecha in marcas.items():
+                if fecha:
+                    hechos[id_objetivo] = date.fromisoformat(fecha).isoformat()
+                else:
+                    hechos.pop(id_objetivo, None)
+        escribir_json(DATOS / "progreso.json", progreso)
+
+
+def crear_servidor(vigilante):
+    puerto = vigilante.config["puerto"]
+    direccion = f"localhost:{puerto}"
+
+    class Web(SimpleHTTPRequestHandler):
+        # Algunos Windows dicen mal de qué tipo es cada archivo, y el navegador lo rechaza.
+        extensions_map = SimpleHTTPRequestHandler.extensions_map | {
+            ".js": "text/javascript", ".json": "application/json", ".webp": "image/webp", ".woff2": "font/woff2"}
+
+        def __init__(self, *args, **kwargs):
+            super().__init__(*args, directory=str(WEB), **kwargs)
+
+        def log_message(self, *args):
+            pass
+
+        def end_headers(self):
+            # El navegador pregunta siempre si hay algo nuevo. Así no se queda con una versión vieja de la web.
+            self.send_header("Cache-Control", "no-cache")
+            super().end_headers()
+
+        def do_GET(self):
+            if self.path == "/estado":
+                return self.responder(200, {"programa": True})
+            super().do_GET()
+
+        def send_head(self):
+            # Solo se enseña la web: ni la carpeta del programa ni la de git.
+            partes = unquote(urlsplit(self.path).path).replace("\\", "/").split("/")
+            if ".." in partes or partes[1:2] not in ([""], ["index.html"], ["css"], ["js"], ["img"], ["datos"]):
+                self.send_error(404)
+                return None
+            return super().send_head()
+
+        def do_POST(self):
+            # Solo se aceptan cambios de nuestra propia página, no de otras webs abiertas.
+            if self.headers.get("Host") != direccion or self.headers.get("Origin") != f"http://{direccion}":
+                return self.responder(403, {"error": "Origen no permitido"})
+            try:
+                largo = int(self.headers.get("Content-Length", 0))
+                if self.path != "/guardar" or not 0 < largo < 2_000_000:
+                    raise ValueError
+                aplicar_cambios(json.loads(self.rfile.read(largo)))
+            except (ValueError, KeyError, TypeError, AttributeError):
+                return self.responder(400, {"error": "Datos no válidos"})
+            vigilante.anotar_cambio()
+            self.responder(200, {"guardado": True})
+
+        def responder(self, codigo, contenido):
+            cuerpo = json.dumps(contenido).encode()
+            self.send_response(codigo)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(cuerpo)))
+            self.end_headers()
+            self.wfile.write(cuerpo)
+
+    return ThreadingHTTPServer(("127.0.0.1", puerto), Web)
+
+
+def principal():
+    config = cargar_config()
+    vigilante = Vigilante(config)
+    servidor = crear_servidor(vigilante)
+    threading.Thread(target=servidor.serve_forever, daemon=True).start()
+    web = f"http://localhost:{config['puerto']}/"
+    print(f"Biblioteca abierta en {web}\nDeja esta ventana abierta mientras juegas. Ctrl+C para cerrar.")
+    if not vigilante.mlc.is_dir():
+        print(f"Aún no encuentro los datos de Cemu en {vigilante.mlc}.")
+    webbrowser.open(web)
+    try:
+        while True:
+            try:
+                vigilante.vuelta()
+            except (OSError, ValueError) as error:
+                print("Fallo en esta vuelta, lo intento otra vez:", error)
+            time.sleep(SEGUNDOS_ENTRE_VUELTAS)
+    except KeyboardInterrupt:
+        if config["publicar"] and vigilante.sin_publicar:
+            vigilante.publicar()
+
+
+if __name__ == "__main__":
+    principal()

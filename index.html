@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biblioteca de platinos</title>
+<meta name="description" content="Mi progreso hacia el platino de cada juego: porcentaje, objetivos que faltan y mis personajes más usados.">
+<meta name="theme-color" content="#0a2a5c">
+<link rel="icon" href="img/icono.svg" type="image/svg+xml">
+<link rel="preload" href="css/fuentes/lilita-one.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="css/fuentes/nunito-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/estilos.css">
+<script defer src="js/datos.js"></script>
+<script defer src="js/pintar.js"></script>
+<script defer src="js/ranking.js"></script>
+<script defer src="js/app.js"></script>
+</head>
+<body>
+
+<!-- Dibujos que se repiten: se definen una vez y se usan con <use href="#..."> -->
+<svg width="0" height="0" class="oculto" aria-hidden="true">
+  <symbol id="copa" viewBox="0 0 32 32">
+    <path d="M9 4h14v9a7 7 0 0 1-14 0zM14.4 19h3.2v5h-3.2zM11 23.5h10a1.5 1.5 0 0 1 1.5 1.5V28h-13v-3a1.5 1.5 0 0 1 1.5-1.5z"/>
+    <path d="M10 7H4.7v1.8A5.2 5.2 0 0 0 11 14M22 7h5.3v1.8A5.2 5.2 0 0 1 21 14" fill="none" stroke="currentColor" stroke-width="2.6"/>
+    <path d="M11.5 6.5H14v9c-1.6-.6-2.5-1.8-2.5-3.5z" fill="#fff" opacity=".55"/>
+  </symbol>
+</svg>
+
+<!-- Fondo del juego elegido -->
+<div id="fondo" aria-hidden="true"></div>
+
+<noscript><p class="ancho">Esta página necesita JavaScript.</p></noscript>
+
+<header class="ancho">
+  <h1><svg class="copa" aria-hidden="true"><use href="#copa"/></svg>Biblioteca de platinos</h1>
+  <p id="resumen" role="status">Cargando la biblioteca…</p>
+  <button id="editar" aria-pressed="false">Editar<span class="largo"> progreso</span></button>
+</header>
+
+<main>
+  <!-- Una pestaña por cada grupo de juegos. No sale mientras solo haya uno. -->
+  <nav class="ancho" id="pestanas" aria-label="Grupos de juegos" hidden></nav>
+
+  <section class="ancho" id="juego" aria-labelledby="nombre">
+    <h2 id="nombre"></h2>
+    <figure id="personaje"></figure>
+    <p id="porcentaje"></p>
+    <div id="trofeos"></div>
+    <div id="biblioteca">
+      <!-- Salen cuando hay muchos juegos -->
+      <div id="controles" hidden>
+        <label>Buscar <input type="search" id="buscar" placeholder="Nombre del juego"></label>
+        <label>Mostrar
+          <select id="filtro">
+            <option value="todos">Todos</option>
+            <option value="sin-empezar">Sin empezar</option>
+            <option value="en-curso">En curso</option>
+            <option value="completados">Completados</option>
+          </select>
+        </label>
+        <label>Ordenar por
+          <select id="orden">
+            <option value="anio">Año</option>
+            <option value="progreso">Más avanzado</option>
+            <option value="horas">Más corto</option>
+            <option value="nombre">Nombre</option>
+          </select>
+        </label>
+      </div>
+      <ul id="estanteria"></ul>
+    </div>
+  </section>
+
+  <section id="lista" aria-labelledby="titulo-lista">
+    <div class="ancho">
+      <div class="cabecera">
+        <h2 id="titulo-lista">Objetivos</h2>
+        <fieldset id="ver">
+          <legend class="oculto">Qué objetivos mostrar</legend>
+          <label><input type="radio" name="ver" value="todos" checked><span>Todos</span></label>
+          <label><input type="radio" name="ver" value="pendientes"><span>Pendientes</span></label>
+          <label><input type="radio" name="ver" value="conseguidos"><span>Conseguidos</span></label>
+        </fieldset>
+      </div>
+      <div id="avisos"></div>
+      <ul id="objetivos"></ul>
+      <p id="fuentes"></p>
+    </div>
+  </section>
+
+  <section id="ranking" aria-labelledby="titulo-ranking" hidden>
+    <div class="ancho">
+      <div class="cabecera">
+        <h2 id="titulo-ranking">Mis personajes más usados</h2>
+        <button id="quitar-ejemplo" class="principal">Quitar el ejemplo</button>
+      </div>
+      <p id="ranking-nota" role="status"></p>
+      <div class="general">
+        <ol id="podio"></ol>
+        <ol id="resto" start="4"></ol>
+        <div id="sin-datos">
+          <h3>Tu podio está por decidir</h3>
+          <p>Abre <strong>iniciar.bat</strong> antes de jugar. Los personajes que más tiempo pasen en el portal irán saliendo aquí, en general y en cada juego.</p>
+          <button id="ver-ejemplo">Ver un ejemplo</button>
+        </div>
+      </div>
+      <h3>En cada juego</h3>
+      <ul id="por-juego" tabindex="0" aria-label="Personajes más usados en cada juego"></ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="ancho">
+    <p>Proyecto de aficionado, sin ánimo de lucro ni relación con las marcas. Skylanders, sus personajes y sus imágenes son de Activision.</p>
+    <p>Imágenes: <a href="https://github.com/pinklemonade45/portal-master-collection-vault">Portal Master Collection Vault</a>, <a href="https://github.com/karasu-huginn/skylanders_collector">Skylanders Collector</a>, <a href="https://github.com/libretro-thumbnails">libretro-thumbnails</a> y <a href="https://www.pricecharting.com/game/pal-wii-u/skylanders-swap-force">PriceCharting</a>.</p>
+  </div>
+</footer>
+
+<!-- Fija abajo mientras se edita -->
+<div id="barra-edicion" hidden>
+  <p id="estado-cambios" role="status"></p>
+  <button id="descartar">Descartar</button>
+  <button id="abrir-guardar" class="principal">Guardar cambios</button>
+</div>
+
+<dialog id="dialogo-anadir" aria-labelledby="titulo-anadir">
+  <form id="form-anadir">
+    <h2 id="titulo-anadir">Añadir juego</h2>
+    <label>Nombre <input id="nuevo-nombre" name="nombre" required maxlength="80"></label>
+    <label>Pestaña
+      <input id="nueva-saga" name="saga" list="sagas" maxlength="40" placeholder="Otros juegos">
+      <datalist id="sagas"></datalist>
+    </label>
+    <div class="fila">
+      <label>Año <input id="nuevo-anio" name="anio" type="number" min="1970" max="2100"></label>
+      <label>Horas para el 100 % <input id="nuevo-horas" name="horas" type="number" min="0" step="0.5"></label>
+      <label>Color <input id="nuevo-color" name="color" type="color" value="#2473b8"></label>
+    </div>
+    <label>Objetivos, uno por línea
+      <textarea id="nuevo-objetivos" name="objetivos" rows="6" required placeholder="Terminar la historia&#10;Conseguir todos los coleccionables"></textarea>
+    </label>
+    <p class="error" id="error-anadir" role="alert"></p>
+    <div class="fila botones">
+      <button type="submit" class="principal">Añadir</button>
+      <button type="button" data-cerrar>Cancelar</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dialogo-guardar" aria-labelledby="titulo-guardar">
+  <h2 id="titulo-guardar">Guardar cambios</h2>
+  <p>Tus cambios solo están en este navegador. Para que se vean en la web, copia cada texto y pégalo en su archivo, sustituyendo todo lo que haya.</p>
+  <div id="archivos"></div>
+  <div class="fila botones"><button data-cerrar>Cerrar</button></div>
+</dialog>
+
+<dialog id="dialogo-descartar" aria-labelledby="titulo-descartar">
+  <h2 id="titulo-descartar">¿Descartar los cambios?</h2>
+  <p>Se borrará lo que hayas marcado y añadido en este navegador. No se puede deshacer.</p>
+  <div class="fila botones">
+    <button class="principal" id="confirmar-descartar">Descartar</button>
+    <button data-cerrar>Cancelar</button>
+  </div>
+</dialog>
+
+</body>
+</html>

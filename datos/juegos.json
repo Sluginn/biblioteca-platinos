@@ -1,0 +1,1789 @@
+[
+  {
+    "id": "skylanders-giants",
+    "nombre": "Skylanders Giants",
+    "saga": "Skylanders",
+    "anio": 2012,
+    "emulador": "Cemu",
+    "color": "#e8742a",
+    "imagen": "img/juegos/skylanders-giants.webp",
+    "caja": "#0e9ccb",
+    "logo": "img/juegos/skylanders-giants-logo.webp",
+    "fondo": "img/juegos/skylanders-giants-fondo.webp",
+    "personaje": "102",
+    "horas": 34.5,
+    "fuenteHoras": {
+      "nombre": "Cubiq",
+      "url": "https://cubiq.ru/gametime/skylanders-giants/"
+    },
+    "fuenteObjetivos": {
+      "nombre": "Cheat Code Central",
+      "url": "https://www.cheatcc.com/?p=93393"
+    },
+    "avisos": [],
+    "titulosCemu": [
+      "0005000010116000",
+      "000500001010d700"
+    ],
+    "objetivos": [
+      {
+        "id": "no-way",
+        "nombre": "NO WAY!!!!!!!!!!!!!!!!!",
+        "grado": "platino",
+        "descripcion": "Consigue todos los demás trofeos."
+      },
+      {
+        "id": "savior-of-skylands",
+        "nombre": "Savior of Skylands!",
+        "grado": "oro",
+        "descripcion": "Termina la historia en cualquier dificultad.",
+        "incluye": [
+          "arkus-adventurer"
+        ]
+      },
+      {
+        "id": "nightmare-avenger",
+        "nombre": "Nightmare Avenger",
+        "grado": "oro",
+        "descripcion": "Termina la historia en dificultad Pesadilla.",
+        "incluye": [
+          "savior-of-skylands"
+        ]
+      },
+      {
+        "id": "great-gladiator",
+        "nombre": "Great Gladiator!",
+        "grado": "oro",
+        "descripcion": "Completa los 21 desafíos de arena.",
+        "incluye": [
+          "1-and-0"
+        ]
+      },
+      {
+        "id": "completionist",
+        "nombre": "Completionist",
+        "grado": "plata",
+        "descripcion": "Consigue 3 estrellas en cualquier nivel de aventura."
+      },
+      {
+        "id": "talker-in-a-strange-land",
+        "nombre": "Talker in a Strange Land",
+        "grado": "plata",
+        "descripcion": "Capítulo 7: habla con todos los Wilikin."
+      },
+      {
+        "id": "pedal-to-the-metal",
+        "nombre": "Pedal to the Metal",
+        "grado": "plata",
+        "descripcion": "Capítulo 14: recoge los 16 potenciadores de velocidad del tramo «The Long Haul»."
+      },
+      {
+        "id": "to-the-max",
+        "nombre": "To the Max",
+        "grado": "plata",
+        "descripcion": "Sube a un Skylander al nivel 15.",
+        "auto": {
+          "tipo": "nivel",
+          "valor": 15
+        }
+      },
+      {
+        "id": "upgrade-uniter",
+        "nombre": "Upgrade Uniter",
+        "grado": "plata",
+        "descripcion": "Compra todas las mejoras de un Skylander.",
+        "auto": {
+          "tipo": "mejoras"
+        }
+      },
+      {
+        "id": "spend-that-loot",
+        "nombre": "Spend That Loot!",
+        "grado": "plata",
+        "descripcion": "Acumula 65.000 monedas con un solo Skylander.",
+        "auto": {
+          "tipo": "oro",
+          "valor": 65000
+        }
+      },
+      {
+        "id": "rumbletown-ranger",
+        "nombre": "Rumbletown Ranger",
+        "grado": "bronce",
+        "descripcion": "Completa el capítulo 3."
+      },
+      {
+        "id": "skystones-superstar",
+        "nombre": "Skystones Superstar",
+        "grado": "bronce",
+        "descripcion": "Completa el capítulo 4.",
+        "incluye": [
+          "rumbletown-ranger"
+        ]
+      },
+      {
+        "id": "glacier-great",
+        "nombre": "Glacier Great",
+        "grado": "bronce",
+        "descripcion": "Completa el capítulo 5.",
+        "incluye": [
+          "skystones-superstar"
+        ]
+      },
+      {
+        "id": "vault-victor",
+        "nombre": "Vault Victor",
+        "grado": "bronce",
+        "descripcion": "Completa el capítulo 6.",
+        "incluye": [
+          "glacier-great"
+        ]
+      },
+      {
+        "id": "wilikin-winner",
+        "nombre": "Wilikin Winner",
+        "grado": "bronce",
+        "descripcion": "Completa el capítulo 7.",
+        "incluye": [
+          "vault-victor"
+        ]
+      },
+      {
+        "id": "security-breacher",
+        "nombre": "Security Breacher",
+        "grado": "bronce",
+        "descripcion": "Completa el capítulo 8.",
+        "incluye": [
+          "wilikin-winner"
+        ]
+      },
+      {
+        "id": "king-of-the-castle",
+        "nombre": "King of the Castle",
+        "grado": "bronce",
+        "descripcion": "Completa el capítulo 9.",
+        "incluye": [
+          "security-breacher"
+        ]
+      },
+      {
+        "id": "sky-survivor",
+        "nombre": "Sky Survivor",
+        "grado": "bronce",
+        "descripcion": "Completa el capítulo 10.",
+        "incluye": [
+          "king-of-the-castle"
+        ]
+      },
+      {
+        "id": "drill-x-defeator",
+        "nombre": "Drill-X Defeator",
+        "grado": "bronce",
+        "descripcion": "Completa el capítulo 11.",
+        "incluye": [
+          "sky-survivor"
+        ]
+      },
+      {
+        "id": "molekin-liberator",
+        "nombre": "Molekin Liberator",
+        "grado": "bronce",
+        "descripcion": "Completa el capítulo 12.",
+        "incluye": [
+          "drill-x-defeator"
+        ]
+      },
+      {
+        "id": "trial-taker",
+        "nombre": "Trial Taker",
+        "grado": "bronce",
+        "descripcion": "Completa el capítulo 13.",
+        "incluye": [
+          "molekin-liberator"
+        ]
+      },
+      {
+        "id": "copter-captain",
+        "nombre": "Copter Captain",
+        "grado": "bronce",
+        "descripcion": "Completa el capítulo 14.",
+        "incluye": [
+          "trial-taker"
+        ]
+      },
+      {
+        "id": "arkus-adventurer",
+        "nombre": "Arkus Adventurer",
+        "grado": "bronce",
+        "descripcion": "Completa el capítulo 15.",
+        "incluye": [
+          "copter-captain"
+        ]
+      },
+      {
+        "id": "elemental-enthusiast",
+        "nombre": "Elemental Enthusiast",
+        "grado": "bronce",
+        "descripcion": "Capítulo 1: abre todas las zonas elementales."
+      },
+      {
+        "id": "chain-champ",
+        "nombre": "Chain Champ",
+        "grado": "bronce",
+        "descripcion": "Capítulo 2: supera la hazaña de fuerza de tirar de la cadena."
+      },
+      {
+        "id": "log-lifter",
+        "nombre": "Log Lifter",
+        "grado": "bronce",
+        "descripcion": "Capítulo 3: supera la hazaña de fuerza de levantar el tronco."
+      },
+      {
+        "id": "skystone-sampler",
+        "nombre": "Skystone Sampler",
+        "grado": "bronce",
+        "descripcion": "Capítulo 4: consigue todas las Skystones."
+      },
+      {
+        "id": "snowman-slammer",
+        "nombre": "Snowman Slammer",
+        "grado": "bronce",
+        "descripcion": "Capítulo 5: destruye 7 muñecos de nieve."
+      },
+      {
+        "id": "autogyro-pyrotechnician",
+        "nombre": "Autogyro Pyrotechnician",
+        "grado": "bronce",
+        "descripcion": "Capítulo 6: destruye todos los autogiros Arkeyan."
+      },
+      {
+        "id": "cannon-confounder",
+        "nombre": "Cannon Confounder",
+        "grado": "bronce",
+        "descripcion": "Capítulo 8: termina el nivel sin que te dé un cañón."
+      },
+      {
+        "id": "kaos-buster",
+        "nombre": "Kaos Buster",
+        "grado": "bronce",
+        "descripcion": "Capítulo 9: destruye 10 bustos de Kaos."
+      },
+      {
+        "id": "mine-menace",
+        "nombre": "Mine Menace",
+        "grado": "bronce",
+        "descripcion": "Capítulo 10: derriba 10 minas."
+      },
+      {
+        "id": "pipe-petard",
+        "nombre": "Pipe Petard",
+        "grado": "bronce",
+        "descripcion": "Capítulo 11: daña a Drill-X lanzándole una tubería."
+      },
+      {
+        "id": "hut-wrecker",
+        "nombre": "Hut Wrecker",
+        "grado": "bronce",
+        "descripcion": "Capítulo 12: destruye 3 cabañas enemigas con rocas."
+      },
+      {
+        "id": "column-crusher",
+        "nombre": "Column Crusher",
+        "grado": "bronce",
+        "descripcion": "Capítulo 13: destruye todas las columnas de la segunda prueba."
+      },
+      {
+        "id": "freebot-isn-t-free",
+        "nombre": "Freebot Isn't Free",
+        "grado": "bronce",
+        "descripcion": "Capítulo 15: gana a Freebot a las Skystones."
+      },
+      {
+        "id": "keepin-cool",
+        "nombre": "Keepin' Cool",
+        "grado": "bronce",
+        "descripcion": "Capítulo 16: termínalo sin daño de trampas de fuego."
+      },
+      {
+        "id": "elemental-explorer",
+        "nombre": "Elemental Explorer",
+        "grado": "bronce",
+        "descripcion": "Abre tu primera zona elemental."
+      },
+      {
+        "id": "a-new-hero",
+        "nombre": "A New Hero",
+        "grado": "bronce",
+        "descripcion": "Completa un desafío heroico.",
+        "auto": {
+          "tipo": "heroico"
+        }
+      },
+      {
+        "id": "1-and-0",
+        "nombre": "1 and 0",
+        "grado": "bronce",
+        "descripcion": "Completa tu primer desafío de arena."
+      },
+      {
+        "id": "skystones-strategist",
+        "nombre": "Skystones Strategist",
+        "grado": "bronce",
+        "descripcion": "Captura 2 piedras con una sola piedra."
+      },
+      {
+        "id": "clean-jersey",
+        "nombre": "Clean Jersey",
+        "grado": "bronce",
+        "descripcion": "Evita el daño de los cohetes de Kaos en el minijuego del Dreadyacht."
+      },
+      {
+        "id": "soul-surfer",
+        "nombre": "Soul Surfer",
+        "grado": "bronce",
+        "descripcion": "Consigue las gemas del alma de Tree Rex y Jet-Vac.",
+        "auto": {
+          "tipo": "gemas",
+          "ids": [
+            100,
+            112
+          ]
+        }
+      },
+      {
+        "id": "seeker-adept",
+        "nombre": "Seeker Adept",
+        "grado": "bronce",
+        "descripcion": "Consigue 10 piezas de barco legendarias."
+      },
+      {
+        "id": "hint-scholar",
+        "nombre": "Hint Scholar",
+        "grado": "bronce",
+        "descripcion": "Consigue 10 pergaminos de historia."
+      },
+      {
+        "id": "fashionista",
+        "nombre": "Fashionista",
+        "grado": "bronce",
+        "descripcion": "Consigue 10 sombreros."
+      }
+    ]
+  },
+  {
+    "id": "skylanders-swap-force",
+    "nombre": "Skylanders Swap Force",
+    "saga": "Skylanders",
+    "anio": 2013,
+    "emulador": "Cemu",
+    "color": "#1f9d6b",
+    "imagen": "img/juegos/skylanders-swap-force.webp",
+    "caja": "#0e9ccb",
+    "logo": "img/juegos/skylanders-swap-force-logo.webp",
+    "fondo": "img/juegos/skylanders-swap-force-fondo.webp",
+    "personaje": "1015",
+    "horas": 36.5,
+    "fuenteHoras": {
+      "nombre": "HowLongToBeat, visto en Deku Deals",
+      "url": "https://www.dekudeals.com/items/skylanders-swap-force"
+    },
+    "fuenteObjetivos": {
+      "nombre": "PlatPursuit",
+      "url": "https://platpursuit.com/games/NPWR04402_00/csakgaz/"
+    },
+    "avisos": [
+      {
+        "objetivo": "newsworthy",
+        "texto": "«Newsworthy» pide leer un mensaje en línea. Probablemente ya no se pueda conseguir, así que no cuenta para el 100 %."
+      }
+    ],
+    "titulosCemu": [
+      "0005000010140400",
+      "0005000010139200"
+    ],
+    "objetivos": [
+      {
+        "id": "no-way",
+        "nombre": "NO WAY!!!!!!!!!!!!!!!!!",
+        "grado": "platino",
+        "descripcion": "Consigue todos los demás trofeos."
+      },
+      {
+        "id": "champion-of-skylands",
+        "nombre": "Champion of Skylands",
+        "grado": "oro",
+        "descripcion": "Termina la historia en cualquier dificultad.",
+        "incluye": [
+          "kaos-quashed"
+        ]
+      },
+      {
+        "id": "times-are-hard",
+        "nombre": "Times are Hard",
+        "grado": "oro",
+        "descripcion": "Termina la historia en dificultad Difícil.",
+        "incluye": [
+          "champion-of-skylands"
+        ]
+      },
+      {
+        "id": "knight-of-nightmares",
+        "nombre": "Knight of Nightmares",
+        "grado": "oro",
+        "descripcion": "Termina la historia en dificultad Pesadilla.",
+        "incluye": [
+          "champion-of-skylands"
+        ]
+      },
+      {
+        "id": "heroic-champion",
+        "nombre": "Heroic Champion",
+        "grado": "oro",
+        "descripcion": "Consigue 3 estrellas en 5 misiones extra.",
+        "incluye": [
+          "rising-star"
+        ]
+      },
+      {
+        "id": "coming-out-ahead",
+        "nombre": "Coming out Ahead",
+        "grado": "oro",
+        "descripcion": "Consigue 3 estrellas en 3 arenas de supervivencia en equipo.",
+        "incluye": [
+          "enduring-the-onslaught"
+        ]
+      },
+      {
+        "id": "fastest-one-around",
+        "nombre": "Fastest One Around",
+        "grado": "plata",
+        "descripcion": "Consigue 3 estrellas en 17 niveles contrarreloj.",
+        "incluye": [
+          "speed-demon"
+        ]
+      },
+      {
+        "id": "winning-streak",
+        "nombre": "Winning Streak",
+        "grado": "plata",
+        "descripcion": "Consigue 3 estrellas en 17 niveles de puntuación.",
+        "incluye": [
+          "high-roller"
+        ]
+      },
+      {
+        "id": "rising-star",
+        "nombre": "Rising Star",
+        "grado": "plata",
+        "descripcion": "Consigue 3 estrellas en 3 misiones extra.",
+        "incluye": [
+          "up-and-coming"
+        ]
+      },
+      {
+        "id": "enduring-the-onslaught",
+        "nombre": "Enduring the Onslaught",
+        "grado": "plata",
+        "descripcion": "Consigue 3 estrellas en una arena de supervivencia en equipo.",
+        "incluye": [
+          "slings-and-arrows"
+        ]
+      },
+      {
+        "id": "welcome-to-woodburrow",
+        "nombre": "Welcome To Woodburrow",
+        "grado": "bronce",
+        "descripcion": "Completa Mount Cloudbreak en cualquier dificultad."
+      },
+      {
+        "id": "chieftess-rescued",
+        "nombre": "Chieftess Rescued",
+        "grado": "bronce",
+        "descripcion": "Completa Cascade Glade en cualquier dificultad.",
+        "incluye": [
+          "welcome-to-woodburrow"
+        ]
+      },
+      {
+        "id": "swamp-secured",
+        "nombre": "Swamp Secured",
+        "grado": "bronce",
+        "descripcion": "Completa Mudwater Hollow en cualquier dificultad.",
+        "incluye": [
+          "chieftess-rescued"
+        ]
+      },
+      {
+        "id": "ruins-romped",
+        "nombre": "Ruins Romped",
+        "grado": "bronce",
+        "descripcion": "Completa Rampant Ruins en cualquier dificultad.",
+        "incluye": [
+          "swamp-secured"
+        ]
+      },
+      {
+        "id": "glumshanks-de-evilized",
+        "nombre": "Glumshanks De-Evilized",
+        "grado": "bronce",
+        "descripcion": "Completa Jungle Rumble en cualquier dificultad.",
+        "incluye": [
+          "ruins-romped"
+        ]
+      },
+      {
+        "id": "lawman",
+        "nombre": "Lawman",
+        "grado": "bronce",
+        "descripcion": "Completa Iron Jaw Gulch en cualquier dificultad.",
+        "incluye": [
+          "glumshanks-de-evilized"
+        ]
+      },
+      {
+        "id": "new-law-in-town",
+        "nombre": "New Law in Town",
+        "grado": "bronce",
+        "descripcion": "Completa Motleyville en cualquier dificultad.",
+        "incluye": [
+          "lawman"
+        ]
+      },
+      {
+        "id": "squid-squabble",
+        "nombre": "Squid Squabble",
+        "grado": "bronce",
+        "descripcion": "Completa Twisty Tunnels en cualquier dificultad.",
+        "incluye": [
+          "new-law-in-town"
+        ]
+      },
+      {
+        "id": "vexed-viper",
+        "nombre": "Vexed Viper",
+        "grado": "bronce",
+        "descripcion": "Completa Serpent's Peak en cualquier dificultad.",
+        "incluye": [
+          "squid-squabble"
+        ]
+      },
+      {
+        "id": "cold-caravan",
+        "nombre": "Cold Caravan",
+        "grado": "bronce",
+        "descripcion": "Completa Boney Islands en cualquier dificultad.",
+        "incluye": [
+          "vexed-viper"
+        ]
+      },
+      {
+        "id": "snowball-fight",
+        "nombre": "Snowball Fight!",
+        "grado": "bronce",
+        "descripcion": "Completa Winter Keep en cualquier dificultad.",
+        "incluye": [
+          "cold-caravan"
+        ]
+      },
+      {
+        "id": "blizzard-bailout",
+        "nombre": "Blizzard Bailout",
+        "grado": "bronce",
+        "descripcion": "Completa Frostfest Mountains en cualquier dificultad.",
+        "incluye": [
+          "snowball-fight"
+        ]
+      },
+      {
+        "id": "puppet-master-pounded",
+        "nombre": "Puppet Master Pounded",
+        "grado": "bronce",
+        "descripcion": "Completa Mesmeralda's Show en cualquier dificultad.",
+        "incluye": [
+          "blizzard-bailout"
+        ]
+      },
+      {
+        "id": "woods-wetted",
+        "nombre": "Woods Wetted",
+        "grado": "bronce",
+        "descripcion": "Completa Fantasm Forest en cualquier dificultad.",
+        "incluye": [
+          "puppet-master-pounded"
+        ]
+      },
+      {
+        "id": "kastle-krashed",
+        "nombre": "Kastle Krashed",
+        "grado": "bronce",
+        "descripcion": "Completa Kaos' Fortress en cualquier dificultad.",
+        "incluye": [
+          "woods-wetted"
+        ]
+      },
+      {
+        "id": "kalamity-averted",
+        "nombre": "Kalamity Averted",
+        "grado": "bronce",
+        "descripcion": "Completa Motherly Mayhem en cualquier dificultad.",
+        "incluye": [
+          "kastle-krashed"
+        ]
+      },
+      {
+        "id": "kaos-quashed",
+        "nombre": "Kaos Quashed",
+        "grado": "bronce",
+        "descripcion": "Completa Cloudbreak Core en cualquier dificultad.",
+        "incluye": [
+          "kalamity-averted"
+        ]
+      },
+      {
+        "id": "newsworthy",
+        "nombre": "Newsworthy",
+        "grado": "bronce",
+        "descripcion": "Lee el mensaje del día en el cartel de Woodburrow (necesita conexión).",
+        "noDisponible": true
+      },
+      {
+        "id": "boom",
+        "nombre": "Boom!",
+        "grado": "bronce",
+        "descripcion": "Lanza los fuegos artificiales de Woodburrow."
+      },
+      {
+        "id": "perch-plunge",
+        "nombre": "Perch Plunge",
+        "grado": "bronce",
+        "descripcion": "Tírate desde el árbol de Woodburrow."
+      },
+      {
+        "id": "golem-graveyard",
+        "nombre": "Golem Graveyard",
+        "grado": "bronce",
+        "descripcion": "Derrota a 10 gólems."
+      },
+      {
+        "id": "race-to-the-finish",
+        "nombre": "Race to the Finish",
+        "grado": "bronce",
+        "descripcion": "Completa tu primer nivel contrarreloj."
+      },
+      {
+        "id": "mad-dash",
+        "nombre": "Mad Dash",
+        "grado": "bronce",
+        "descripcion": "Consigue 3 estrellas en un nivel contrarreloj.",
+        "incluye": [
+          "race-to-the-finish"
+        ]
+      },
+      {
+        "id": "speed-demon",
+        "nombre": "Speed Demon",
+        "grado": "bronce",
+        "descripcion": "Consigue 3 estrellas en 3 niveles contrarreloj.",
+        "incluye": [
+          "mad-dash"
+        ]
+      },
+      {
+        "id": "reach-for-the-sky",
+        "nombre": "Reach for the Sky",
+        "grado": "bronce",
+        "descripcion": "Completa tu primer nivel de puntuación."
+      },
+      {
+        "id": "racking-up-the-points",
+        "nombre": "Racking Up the Points",
+        "grado": "bronce",
+        "descripcion": "Consigue 3 estrellas en un nivel de puntuación.",
+        "incluye": [
+          "reach-for-the-sky"
+        ]
+      },
+      {
+        "id": "high-roller",
+        "nombre": "High Roller",
+        "grado": "bronce",
+        "descripcion": "Consigue 3 estrellas en 3 niveles de puntuación.",
+        "incluye": [
+          "racking-up-the-points"
+        ]
+      },
+      {
+        "id": "new-challenger",
+        "nombre": "New Challenger",
+        "grado": "bronce",
+        "descripcion": "Completa tu primera misión extra."
+      },
+      {
+        "id": "up-and-coming",
+        "nombre": "Up and Coming",
+        "grado": "bronce",
+        "descripcion": "Consigue 3 estrellas en una misión extra.",
+        "incluye": [
+          "new-challenger"
+        ]
+      },
+      {
+        "id": "slings-and-arrows",
+        "nombre": "Slings and Arrows",
+        "grado": "bronce",
+        "descripcion": "Completa tu primera arena de supervivencia en equipo."
+      }
+    ]
+  },
+  {
+    "id": "skylanders-trap-team",
+    "nombre": "Skylanders Trap Team",
+    "saga": "Skylanders",
+    "anio": 2014,
+    "emulador": "Cemu",
+    "color": "#c2307c",
+    "imagen": "img/juegos/skylanders-trap-team.webp",
+    "caja": "#0e9ccb",
+    "logo": "img/juegos/skylanders-trap-team-logo.webp",
+    "fondo": "img/juegos/skylanders-trap-team-fondo.webp",
+    "personaje": "462",
+    "horas": 51.5,
+    "fuenteHoras": {
+      "nombre": "HowLongToBeat, visto en Deku Deals",
+      "url": "https://www.dekudeals.com/items/skylanders-trap-team"
+    },
+    "fuenteObjetivos": {
+      "nombre": "Exophase",
+      "url": "https://www.exophase.com/game/skylanders-trap-team-ps3/trophies/"
+    },
+    "avisos": [],
+    "titulosCemu": [
+      "0005000010181f00",
+      "000500001017c600"
+    ],
+    "objetivos": [
+      {
+        "id": "impossible",
+        "nombre": "IMPOSSIBLE!!!",
+        "grado": "platino",
+        "descripcion": "Consigue todos los demás trofeos."
+      },
+      {
+        "id": "savior-of-skylands-iv",
+        "nombre": "Savior of Skylands IV",
+        "grado": "oro",
+        "descripcion": "Termina la historia en cualquier dificultad.",
+        "incluye": [
+          "kaos-komeuppance"
+        ]
+      },
+      {
+        "id": "dream-a-little-nightmare",
+        "nombre": "Dream a Little Nightmare",
+        "grado": "oro",
+        "descripcion": "Termina la historia en dificultad Pesadilla.",
+        "incluye": [
+          "savior-of-skylands-iv"
+        ]
+      },
+      {
+        "id": "chairman-of-the-rumble-club",
+        "nombre": "Chairman of the Rumble Club",
+        "grado": "oro",
+        "descripcion": "Completa todos los niveles de arena."
+      },
+      {
+        "id": "ball-sprawler",
+        "nombre": "Ball Sprawler",
+        "grado": "plata",
+        "descripcion": "Capítulo 8: tira 12 bolas doradas por la cascada del estanque de meditación."
+      },
+      {
+        "id": "look-ma-no-rockets",
+        "nombre": "Look Ma, No Rockets!",
+        "grado": "plata",
+        "descripcion": "Capítulo 15: derriba 30 piratas aéreos sin usar cohetes."
+      },
+      {
+        "id": "star-star",
+        "nombre": "Star Star",
+        "grado": "plata",
+        "descripcion": "Consigue 50 estrellas en el modo Kaos."
+      },
+      {
+        "id": "all-the-way-up",
+        "nombre": "All the Way Up!",
+        "grado": "plata",
+        "descripcion": "Sube a un Skylander al nivel 20.",
+        "auto": {
+          "tipo": "nivel",
+          "valor": 20
+        }
+      },
+      {
+        "id": "soda-saver",
+        "nombre": "Soda Saver",
+        "grado": "bronce",
+        "descripcion": "Completa el capítulo 1."
+      },
+      {
+        "id": "now-you-know-it-all",
+        "nombre": "Now YOU Know It All",
+        "grado": "bronce",
+        "descripcion": "Completa el capítulo 2.",
+        "incluye": [
+          "soda-saver"
+        ]
+      },
+      {
+        "id": "chompy-champ",
+        "nombre": "Chompy Champ",
+        "grado": "bronce",
+        "descripcion": "Completa el capítulo 3.",
+        "incluye": [
+          "now-you-know-it-all"
+        ]
+      },
+      {
+        "id": "bird-buddy",
+        "nombre": "Bird Buddy",
+        "grado": "bronce",
+        "descripcion": "Completa el capítulo 4.",
+        "incluye": [
+          "chompy-champ"
+        ]
+      },
+      {
+        "id": "master-of-chefs",
+        "nombre": "Master of Chefs",
+        "grado": "bronce",
+        "descripcion": "Completa el capítulo 5.",
+        "incluye": [
+          "bird-buddy"
+        ]
+      },
+      {
+        "id": "squid-seeker",
+        "nombre": "Squid Seeker",
+        "grado": "bronce",
+        "descripcion": "Completa el capítulo 6.",
+        "incluye": [
+          "master-of-chefs"
+        ]
+      },
+      {
+        "id": "swamp-survivor",
+        "nombre": "Swamp Survivor",
+        "grado": "bronce",
+        "descripcion": "Completa el capítulo 7.",
+        "incluye": [
+          "squid-seeker"
+        ]
+      },
+      {
+        "id": "dreamcatcher-catcher",
+        "nombre": "Dreamcatcher Catcher",
+        "grado": "bronce",
+        "descripcion": "Completa el capítulo 8.",
+        "incluye": [
+          "swamp-survivor"
+        ]
+      },
+      {
+        "id": "lumber-liberator",
+        "nombre": "Lumber Liberator",
+        "grado": "bronce",
+        "descripcion": "Completa el capítulo 9.",
+        "incluye": [
+          "dreamcatcher-catcher"
+        ]
+      },
+      {
+        "id": "aroma-avenger",
+        "nombre": "Aroma Avenger",
+        "grado": "bronce",
+        "descripcion": "Completa el capítulo 10.",
+        "incluye": [
+          "lumber-liberator"
+        ]
+      },
+      {
+        "id": "krankcase-kapturer",
+        "nombre": "Krankcase Kapturer",
+        "grado": "bronce",
+        "descripcion": "Completa el capítulo 11.",
+        "incluye": [
+          "aroma-avenger"
+        ]
+      },
+      {
+        "id": "clock-crusader",
+        "nombre": "Clock Crusader",
+        "grado": "bronce",
+        "descripcion": "Completa el capítulo 12.",
+        "incluye": [
+          "krankcase-kapturer"
+        ]
+      },
+      {
+        "id": "back-from-the-future",
+        "nombre": "Back From the Future",
+        "grado": "bronce",
+        "descripcion": "Completa el capítulo 13.",
+        "incluye": [
+          "clock-crusader"
+        ]
+      },
+      {
+        "id": "rocket-recoverer",
+        "nombre": "Rocket Recoverer",
+        "grado": "bronce",
+        "descripcion": "Completa el capítulo 14.",
+        "incluye": [
+          "back-from-the-future"
+        ]
+      },
+      {
+        "id": "squadron-star",
+        "nombre": "Squadron Star",
+        "grado": "bronce",
+        "descripcion": "Completa el capítulo 15.",
+        "incluye": [
+          "rocket-recoverer"
+        ]
+      },
+      {
+        "id": "desert-dominator",
+        "nombre": "Desert Dominator",
+        "grado": "bronce",
+        "descripcion": "Completa el capítulo 16.",
+        "incluye": [
+          "squadron-star"
+        ]
+      },
+      {
+        "id": "royal-flusher",
+        "nombre": "Royal Flusher",
+        "grado": "bronce",
+        "descripcion": "Completa el capítulo 17.",
+        "incluye": [
+          "desert-dominator"
+        ]
+      },
+      {
+        "id": "kaos-komeuppance",
+        "nombre": "Kaos Komeuppance",
+        "grado": "bronce",
+        "descripcion": "Completa el capítulo 18.",
+        "incluye": [
+          "royal-flusher"
+        ]
+      },
+      {
+        "id": "statue-smasher",
+        "nombre": "Statue Smasher",
+        "grado": "bronce",
+        "descripcion": "Capítulo 3: destruye 4 cabezas de Chompy de piedra."
+      },
+      {
+        "id": "preemptive-power",
+        "nombre": "Preemptive Power",
+        "grado": "bronce",
+        "descripcion": "Capítulo 4: destruye una nave de desembarco."
+      },
+      {
+        "id": "cannon-completest",
+        "nombre": "Cannon Completest",
+        "grado": "bronce",
+        "descripcion": "Capítulo 5: destruye 8 transportes trol en la parte de vuelo."
+      },
+      {
+        "id": "pipe-down",
+        "nombre": "Pipe Down",
+        "grado": "bronce",
+        "descripcion": "Capítulo 6: destruye 4 pilas de tuberías con la grúa."
+      },
+      {
+        "id": "no-coins-left-behind",
+        "nombre": "No Coins Left Behind",
+        "grado": "bronce",
+        "descripcion": "Capítulo 7: recoge 20 monedas siguiendo a Marsha por la niebla."
+      },
+      {
+        "id": "evilikin-eliminator",
+        "nombre": "Evilikin Eliminator",
+        "grado": "bronce",
+        "descripcion": "Capítulo 9: dispara a 20 corredores Evilikin en la parte de vuelo."
+      },
+      {
+        "id": "no-goo-for-you",
+        "nombre": "No Goo For You!",
+        "grado": "bronce",
+        "descripcion": "Capítulo 10: llega a Splash Station sin daño de la sustancia viscosa."
+      },
+      {
+        "id": "ride-the-rails",
+        "nombre": "Ride the Rails",
+        "grado": "bronce",
+        "descripcion": "Capítulo 11: viaja en el tren hasta el final de la vía."
+      },
+      {
+        "id": "da-pinchy-defacer",
+        "nombre": "Da Pinchy Defacer",
+        "grado": "bronce",
+        "descripcion": "Capítulo 12: destruye 5 estatuas de Da Pinchy."
+      },
+      {
+        "id": "just-to-be-safe",
+        "nombre": "Just to be Safe",
+        "grado": "bronce",
+        "descripcion": "Capítulo 13: derrota a todas las unidades de escudo en la parte de vuelo."
+      },
+      {
+        "id": "exhaust-all-possibilities",
+        "nombre": "Exhaust All Possibilities",
+        "grado": "bronce",
+        "descripcion": "Capítulo 14: gana en la arena sin que te dé el fuego del cohete."
+      },
+      {
+        "id": "garden-gladiator",
+        "nombre": "Garden Gladiator",
+        "grado": "bronce",
+        "descripcion": "Capítulo 16: destruye 10 cactus."
+      },
+      {
+        "id": "highwire-act",
+        "nombre": "Highwire Act",
+        "grado": "bronce",
+        "descripcion": "Capítulo 17: supera los puzles de baldosas sin caerte."
+      },
+      {
+        "id": "do-a-barrel-roll",
+        "nombre": "Do a Barrel Roll",
+        "grado": "bronce",
+        "descripcion": "Capítulo 18: recoge 9 monedas mientras caes por Machine Heart."
+      },
+      {
+        "id": "kaos-mode-master",
+        "nombre": "Kaos Mode Master",
+        "grado": "bronce",
+        "descripcion": "Derrota a 100 enemigos en el modo Kaos."
+      },
+      {
+        "id": "arena-mogul",
+        "nombre": "Arena Mogul",
+        "grado": "bronce",
+        "descripcion": "Desbloquea la arena especial de Brock."
+      },
+      {
+        "id": "not-out-of-your-element",
+        "nombre": "Not Out of Your Element",
+        "grado": "bronce",
+        "descripcion": "Abre tu primera zona elemental."
+      },
+      {
+        "id": "hero-hunter",
+        "nombre": "Hero Hunter",
+        "grado": "bronce",
+        "descripcion": "Captura a 10 villanos."
+      },
+      {
+        "id": "skystones-scavenger",
+        "nombre": "Skystones Scavenger",
+        "grado": "bronce",
+        "descripcion": "Consigue 20 Skystones."
+      },
+      {
+        "id": "wow-that-s-tough",
+        "nombre": "Wow, That's Tough!",
+        "grado": "bronce",
+        "descripcion": "Llega al rango 5 de maestro del portal."
+      },
+      {
+        "id": "road-to-redemption",
+        "nombre": "Road to Redemption",
+        "grado": "bronce",
+        "descripcion": "Completa la misión de un villano capturado."
+      }
+    ]
+  },
+  {
+    "id": "skylanders-superchargers",
+    "nombre": "Skylanders SuperChargers",
+    "saga": "Skylanders",
+    "anio": 2015,
+    "emulador": "Cemu",
+    "color": "#d8382c",
+    "imagen": "img/juegos/skylanders-superchargers.webp",
+    "caja": "#0e9ccb",
+    "logo": "img/juegos/skylanders-superchargers-logo.webp",
+    "fondo": "img/juegos/skylanders-superchargers-fondo.webp",
+    "personaje": "3412",
+    "horas": 22,
+    "fuenteHoras": {
+      "nombre": "Cubiq",
+      "url": "https://cubiq.ru/gametime/skylanders-superchargers/"
+    },
+    "fuenteObjetivos": {
+      "nombre": "VGTimes",
+      "url": "https://vgtimes.ru/games/skylanders-superchargers/achievements-and-trophies/ps3/"
+    },
+    "avisos": [
+      {
+        "objetivo": "ooh-shiny",
+        "texto": "Un emblema pide carreras en línea, que ya no funcionan. El platino solo exige 12, así que ese puedes saltártelo."
+      }
+    ],
+    "titulosCemu": [
+      "00050000101bfc00",
+      "00050000101b8500"
+    ],
+    "objetivos": [
+      {
+        "id": "supercharged",
+        "nombre": "SuperCharged",
+        "grado": "platino",
+        "descripcion": "Consigue todos los demás trofeos."
+      },
+      {
+        "id": "eon-s-elite",
+        "nombre": "Eon's Elite",
+        "grado": "oro",
+        "descripcion": "Termina la historia en dificultad Pesadilla.",
+        "incluye": [
+          "light-giver"
+        ]
+      },
+      {
+        "id": "best-driver-in-skylands",
+        "nombre": "Best Driver in Skylands",
+        "grado": "oro",
+        "descripcion": "Consigue todas las estrellas de vehículos terrestres."
+      },
+      {
+        "id": "light-giver",
+        "nombre": "Light Giver",
+        "grado": "oro",
+        "descripcion": "Derrota a la Oscuridad en cualquier dificultad.",
+        "incluye": [
+          "raiding-the-raiders"
+        ]
+      },
+      {
+        "id": "ooh-shiny",
+        "nombre": "Ooh, Shiny",
+        "grado": "oro",
+        "descripcion": "Consigue el oro en 12 emblemas.",
+        "incluye": [
+          "gold-standard"
+        ]
+      },
+      {
+        "id": "pair-of-quarters-and-a-nickel",
+        "nombre": "Pair of Quarters and a Nickel",
+        "grado": "plata",
+        "descripcion": "Llega al rango 55 de maestro del portal.",
+        "incluye": [
+          "quarter-nickel-dime"
+        ]
+      },
+      {
+        "id": "pair-of-quarters-pair-of-dimes",
+        "nombre": "Pair of Quarters, Pair of Dimes",
+        "grado": "plata",
+        "descripcion": "Llega al rango 70 de maestro del portal.",
+        "incluye": [
+          "pair-of-quarters-and-a-nickel"
+        ]
+      },
+      {
+        "id": "perfect-pair",
+        "nombre": "Perfect Pair",
+        "grado": "plata",
+        "descripcion": "Derrota a un enemigo estando supercargado."
+      },
+      {
+        "id": "pole-position",
+        "nombre": "Pole Position",
+        "grado": "plata",
+        "descripcion": "Gana una carrera en cada dificultad.",
+        "incluye": [
+          "catch-me-if-you-can"
+        ]
+      },
+      {
+        "id": "driver-s-ed",
+        "nombre": "Driver's Ed",
+        "grado": "plata",
+        "descripcion": "Completa entera una misión de piloto de Buzz."
+      },
+      {
+        "id": "jail-break",
+        "nombre": "Jail Break",
+        "grado": "bronce",
+        "descripcion": "Completa The Rift to Skylands."
+      },
+      {
+        "id": "sock-sniffer",
+        "nombre": "Sock Sniffer",
+        "grado": "bronce",
+        "descripcion": "Completa The Cloudbreather's Crag.",
+        "incluye": [
+          "jail-break"
+        ]
+      },
+      {
+        "id": "cloud-kingdom-clearer",
+        "nombre": "Cloud Kingdom Clearer",
+        "grado": "bronce",
+        "descripcion": "Completa The Cloud Kingdom.",
+        "incluye": [
+          "sock-sniffer"
+        ]
+      },
+      {
+        "id": "back-where-you-belong",
+        "nombre": "Back Where You Belong",
+        "grado": "bronce",
+        "descripcion": "Completa Land of the Undead.",
+        "incluye": [
+          "cloud-kingdom-clearer"
+        ]
+      },
+      {
+        "id": "brawl-to-the-wall",
+        "nombre": "Brawl to the Wall",
+        "grado": "bronce",
+        "descripcion": "Completa Battlebrawl Island.",
+        "incluye": [
+          "back-where-you-belong"
+        ]
+      },
+      {
+        "id": "knowledge-is-power",
+        "nombre": "Knowledge Is Power",
+        "grado": "bronce",
+        "descripcion": "Completa The Spell Punk Library.",
+        "incluye": [
+          "brawl-to-the-wall"
+        ]
+      },
+      {
+        "id": "yard-work",
+        "nombre": "Yard Work",
+        "grado": "bronce",
+        "descripcion": "Completa Gadfly Glades.",
+        "incluye": [
+          "knowledge-is-power"
+        ]
+      },
+      {
+        "id": "chicken-bites",
+        "nombre": "Chicken Bites",
+        "grado": "bronce",
+        "descripcion": "Completa Cap'n Cluck's Chicken HQ.",
+        "incluye": [
+          "yard-work"
+        ]
+      },
+      {
+        "id": "vacation-getaway",
+        "nombre": "Vacation Getaway",
+        "grado": "bronce",
+        "descripcion": "Completa Monstrous Isles.",
+        "incluye": [
+          "chicken-bites"
+        ]
+      },
+      {
+        "id": "demolition-derby",
+        "nombre": "Demolition Derby",
+        "grado": "bronce",
+        "descripcion": "Completa Ridepocalypse Demo Derby.",
+        "incluye": [
+          "vacation-getaway"
+        ]
+      },
+      {
+        "id": "power-of-attraction",
+        "nombre": "Power of Attraction",
+        "grado": "bronce",
+        "descripcion": "Completa Vault of the Ancients.",
+        "incluye": [
+          "demolition-derby"
+        ]
+      },
+      {
+        "id": "raiding-the-raiders",
+        "nombre": "Raiding the Raiders",
+        "grado": "bronce",
+        "descripcion": "Completa The Bandit Train.",
+        "incluye": [
+          "power-of-attraction"
+        ]
+      },
+      {
+        "id": "dime",
+        "nombre": "Dime",
+        "grado": "bronce",
+        "descripcion": "Llega al rango 10 de maestro del portal."
+      },
+      {
+        "id": "quarter",
+        "nombre": "Quarter",
+        "grado": "bronce",
+        "descripcion": "Llega al rango 25 de maestro del portal.",
+        "incluye": [
+          "dime"
+        ]
+      },
+      {
+        "id": "quarter-nickel-dime",
+        "nombre": "Quarter, Nickel, Dime",
+        "grado": "bronce",
+        "descripcion": "Llega al rango 40 de maestro del portal.",
+        "incluye": [
+          "quarter"
+        ]
+      },
+      {
+        "id": "ready-to-roll",
+        "nombre": "Ready to Roll",
+        "grado": "bronce",
+        "descripcion": "Equipa tu primera modificación."
+      },
+      {
+        "id": "check-out-my-ride",
+        "nombre": "Check Out My Ride",
+        "grado": "bronce",
+        "descripcion": "Equipa 3 modificaciones distintas en un vehículo.",
+        "incluye": [
+          "ready-to-roll"
+        ]
+      },
+      {
+        "id": "mod-master",
+        "nombre": "Mod Master",
+        "grado": "bronce",
+        "descripcion": "Consigue 4 modificaciones de vehículo."
+      },
+      {
+        "id": "grease-monkey",
+        "nombre": "Grease Monkey",
+        "grado": "bronce",
+        "descripcion": "Mejora un vehículo al máximo.",
+        "auto": {
+          "tipo": "vehiculo"
+        }
+      },
+      {
+        "id": "horn-honker",
+        "nombre": "Horn Honker",
+        "grado": "bronce",
+        "descripcion": "Toca el claxon por primera vez."
+      },
+      {
+        "id": "wanna-race",
+        "nombre": "Wanna Race?",
+        "grado": "bronce",
+        "descripcion": "Termina una carrera."
+      },
+      {
+        "id": "catch-me-if-you-can",
+        "nombre": "Catch Me If You Can",
+        "grado": "bronce",
+        "descripcion": "Gana una carrera en cualquier dificultad.",
+        "incluye": [
+          "wanna-race"
+        ]
+      },
+      {
+        "id": "road-trip",
+        "nombre": "Road Trip",
+        "grado": "bronce",
+        "descripcion": "Súbete a un vehículo en cooperativo."
+      },
+      {
+        "id": "the-real-collector",
+        "nombre": "The Real Collector",
+        "grado": "bronce",
+        "descripcion": "Consigue 43 Skystones."
+      },
+      {
+        "id": "skystones-savant",
+        "nombre": "Skystones Savant",
+        "grado": "bronce",
+        "descripcion": "Gana 15 partidas de Skystones: Overdrive."
+      },
+      {
+        "id": "feng-shui",
+        "nombre": "Feng Shui",
+        "grado": "bronce",
+        "descripcion": "Ten 5 tesoros legendarios activos a la vez en la Academia."
+      },
+      {
+        "id": "archaeologist",
+        "nombre": "Archaeologist",
+        "grado": "bronce",
+        "descripcion": "Consigue 10 tesoros legendarios."
+      },
+      {
+        "id": "live-wire-locksmith",
+        "nombre": "Live Wire Locksmith",
+        "grado": "bronce",
+        "descripcion": "Resuelve 15 cerraduras eléctricas."
+      },
+      {
+        "id": "gold-standard",
+        "nombre": "Gold Standard",
+        "grado": "bronce",
+        "descripcion": "Consigue 6 emblemas de oro."
+      },
+      {
+        "id": "hugo-s-hero",
+        "nombre": "Hugo's Hero",
+        "grado": "bronce",
+        "descripcion": "Completa 10 misiones de Hugo."
+      },
+      {
+        "id": "tessa-s-traveler",
+        "nombre": "Tessa's Traveler",
+        "grado": "bronce",
+        "descripcion": "Completa 10 misiones de Tessa."
+      }
+    ]
+  },
+  {
+    "id": "skylanders-imaginators",
+    "nombre": "Skylanders Imaginators",
+    "saga": "Skylanders",
+    "anio": 2016,
+    "emulador": "Cemu",
+    "color": "#6b48c8",
+    "imagen": "img/juegos/skylanders-imaginators.webp",
+    "caja": "#0e9ccb",
+    "logo": "img/juegos/skylanders-imaginators-logo.webp",
+    "fondo": "img/juegos/skylanders-imaginators-fondo.webp",
+    "personaje": "601",
+    "horas": 59,
+    "fuenteHoras": {
+      "nombre": "HowLongToBeat, visto en Deku Deals",
+      "url": "https://www.dekudeals.com/items/skylanders-imaginators"
+    },
+    "fuenteObjetivos": {
+      "nombre": "Cheat Code Central",
+      "url": "https://www.cheatcc.com/?p=83415"
+    },
+    "avisos": [],
+    "titulosCemu": [
+      "00050000101fb100",
+      "00050000101f4d00"
+    ],
+    "objetivos": [
+      {
+        "id": "prolander",
+        "nombre": "Prolander",
+        "grado": "platino",
+        "descripcion": "Consigue todos los demás trofeos."
+      },
+      {
+        "id": "savior-of-skylands-vi",
+        "nombre": "Savior of Skylands VI",
+        "grado": "oro",
+        "descripcion": "Termina la historia en cualquier dificultad."
+      },
+      {
+        "id": "whoa-that-s-high",
+        "nombre": "Whoa! That's High!",
+        "grado": "oro",
+        "descripcion": "Consigue 20 estrellas de objetivo.",
+        "incluye": [
+          "getting-serious-here"
+        ]
+      },
+      {
+        "id": "fear-the-gear",
+        "nombre": "Fear the Gear!",
+        "grado": "oro",
+        "descripcion": "Equipa a un Imaginator entero con piezas definitivas.",
+        "incluye": [
+          "not-a-myth-anymore"
+        ]
+      },
+      {
+        "id": "big-winner",
+        "nombre": "Big Winner!",
+        "grado": "plata",
+        "descripcion": "The Lair of Kaos: revienta el marcador de Kaos a puntos."
+      },
+      {
+        "id": "black-belt",
+        "nombre": "Black Belt",
+        "grado": "plata",
+        "descripcion": "Sube a un Sensei al nivel 20.",
+        "auto": {
+          "tipo": "nivel",
+          "valor": 20,
+          "ids": [
+            601,
+            602,
+            603,
+            604,
+            605,
+            606,
+            607,
+            608,
+            609,
+            610,
+            611,
+            612,
+            613,
+            614,
+            615,
+            616,
+            617,
+            618,
+            619,
+            620,
+            621,
+            622,
+            623,
+            624,
+            625,
+            626,
+            627,
+            628,
+            629,
+            630,
+            631
+          ]
+        }
+      },
+      {
+        "id": "gong-bonger",
+        "nombre": "Gong Bonger",
+        "grado": "plata",
+        "descripcion": "Completa 3 desafíos de gong de batalla."
+      },
+      {
+        "id": "great-gladiator",
+        "nombre": "Great Gladiator",
+        "grado": "plata",
+        "descripcion": "Completa 3 aventuras en Battlefield Blitz, Battleship u Operation: More War."
+      },
+      {
+        "id": "imagine-all-that-imaginite",
+        "nombre": "Imagine All That Imaginite!",
+        "grado": "plata",
+        "descripcion": "Abre 50 cofres de Imaginite."
+      },
+      {
+        "id": "local-liberator",
+        "nombre": "Local Liberator",
+        "grado": "plata",
+        "descripcion": "Completa 3 aventuras en Calamity City o Trouble Town."
+      },
+      {
+        "id": "no-madness-for-you",
+        "nombre": "No Madness For You!",
+        "grado": "plata",
+        "descripcion": "Completa 3 aventuras en Mausoleum of Madness o Danger Dungeon."
+      },
+      {
+        "id": "not-a-myth-anymore",
+        "nombre": "Not a Myth Anymore!",
+        "grado": "plata",
+        "descripcion": "Equipa un arma definitiva a un Imaginator."
+      },
+      {
+        "id": "what-no-damage",
+        "nombre": "What? No Damage???",
+        "grado": "plata",
+        "descripcion": "Cradle of Creation: supera el desafío del gong sin recibir daño."
+      },
+      {
+        "id": "off-and-running",
+        "nombre": "Off and Running!",
+        "grado": "bronce",
+        "descripcion": "Completa Cradle of Creation."
+      },
+      {
+        "id": "two-down",
+        "nombre": "Two Down!",
+        "grado": "bronce",
+        "descripcion": "Completa Mushroom River."
+      },
+      {
+        "id": "road-scholar",
+        "nombre": "Road Scholar",
+        "grado": "bronce",
+        "descripcion": "Completa Scholarville."
+      },
+      {
+        "id": "storm-stopper",
+        "nombre": "Storm Stopper",
+        "grado": "bronce",
+        "descripcion": "Completa Shellmont Shores."
+      },
+      {
+        "id": "battleship-borrower",
+        "nombre": "Battleship Borrower",
+        "grado": "bronce",
+        "descripcion": "Completa Sky Fortress."
+      },
+      {
+        "id": "fizz-fixer",
+        "nombre": "Fizz Fixer",
+        "grado": "bronce",
+        "descripcion": "Completa Fizzland."
+      },
+      {
+        "id": "hardcore-gamer",
+        "nombre": "Hardcore Gamer",
+        "grado": "bronce",
+        "descripcion": "Completa Golden Arcade."
+      },
+      {
+        "id": "brainwash-buster",
+        "nombre": "Brainwash Buster",
+        "grado": "bronce",
+        "descripcion": "Completa Dragon Temple."
+      },
+      {
+        "id": "cake-maker",
+        "nombre": "Cake Maker",
+        "grado": "bronce",
+        "descripcion": "Completa Abandoned Amusement Park."
+      },
+      {
+        "id": "foiled-again",
+        "nombre": "Foiled Again",
+        "grado": "bronce",
+        "descripcion": "Completa The Lair of Kaos."
+      },
+      {
+        "id": "i-ll-take-the-next-one",
+        "nombre": "I'll Take the Next One",
+        "grado": "bronce",
+        "descripcion": "Mushroom River: deja a Eruptor y baja el río solo en una balsa."
+      },
+      {
+        "id": "demolitionist",
+        "nombre": "Demolitionist",
+        "grado": "bronce",
+        "descripcion": "Scholarville: explota 15 cajas y barriles."
+      },
+      {
+        "id": "banananas",
+        "nombre": "Banananas!",
+        "grado": "bronce",
+        "descripcion": "Shellmont Shores: come 5 racimos de plátanos."
+      },
+      {
+        "id": "wrecking-baller",
+        "nombre": "Wrecking Baller",
+        "grado": "bronce",
+        "descripcion": "Sky Fortress: destruye todas las cajas con la bola de demolición."
+      },
+      {
+        "id": "fizzy-landscaping",
+        "nombre": "Fizzy Landscaping",
+        "grado": "bronce",
+        "descripcion": "Fizzland: quita 9 árboles con las botellas de refresco."
+      },
+      {
+        "id": "king-of-cake",
+        "nombre": "King of Cake",
+        "grado": "bronce",
+        "descripcion": "Golden Arcade: pasa de 4.000 puntos en el juego de los dulces."
+      },
+      {
+        "id": "the-ultimate-tourist",
+        "nombre": "The Ultimate Tourist",
+        "grado": "bronce",
+        "descripcion": "Dragon Temple: visita todas las islas al descender."
+      },
+      {
+        "id": "no-hill-too-steep",
+        "nombre": "No Hill Too Steep!",
+        "grado": "bronce",
+        "descripcion": "Abandoned Amusement Park: destruye 25 rocas que caen."
+      },
+      {
+        "id": "just-getting-started",
+        "nombre": "Just Getting Started",
+        "grado": "bronce",
+        "descripcion": "Desbloquea tu primer reino elemental Sensei."
+      },
+      {
+        "id": "sky-chi-for-ye",
+        "nombre": "Sky-Chi for Ye",
+        "grado": "bronce",
+        "descripcion": "Abre un santuario Sensei."
+      },
+      {
+        "id": "star-voyager",
+        "nombre": "Star Voyager",
+        "grado": "bronce",
+        "descripcion": "Completa los tres objetivos de estrella de un capítulo."
+      },
+      {
+        "id": "no-longer-a-noob",
+        "nombre": "No Longer a Noob!",
+        "grado": "bronce",
+        "descripcion": "Consigue 5 estrellas de objetivo."
+      },
+      {
+        "id": "getting-serious-here",
+        "nombre": "Getting Serious Here",
+        "grado": "bronce",
+        "descripcion": "Consigue 10 estrellas de objetivo.",
+        "incluye": [
+          "no-longer-a-noob"
+        ]
+      },
+      {
+        "id": "self-reflection",
+        "nombre": "Self Reflection",
+        "grado": "bronce",
+        "descripcion": "Hazte un selfi en la Sala de los Selfis."
+      },
+      {
+        "id": "k-troll-king",
+        "nombre": "K-TROLL King",
+        "grado": "bronce",
+        "descripcion": "Gana 10 desafíos de Troll Radio."
+      },
+      {
+        "id": "lock-yes",
+        "nombre": "Lock YES!",
+        "grado": "bronce",
+        "descripcion": "Resuelve 10 cerraduras."
+      },
+      {
+        "id": "clash-titan",
+        "nombre": "Clash Titan",
+        "grado": "bronce",
+        "descripcion": "Gana 10 partidas de Creation Clash."
+      },
+      {
+        "id": "secret-spelunker",
+        "nombre": "Secret Spelunker",
+        "grado": "bronce",
+        "descripcion": "Métete por la madriguera del mapa."
+      },
+      {
+        "id": "ooh-rare",
+        "nombre": "Ooh – rare!",
+        "grado": "bronce",
+        "descripcion": "Equipa un arma rara a un Imaginator."
+      },
+      {
+        "id": "really-is-epic",
+        "nombre": "Really is Epic",
+        "grado": "bronce",
+        "descripcion": "Equipa un arma épica a un Imaginator."
+      }
+    ]
+  }
+]

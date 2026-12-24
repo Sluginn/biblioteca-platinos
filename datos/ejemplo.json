@@ -1,0 +1,312 @@
+{
+ "figuras": [
+  {
+   "clave": "16-0",
+   "id": 16,
+   "nombre": "Spyro",
+   "nivel": 20,
+   "oro": 0,
+   "segundos": 46080
+  },
+  {
+   "clave": "102-4614",
+   "id": 102,
+   "nombre": "Crusher",
+   "nivel": 15,
+   "oro": 0,
+   "segundos": 33120
+  },
+  {
+   "clave": "19-0",
+   "id": 19,
+   "nombre": "Trigger Happy",
+   "nivel": 20,
+   "oro": 0,
+   "segundos": 45720
+  },
+  {
+   "clave": "14-0",
+   "id": 14,
+   "nombre": "Gill Grunt",
+   "nivel": 13,
+   "oro": 0,
+   "segundos": 16560
+  },
+  {
+   "clave": "100-4096",
+   "id": 100,
+   "nombre": "Jet Vac",
+   "nivel": 9,
+   "oro": 0,
+   "segundos": 6840
+  },
+  {
+   "clave": "108-4096",
+   "id": 108,
+   "nombre": "Pop Fizz",
+   "nivel": 8,
+   "oro": 0,
+   "segundos": 4320
+  },
+  {
+   "clave": "1015-8192",
+   "id": 1015,
+   "nombre": "Wash Buckler (abajo)",
+   "nivel": 20,
+   "oro": 0,
+   "segundos": 37440
+  },
+  {
+   "clave": "2015-8192",
+   "id": 2015,
+   "nombre": "Wash Buckler (arriba)",
+   "nivel": 20,
+   "oro": 0,
+   "segundos": 40680
+  },
+  {
+   "clave": "1004-8192",
+   "id": 1004,
+   "nombre": "Blast Zone (abajo)",
+   "nivel": 14,
+   "oro": 0,
+   "segundos": 12960
+  },
+  {
+   "clave": "2010-8192",
+   "id": 2010,
+   "nombre": "Magna Charge (arriba)",
+   "nivel": 17,
+   "oro": 0,
+   "segundos": 18720
+  },
+  {
+   "clave": "3003-8192",
+   "id": 3003,
+   "nombre": "Scorp",
+   "nivel": 8,
+   "oro": 0,
+   "segundos": 5040
+  },
+  {
+   "clave": "462-12288",
+   "id": 462,
+   "nombre": "Snap Shot",
+   "nivel": 20,
+   "oro": 0,
+   "segundos": 35640
+  },
+  {
+   "clave": "458-12288",
+   "id": 458,
+   "nombre": "Wildfire",
+   "nivel": 18,
+   "oro": 0,
+   "segundos": 21960
+  },
+  {
+   "clave": "476-12288",
+   "id": 476,
+   "nombre": "Food Fight",
+   "nivel": 16,
+   "oro": 0,
+   "segundos": 17640
+  },
+  {
+   "clave": "478-12288",
+   "id": 478,
+   "nombre": "Krypt King",
+   "nivel": 11,
+   "oro": 0,
+   "segundos": 7920
+  },
+  {
+   "clave": "3412-16640",
+   "id": 3412,
+   "nombre": "Spitfire",
+   "nivel": 20,
+   "oro": 0,
+   "segundos": 31680
+  },
+  {
+   "clave": "3415-16640",
+   "id": 3415,
+   "nombre": "Super Shot Stealth Elf",
+   "nivel": 18,
+   "oro": 0,
+   "segundos": 19080
+  },
+  {
+   "clave": "3406-16640",
+   "id": 3406,
+   "nombre": "Stormblade",
+   "nivel": 15,
+   "oro": 0,
+   "segundos": 14040
+  },
+  {
+   "clave": "601-20480",
+   "id": 601,
+   "nombre": "King Pen",
+   "nivel": 20,
+   "oro": 0,
+   "segundos": 27360
+  },
+  {
+   "clave": "613-20480",
+   "id": 613,
+   "nombre": "Golden Queen",
+   "nivel": 19,
+   "oro": 0,
+   "segundos": 22320
+  },
+  {
+   "clave": "608-20480",
+   "id": 608,
+   "nombre": "Ember",
+   "nivel": 16,
+   "oro": 0,
+   "segundos": 15840
+  },
+  {
+   "clave": "630-20480",
+   "id": 630,
+   "nombre": "Crash Bandicoot",
+   "nivel": 14,
+   "oro": 0,
+   "segundos": 11880
+  }
+ ],
+ "uso": {
+  "skylanders-giants": {
+   "16-0": {
+    "segundos": 23040,
+    "nivel": 15
+   },
+   "102-4614": {
+    "segundos": 33120,
+    "nivel": 15
+   },
+   "19-0": {
+    "segundos": 11160,
+    "nivel": 11
+   },
+   "14-0": {
+    "segundos": 16560,
+    "nivel": 13
+   },
+   "100-4096": {
+    "segundos": 6840,
+    "nivel": 9
+   },
+   "108-4096": {
+    "segundos": 4320,
+    "nivel": 8
+   }
+  },
+  "skylanders-swap-force": {
+   "1015-8192": {
+    "segundos": 37440,
+    "nivel": 20
+   },
+   "2015-8192": {
+    "segundos": 40680,
+    "nivel": 20
+   },
+   "1004-8192": {
+    "segundos": 12960,
+    "nivel": 14
+   },
+   "2010-8192": {
+    "segundos": 18720,
+    "nivel": 17
+   },
+   "16-0": {
+    "segundos": 9720,
+    "nivel": 17
+   },
+   "19-0": {
+    "segundos": 14760,
+    "nivel": 16
+   },
+   "3003-8192": {
+    "segundos": 5040,
+    "nivel": 8
+   }
+  },
+  "skylanders-trap-team": {
+   "462-12288": {
+    "segundos": 31680,
+    "nivel": 20
+   },
+   "458-12288": {
+    "segundos": 21960,
+    "nivel": 18
+   },
+   "476-12288": {
+    "segundos": 17640,
+    "nivel": 16
+   },
+   "19-0": {
+    "segundos": 19800,
+    "nivel": 20
+   },
+   "16-0": {
+    "segundos": 5760,
+    "nivel": 19
+   },
+   "478-12288": {
+    "segundos": 7920,
+    "nivel": 11
+   }
+  },
+  "skylanders-superchargers": {
+   "3412-16640": {
+    "segundos": 24120,
+    "nivel": 20
+   },
+   "3415-16640": {
+    "segundos": 19080,
+    "nivel": 18
+   },
+   "3406-16640": {
+    "segundos": 14040,
+    "nivel": 15
+   },
+   "462-12288": {
+    "segundos": 3960,
+    "nivel": 20
+   },
+   "16-0": {
+    "segundos": 2880,
+    "nivel": 20
+   }
+  },
+  "skylanders-imaginators": {
+   "601-20480": {
+    "segundos": 27360,
+    "nivel": 20
+   },
+   "613-20480": {
+    "segundos": 22320,
+    "nivel": 19
+   },
+   "608-20480": {
+    "segundos": 15840,
+    "nivel": 16
+   },
+   "630-20480": {
+    "segundos": 11880,
+    "nivel": 14
+   },
+   "3412-16640": {
+    "segundos": 7560,
+    "nivel": 20
+   },
+   "16-0": {
+    "segundos": 4680,
+    "nivel": 20
+   }
+  }
+ }
+}

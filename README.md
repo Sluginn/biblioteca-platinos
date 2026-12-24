@@ -1,0 +1,95 @@
+# Biblioteca de platinos
+
+**[Ver la web](https://sluginn.github.io/biblioteca-platinos/)**
+
+Web estática para seguir mi progreso hacia el platino o el 100 % de cada juego, con un ranking de mis personajes más usados. HTML, CSS y JavaScript, sin librerías.
+
+## Archivos
+
+| Archivo | Qué contiene |
+|---|---|
+| `index.html` | La estructura de la página |
+| `css/estilos.css` | El diseño, con modo claro y oscuro |
+| `js/datos.js` | Carga los datos, calcula los porcentajes y guarda los cambios |
+| `js/pintar.js` | Convierte los datos en HTML |
+| `js/ranking.js` | Calcula y pinta el ranking de personajes |
+| `js/app.js` | El arranque y lo que pasa al pulsar cada cosa |
+| `datos/juegos.json` | Los juegos y sus objetivos |
+| `datos/progreso.json` | Los objetivos conseguidos, con su fecha |
+| `datos/partidas.json` | Horas jugadas y uso de cada personaje; lo escribe el programa |
+| `datos/personajes.json` | Nombre, elemento e imágenes de cada personaje |
+| `datos/ejemplo.json` | Datos inventados para el botón «Ver un ejemplo» |
+| `img/` | Carátulas, logos, fondos, elementos y personajes |
+| `programa/` | Lo que lee Cemu y actualiza los datos (Python) |
+
+## Verla en tu PC
+
+El navegador no deja leer los `.json` si abres `index.html` con doble clic. En Visual Studio Code, usa la extensión **Live Server**.
+
+## Actualización automática
+
+Abre `programa/iniciar.bat` antes de jugar. Necesita Python. El programa:
+
+- lee en Cemu los minutos jugados a cada juego;
+- mide cuánto usas cada personaje en cada juego, para el ranking;
+- lee el nivel, el oro y las mejoras de cada figura, y marca los objetivos que dicen «Se marca solo»;
+- abre la web en `http://localhost:8765`, donde lo que marques se guarda solo;
+- guarda copias de las partidas, para averiguar más adelante cómo apunta cada juego los capítulos;
+- si `publicar` es `true`, sube los cambios a GitHub cuando dejas de jugar.
+
+La primera vez crea `programa/config.json` con las carpetas. Si Cemu está en modo portable, pon su carpeta en `carpeta_cemu`.
+Para que arranque con Windows: pulsa Win+R, escribe `shell:startup` y pega ahí un acceso directo a `iniciar.bat`.
+
+El programa solo lee los archivos de Cemu y de las figuras; nunca los cambia.
+
+## Cambiar a una versión nueva de la web
+
+Para no perder tu progreso, copia de la carpeta vieja a la nueva `datos/progreso.json`, `datos/partidas.json`, `programa/config.json` y `programa/estado.json`.
+Si has añadido juegos desde la web, están en `datos/juegos.json`: pásalos también a la lista nueva.
+
+## Actualización a mano
+
+Sin el programa, pulsa **Editar progreso**, marca lo conseguido, pulsa **Guardar cambios** y pega cada texto en su archivo.
+
+`progreso.json` tiene esta forma:
+
+```json
+{ "skylanders-giants": { "rumbletown-ranger": "2026-12-24" } }
+```
+
+El platino no se guarda: la web lo da por conseguido cuando están todos los demás objetivos.
+El porcentaje es objetivos conseguidos entre objetivos totales; todos valen lo mismo.
+Para que un objetivo imposible no cuente, añádele `"noDisponible": true` en `juegos.json`.
+Marcar un objetivo da por hechos los de su lista `incluye`: terminar la historia incluye sus capítulos.
+
+## Añadir más juegos
+
+Pulsa **Editar progreso** y **Añadir juego**. El campo «Pestaña» agrupa los juegos: con más de un grupo salen las pestañas arriba, y con más de seis juegos, el buscador.
+
+El aspecto de cada juego se pone en `juegos.json`. Todo es opcional:
+
+| Campo | Para qué sirve |
+|---|---|
+| `imagen` | La carátula, con proporción 5:7 |
+| `caja` | El color de la caja de la carátula |
+| `logo` | El título, como imagen sin fondo |
+| `fondo` | El paisaje de detrás |
+| `color` | El color de fondo mientras no hay paisaje |
+| `personaje` | El personaje que sale hasta que haya uno más usado. Solo los juegos que lo tienen salen en el ranking |
+
+## Ranking
+
+Cada figura guarda cuánto tiempo ha pasado en el portal. El programa mira cuánto crece y se lo apunta al juego que está abierto.
+En Swap Force cada figura son dos mitades: cuentan como un solo personaje, con el tiempo de la mitad más usada.
+
+Las imágenes están en `img/personajes/`, con el número de la figura como nombre, y en `mini/` hay una copia pequeña.
+Las versiones especiales de una figura pueden tener su propia imagen: `16-6145.webp` es Spyro de la serie 2. Su número va en `personajes.json`, detrás del elemento: `"16": ["Spyro", "magia", ["6145"]]`. Sin ella sale la imagen normal.
+
+## Créditos
+
+Skylanders, sus personajes y sus imágenes son de Activision. Este es un proyecto de aficionado, sin ánimo de lucro.
+
+- Personajes, logos y fondos: [Portal Master Collection Vault](https://github.com/pinklemonade45/portal-master-collection-vault). El fondo de los personajes está quitado.
+- Logo de Imaginators: [Skylanders Collector](https://github.com/karasu-huginn/skylanders_collector).
+- Carátulas: [libretro-thumbnails](https://github.com/libretro-thumbnails) y, la de Swap Force, [PriceCharting](https://www.pricecharting.com/game/pal-wii-u/skylanders-swap-force).
+- Letras: [Lilita One](https://fonts.google.com/specimen/Lilita+One) y [Nunito Sans](https://fonts.google.com/specimen/Nunito+Sans), con licencia OFL.
