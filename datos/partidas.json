@@ -1,1 +1,28 @@
-{ "actualizado": null, "juegos": {}, "uso": {}, "figuras": [] }
+{
+  "actualizado": "2026-12-24T19:57",
+  "ultimo": "red-dead-redemption-2",
+  "juegos": {
+    "red-dead-redemption-2": {
+      "minutos": 991,
+      "ultima": "2026-11-21"
+    },
+    "outer-wilds": {
+      "minutos": 636,
+      "ultima": "2026-11-03"
+    },
+    "hades": {
+      "minutos": 455,
+      "ultima": "2026-05-15"
+    },
+    "cyberpunk-2077": {
+      "minutos": 119,
+      "ultima": "2022-11-27"
+    },
+    "dying-light": {
+      "minutos": 133,
+      "ultima": "2026-08-31"
+    }
+  },
+  "uso": {},
+  "figuras": []
+}
