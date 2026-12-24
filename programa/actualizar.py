@@ -9,6 +9,7 @@ import hashlib
 import json
 import os
 import subprocess
+import sys
 import threading
 import time
 import webbrowser
@@ -17,6 +18,7 @@ from datetime import date, datetime
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
+from urllib.request import urlopen
 
 import cemu
 import figuras
@@ -81,6 +83,7 @@ class Vigilante:
         self.ultimo_cambio = time.time()
 
     def vuelta(self):
+        self.mlc = cemu.buscar_mlc(self.config["carpeta_cemu"])  # por si Cemu se abre después por primera vez
         with cerrojo:
             juegos = leer_json(DATOS / "juegos.json", [])
             de_cemu = self.leer_tiempos(juegos)
@@ -257,7 +260,8 @@ class Vigilante:
 
     def publicar(self):
         def git(*orden):
-            return subprocess.run(["git", "-C", str(WEB), *orden], capture_output=True, text=True, timeout=120)
+            sin_ventana = getattr(subprocess, "CREATE_NO_WINDOW", 0)  # solo existe en Windows
+            return subprocess.run(["git", "-C", str(WEB), *orden], capture_output=True, text=True, timeout=120, creationflags=sin_ventana)
 
         self.ultimo_cambio = time.time()  # si falla, se reintenta pasado un rato
         try:
@@ -355,12 +359,26 @@ def crear_servidor(vigilante):
     return ThreadingHTTPServer(("127.0.0.1", puerto), Web)
 
 
+def ya_abierto(web):
+    try:
+        with urlopen(f"{web}estado", timeout=2) as respuesta:
+            return json.load(respuesta).get("programa") is True
+    except (OSError, ValueError):
+        return False
+
+
 def principal():
     config = cargar_config()
+    web = f"http://localhost:{config['puerto']}/"
+    abrir_web = "--sin-abrir" not in sys.argv  # al arrancar con Windows, se queda en segundo plano
+    if ya_abierto(web):  # dos a la vez se pisarían
+        print("El programa ya estaba en marcha.")
+        if abrir_web:
+            webbrowser.open(web)
+        return
     vigilante = Vigilante(config)
     servidor = crear_servidor(vigilante)
     threading.Thread(target=servidor.serve_forever, daemon=True).start()
-    web = f"http://localhost:{config['puerto']}/"
     print(f"Biblioteca abierta en {web}\nDeja esta ventana abierta mientras juegas. Ctrl+C para cerrar.")
     if not vigilante.mlc.is_dir():
         print(f"Aún no encuentro los datos de Cemu en {vigilante.mlc}.")
@@ -368,7 +386,8 @@ def principal():
         cuentas = steam.cuentas(vigilante.steam)
         print("Hay varias cuentas de Steam en este PC. Pon la tuya en cuenta_steam, en config.json: " + ", ".join(cuentas)
               if cuentas else f"Aún no encuentro los datos de Steam en {vigilante.steam}.")
-    webbrowser.open(web)
+    if abrir_web:
+        webbrowser.open(web)
     try:
         while True:
             try:

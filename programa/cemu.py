@@ -8,13 +8,14 @@ from pathlib import Path
 
 
 def buscar_mlc(carpeta_cemu=""):
-    """Encuentra la carpeta mlc01, donde Cemu guarda partidas y tiempo de juego."""
+    """Encuentra la carpeta mlc01, donde Cemu guarda partidas y tiempo de juego.
+
+    Cemu usa la carpeta "portable" que haya junto a Cemu.exe. Si no hay, usa la de Windows.
+    """
+    posibles = [Path(os.environ.get("APPDATA", "")) / "Cemu"]
     if carpeta_cemu:
-        base = Path(carpeta_cemu)
-        # Si existe la carpeta "portable" junto a Cemu.exe, Cemu la usa.
-        base = base / "portable" if (base / "portable").is_dir() else base
-    else:
-        base = Path(os.environ.get("APPDATA", "")) / "Cemu"
+        posibles = [Path(carpeta_cemu) / "portable", Path(carpeta_cemu)] + posibles
+    base = next((carpeta for carpeta in posibles if (carpeta / "settings.xml").is_file()), posibles[-1])
     try:
         elegida = ET.parse(base / "settings.xml").getroot().findtext("mlc_path")
         if elegida:

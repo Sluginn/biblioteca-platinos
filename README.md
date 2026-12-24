@@ -40,7 +40,7 @@ Abre `programa/iniciar.bat` antes de jugar. Necesita Python. El programa:
 
 La primera vez crea `programa/config.json` con las carpetas. Si Cemu está en modo portable, pon su carpeta en `carpeta_cemu`.
 Si en el PC se usan varias cuentas de Steam, pon el número de la tuya en `cuenta_steam`. El programa te dice cuáles hay y no mira las demás.
-Para que arranque con Windows: pulsa Win+R, escribe `shell:startup` y pega ahí un acceso directo a `iniciar.bat`.
+Para que arranque con Windows, sin ventana: pulsa Win+R, escribe `shell:startup` y crea ahí un acceso directo a `pyw "C:\ruta\programa\actualizar.py" --sin-abrir`. Con él en marcha, `iniciar.bat` solo abre la web.
 
 El programa solo lee los archivos de Cemu, de Steam y de las figuras; nunca los cambia. Para Steam no hace falta clave ni tener el perfil en público: los logros están guardados en el PC.
 
