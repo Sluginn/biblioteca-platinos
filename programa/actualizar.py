@@ -91,7 +91,7 @@ class Vigilante:
             self.averiguar_juego(tiempos, de_cemu)
             todas, tocadas = self.leer_figuras()
             nuevos = self.marcar_objetivos(juegos, todas, tocadas) + self.marcar_logros(juegos)
-            self.guardar_partidas(tiempos, todas, self.medir_uso(todas))
+            self.guardar_partidas(juegos, tiempos, todas, self.medir_uso(todas))
             self.copiar_partidas(juegos)
             escribir_json(ESTADO, self.estado)
         for nombre in nuevos:
@@ -197,7 +197,7 @@ class Vigilante:
         self.estado["segundos"] = antes | {f["clave"]: f["segundos"] for f in todas}
         return sumados
 
-    def guardar_partidas(self, tiempos, todas, sumados):
+    def guardar_partidas(self, juegos, tiempos, todas, sumados):
         ruta = DATOS / "partidas.json"
         antes = leer_json(ruta, {})
         uso = json.loads(json.dumps(antes.get("uso", {})))
@@ -206,11 +206,13 @@ class Vigilante:
                 del_juego = uso.setdefault(self.estado["juego"], {})
                 previo = del_juego.get(clave, {"segundos": 0})["segundos"]
                 del_juego[clave] = {"segundos": previo + datos["segundos"], "nivel": datos["nivel"]}
-        # Si un día falta una carpeta, se conserva lo que ya había.
+        # Si un día falta una carpeta, se conserva lo que ya había, salvo de los juegos que ya no se leen.
+        se_leen = {j["id"] for j in juegos if "steam" in j or "titulosCemu" in j}
+        minutos = {id_: t for id_, t in (antes.get("juegos", {}) | tiempos).items() if id_ in se_leen}
         lista = [{campo: f[campo] for campo in ("clave", "id", "nombre", "nivel", "oro", "segundos")}
                  for f in todas if figuras.es_personaje(f["id"])]
         ahora = {"ultimo": self.estado["ultimo"] or antes.get("ultimo"),
-                 "juegos": antes.get("juegos", {}) | tiempos, "uso": uso,
+                 "juegos": minutos, "uso": uso,
                  "figuras": lista or antes.get("figuras", [])}
         if any(ahora[clave] != antes.get(clave) for clave in ahora):
             escribir_json(ruta, {"actualizado": datetime.now().isoformat(timespec="minutes")} | ahora)
