@@ -1,1 +1,23 @@
-{}
+{
+  "red-dead-redemption-2": {
+    "Achievement1": "2024-05-01",
+    "Achievement2": "2024-03-18"
+  },
+  "outer-wilds": {
+    "HARMONIC_CONVERGENCE": "2025-11-20",
+    "GONE_IN_60_SECONDS": "2025-11-21",
+    "CARCINOGENS": "2026-11-02",
+    "CUTTING_IT_CLOSE": "2025-11-21"
+  },
+  "hades": {
+    "AchClearTartarus": "2026-02-18",
+    "AchClearAsphodel": "2026-02-19",
+    "AchGreaterCall": "2026-02-19",
+    "AchSkellyKills": "2026-05-15"
+  },
+  "dying-light": {
+    "ACH_1": "2026-08-31",
+    "ACH_23": "2026-08-31",
+    "ACH_38": "2026-08-31"
+  }
+}

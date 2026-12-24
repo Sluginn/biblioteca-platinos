@@ -1,6 +1,6 @@
 """Mantiene la biblioteca al día mientras juegas.
 
-Cada 20 segundos mira los minutos jugados en Cemu y las figuras, marca los
+Cada 20 segundos mira lo que guardan Cemu, las figuras y Steam, marca los
 objetivos que puede comprobar y guarda el resultado en datos/.
 También abre la web en este PC, donde lo que marques se guarda solo.
 """
@@ -20,6 +20,7 @@ from urllib.parse import unquote, urlsplit
 
 import cemu
 import figuras
+import steam
 
 PROGRAMA = Path(__file__).resolve().parent
 WEB = PROGRAMA.parent
@@ -30,6 +31,8 @@ CONFIG_INICIAL = {
     "carpeta_cemu": "",  # vacía: la busca en %APPDATA%\Cemu
     "carpeta_figuras": r"C:\projects\skylanders\figuras",
     "carpeta_copias": r"C:\projects\skylanders\copias-partidas",
+    "carpeta_steam": "",  # vacía: la busca sola
+    "cuenta_steam": "",  # vacía: si en este PC solo hay una cuenta, usa esa
     "puerto": 8765,
     "publicar": False,  # True: sube los cambios a GitHub al terminar de jugar
 }
@@ -68,8 +71,11 @@ class Vigilante:
     def __init__(self, config):
         self.config = config
         self.mlc = cemu.buscar_mlc(config["carpeta_cemu"])
+        self.steam = steam.buscar_steam(config["carpeta_steam"])
+        cuentas = steam.cuentas(self.steam)
+        self.cuenta = str(config["cuenta_steam"]) or (cuentas[0] if len(cuentas) == 1 else None)
         # Lo que se vio la última vez, para saber qué ha cambiado.
-        self.estado = {"tiempos": {}, "huellas": {}, "segundos": None, "juego": None, "copias": {}} | leer_json(ESTADO, {})
+        self.estado = {"tiempos": {}, "huellas": {}, "segundos": None, "juego": None, "ultimo": None, "copias": {}} | leer_json(ESTADO, {})
         self.partidas_vistas = {}
         self.sin_publicar = config["publicar"]
         self.ultimo_cambio = time.time()
@@ -77,10 +83,11 @@ class Vigilante:
     def vuelta(self):
         with cerrojo:
             juegos = leer_json(DATOS / "juegos.json", [])
-            tiempos = self.leer_tiempos(juegos)
-            self.averiguar_juego(tiempos)
+            de_cemu = self.leer_tiempos(juegos)
+            tiempos = de_cemu | self.leer_tiempos_steam(juegos)
+            self.averiguar_juego(tiempos, de_cemu)
             todas, tocadas = self.leer_figuras()
-            nuevos = self.marcar_objetivos(juegos, todas, tocadas)
+            nuevos = self.marcar_objetivos(juegos, todas, tocadas) + self.marcar_logros(juegos)
             self.guardar_partidas(tiempos, todas, self.medir_uso(todas))
             self.copiar_partidas(juegos)
             escribir_json(ESTADO, self.estado)
@@ -102,13 +109,21 @@ class Vigilante:
                 }
         return tiempos
 
-    def averiguar_juego(self, tiempos):
-        """El juego abierto es el único cuyo contador se ha movido."""
+    def leer_tiempos_steam(self, juegos):
+        if not self.cuenta:
+            return {}
+        por_numero = steam.tiempo_jugado(self.steam, self.cuenta)
+        return {j["id"]: por_numero[j["steam"]] for j in juegos if j.get("steam") in por_numero}
+
+    def averiguar_juego(self, tiempos, de_cemu):
+        """El último juego es el que ha movido su contador de tiempo."""
         movidos = [id_ for id_, t in tiempos.items() if t != self.estado["tiempos"].get(id_)]
-        if len(movidos) == 1:
-            self.estado["juego"] = movidos[0]
-        elif movidos:
-            self.estado["juego"] = None  # dos a la vez: no se puede saber cuál fue
+        if movidos:
+            self.estado["ultimo"] = max(movidos, key=lambda id_: tiempos[id_]["ultima"])
+        # Las figuras solo se usan en Cemu. Si se mueven dos juegos a la vez, no se puede saber cuál fue.
+        en_cemu = [id_ for id_ in movidos if id_ in de_cemu]
+        if en_cemu:
+            self.estado["juego"] = en_cemu[0] if len(en_cemu) == 1 else None
         self.estado["tiempos"] = tiempos
 
     def leer_figuras(self):
@@ -138,6 +153,24 @@ class Vigilante:
                   if "auto" in o and o["id"] not in hechos and figuras.cumple(o["auto"], tocadas, todas)]
         if nuevos:
             hechos.update({o["id"]: date.today().isoformat() for o in nuevos})
+            escribir_json(DATOS / "progreso.json", progreso)
+            self.anotar_cambio()
+        return [o["nombre"] for o in nuevos]
+
+    def marcar_logros(self, juegos):
+        """Apunta los logros de Steam con la fecha en que se consiguieron."""
+        if not self.cuenta:
+            return []
+        progreso, nuevos = leer_json(DATOS / "progreso.json", {}), []
+        for juego in juegos:
+            if "steam" not in juego:
+                continue
+            en_steam = steam.logros(self.steam, self.cuenta, juego["steam"])
+            faltan = [o for o in juego["objetivos"] if o["id"] in en_steam and o["id"] not in progreso.get(juego["id"], {})]
+            if faltan:
+                progreso.setdefault(juego["id"], {}).update({o["id"]: en_steam[o["id"]] for o in faltan})
+                nuevos += faltan
+        if nuevos:
             escribir_json(DATOS / "progreso.json", progreso)
             self.anotar_cambio()
         return [o["nombre"] for o in nuevos]
@@ -173,8 +206,8 @@ class Vigilante:
         # Si un día falta una carpeta, se conserva lo que ya había.
         lista = [{campo: f[campo] for campo in ("clave", "id", "nombre", "nivel", "oro", "segundos")}
                  for f in todas if figuras.es_personaje(f["id"])]
-        ahora = {"ultimo": self.estado["juego"] or antes.get("ultimo"),
-                 "juegos": tiempos or antes.get("juegos", {}), "uso": uso,
+        ahora = {"ultimo": self.estado["ultimo"] or antes.get("ultimo"),
+                 "juegos": antes.get("juegos", {}) | tiempos, "uso": uso,
                  "figuras": lista or antes.get("figuras", [])}
         if any(ahora[clave] != antes.get(clave) for clave in ahora):
             escribir_json(ruta, {"actualizado": datetime.now().isoformat(timespec="minutes")} | ahora)
@@ -331,6 +364,10 @@ def principal():
     print(f"Biblioteca abierta en {web}\nDeja esta ventana abierta mientras juegas. Ctrl+C para cerrar.")
     if not vigilante.mlc.is_dir():
         print(f"Aún no encuentro los datos de Cemu en {vigilante.mlc}.")
+    if not vigilante.cuenta:
+        cuentas = steam.cuentas(vigilante.steam)
+        print("Hay varias cuentas de Steam en este PC. Pon la tuya en cuenta_steam, en config.json: " + ", ".join(cuentas)
+              if cuentas else f"Aún no encuentro los datos de Steam en {vigilante.steam}.")
     webbrowser.open(web)
     try:
         while True:

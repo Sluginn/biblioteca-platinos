@@ -103,13 +103,19 @@ function imagenesDelJuego(juego) {
 function pintarJuego(juego) {
   const { porcentaje, hechos, total } = calcular(juego);
   document.body.style.setProperty("--color", color(juego.color));
+  document.body.style.setProperty("--noche", color(juego.noche, "#0a2a5c"));
   poner("fondo", juego.fondo ? `<img src="${escapar(juego.fondo)}" alt="">` : "");
   poner("nombre", juego.logo ? `<img src="${escapar(juego.logo)}" alt="${escapar(juego.nombre)}">` : escapar(juego.nombre));
+
+  // En algunos paisajes ya sale el personaje: "foco" dice a qué altura del ancho, de 0 a 1.
+  const conArte = Boolean(juego.fondo && juego.foco);
+  $("fondo").classList.toggle("arte", conArte);
+  $("fondo").style.setProperty("--foco", Number(juego.foco) || 0.5);
 
   const { favorito, imagen } = personajeDelJuego(juego);
   const dibujo = imagen ? `<img src="img/personajes/${escapar(imagen)}.webp" alt="">`
     : juego.imagen ? `<img class="suelta" src="${escapar(juego.imagen)}" alt="">` : copa("platino");
-  poner("personaje", `<div class="portal">${dibujo}</div>
+  poner("personaje", conArte ? "" : `<div class="portal">${dibujo}</div>
     ${favorito ? `<figcaption>Tu más usado: <strong>${escapar(favorito.nombre)}</strong>${usoDe(favorito)}</figcaption>` : ""}`);
 
   poner("porcentaje", `<b>${porcentaje} %</b> <span>${hechos} de ${total} ${total === 1 ? "objetivo" : "objetivos"}</span>`);
@@ -124,7 +130,7 @@ function pintarJuego(juego) {
   const jugado = partida && `${textoHoras(partida.minutos)} jugadas`;
   const horas = juego.horas && `unas ${numero(juego.horas)}\u00a0h`;
   const datos = [
-    juego.anio, juego.emulador,
+    juego.anio, juego.plataforma,
     jugado && horas ? `${jugado} de ${horas}` : jugado || (horas && `${horas} para el 100 %`),
     partida && `última partida: ${fecha(partida.ultima)}`,
   ].filter(Boolean);
@@ -181,13 +187,18 @@ function filaObjetivo(juego, objetivo, hecho) {
   const nota = objetivo.noDisponible ? "Ya no se puede conseguir."
     : incluido ? "Incluido en otro objetivo."
     : objetivo.auto && !hecho ? "Se marca solo." : "";
+  const etiquetas = [objetivo.online && "Online", objetivo.dlc && `DLC ${objetivo.dlc}`].filter(Boolean)
+    .map((etiqueta) => `<small>${escapar(etiqueta)}</small>`).join("");
+  const texto = `<strong>${escapar(objetivo.nombre)}${etiquetas}</strong>${escapar(objetivo.descripcion)} <em>${nota}</em>`;
+  // Los logros ocultos cuentan la historia: se tapan hasta conseguirlos o pulsar en ellos.
+  const tapado = objetivo.oculto && !hecho;
   return `
     <li class="${objetivo.noDisponible ? "imposible" : hecho ? "hecho" : ""}">
       <label>
         ${objetivo.grado ? `<span class="grado">${copa(objetivo.grado)}${escapar(objetivo.grado)}</span>` : ""}
-        <span class="texto"><strong>${escapar(objetivo.nombre)}</strong>${escapar(objetivo.descripcion)} <em>${nota}</em></span>
+        ${tapado ? `<details class="texto"><summary>Logro oculto${etiquetas}</summary>${texto}</details>` : `<span class="texto">${texto}</span>`}
         <span class="estado">
-          <input type="checkbox" id="o-${escapar(objetivo.id)}" data-objetivo="${escapar(objetivo.id)}" ${hecho ? "checked" : ""} ${bloqueado ? "disabled" : ""}>
+          <input type="checkbox" id="o-${escapar(objetivo.id)}" data-objetivo="${escapar(objetivo.id)}" ${tapado ? `aria-label="Logro oculto"` : ""} ${hecho ? "checked" : ""} ${bloqueado ? "disabled" : ""}>
           ${dia ? fecha(dia) : ""}
         </span>
       </label>
@@ -199,11 +210,14 @@ function pintarLista(juego) {
   const ver = document.querySelector("[name=ver]:checked").value;
   const filas = juego.objetivos.filter((objetivo) => {
     const hecho = ids.has(objetivo.id);
-    return ver === "todos" || (ver === "conseguidos" ? hecho : !hecho && !objetivo.noDisponible);
+    return ver === "todos" || (ver === "conseguidos" ? hecho : !hecho && cuenta(objetivo));
   }).map((objetivo) => filaObjetivo(juego, objetivo, ids.has(objetivo.id)));
 
   $("titulo-lista").textContent = `Objetivos de ${juego.nombre}`;
-  poner("avisos", (juego.avisos ?? []).map((aviso) => `<p>${escapar(aviso.texto)}</p>`).join(""));
+  const deDlc = juego.objetivos.filter((objetivo) => objetivo.dlc).length;
+  const avisos = (juego.avisos ?? []).map((aviso) => aviso.texto);
+  if (deDlc) avisos.push(`Los ${deDlc} logros de DLC salen al final de la lista y no cuentan para el 100 %.`);
+  poner("avisos", avisos.length ? `<p>${avisos.map(escapar).join("<br>")}</p>` : "");
   poner("objetivos", filas.join("")
     || `<li class="nada">${ver === "conseguidos" ? "Todavía no has conseguido ninguno." : "No queda nada pendiente."}</li>`);
 

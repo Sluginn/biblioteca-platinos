@@ -20,7 +20,7 @@ Web estática para seguir mi progreso hacia el platino o el 100 % de cada juego,
 | `datos/personajes.json` | Nombre, elemento e imágenes de cada personaje |
 | `datos/ejemplo.json` | Datos inventados para el botón «Ver un ejemplo» |
 | `img/` | Carátulas, logos, fondos, elementos y personajes |
-| `programa/` | Lo que lee Cemu y actualiza los datos (Python) |
+| `programa/` | Lo que lee Cemu y Steam y actualiza los datos (Python) |
 
 ## Verla en tu PC
 
@@ -30,7 +30,8 @@ El navegador no deja leer los `.json` si abres `index.html` con doble clic. En V
 
 Abre `programa/iniciar.bat` antes de jugar. Necesita Python. El programa:
 
-- lee en Cemu los minutos jugados a cada juego;
+- lee en Cemu y en Steam los minutos jugados a cada juego;
+- marca los logros de Steam con la fecha en que los conseguiste;
 - mide cuánto usas cada personaje en cada juego, para el ranking;
 - lee el nivel, el oro y las mejoras de cada figura, y marca los objetivos que dicen «Se marca solo»;
 - abre la web en `http://localhost:8765`, donde lo que marques se guarda solo;
@@ -38,9 +39,10 @@ Abre `programa/iniciar.bat` antes de jugar. Necesita Python. El programa:
 - si `publicar` es `true`, sube los cambios a GitHub cuando dejas de jugar.
 
 La primera vez crea `programa/config.json` con las carpetas. Si Cemu está en modo portable, pon su carpeta en `carpeta_cemu`.
+Si en el PC se usan varias cuentas de Steam, pon el número de la tuya en `cuenta_steam`. El programa te dice cuáles hay y no mira las demás.
 Para que arranque con Windows: pulsa Win+R, escribe `shell:startup` y pega ahí un acceso directo a `iniciar.bat`.
 
-El programa solo lee los archivos de Cemu y de las figuras; nunca los cambia.
+El programa solo lee los archivos de Cemu, de Steam y de las figuras; nunca los cambia. Para Steam no hace falta clave ni tener el perfil en público: los logros están guardados en el PC.
 
 ## Cambiar a una versión nueva de la web
 
@@ -60,6 +62,8 @@ Sin el programa, pulsa **Editar progreso**, marca lo conseguido, pulsa **Guardar
 El platino no se guarda: la web lo da por conseguido cuando están todos los demás objetivos.
 El porcentaje es objetivos conseguidos entre objetivos totales; todos valen lo mismo.
 Para que un objetivo imposible no cuente, añádele `"noDisponible": true` en `juegos.json`.
+Los de contenido descargable llevan `"dlc": "Nombre"` y tampoco cuentan, igual que en el platino de PlayStation. Si quieres que cuenten, quítaselo.
+Los que llevan `"oculto": true` salen tapados hasta conseguirlos o pulsar en ellos, para no destripar la historia. Con `"online": true` se avisa de que piden jugar con otros.
 Marcar un objetivo da por hechos los de su lista `incluye`: terminar la historia incluye sus capítulos.
 
 ## Añadir más juegos
@@ -74,8 +78,13 @@ El aspecto de cada juego se pone en `juegos.json`. Todo es opcional:
 | `caja` | El color de la caja de la carátula |
 | `logo` | El título, como imagen sin fondo |
 | `fondo` | El paisaje de detrás |
+| `foco` | Si en el paisaje ya sale el personaje, en qué punto del ancho está, de 0 a 1. El paisaje debe medir 1920 × 620, como los de Steam |
 | `color` | El color de fondo mientras no hay paisaje |
+| `noche` | El tono oscuro de la página, si no pega el azul |
+| `plataforma` | Dónde se juega |
 | `personaje` | El personaje que sale hasta que haya uno más usado. Solo los juegos que lo tienen salen en el ranking |
+
+Para que un juego de Steam se marque solo, pon su número en `steam` (está en la dirección de su tienda) y, como `id` de cada objetivo, el nombre interno del logro.
 
 ## Ranking
 
@@ -87,9 +96,10 @@ Las versiones especiales de una figura pueden tener su propia imagen: `16-6145.w
 
 ## Créditos
 
-Skylanders, sus personajes y sus imágenes son de Activision. Este es un proyecto de aficionado, sin ánimo de lucro.
+Los juegos, sus personajes y sus imágenes son de sus creadores: Activision, Rockstar Games, Mobius Digital, Supergiant Games, CD PROJEKT RED y Techland. Este es un proyecto de aficionado, sin ánimo de lucro.
 
 - Personajes, logos y fondos: [Portal Master Collection Vault](https://github.com/pinklemonade45/portal-master-collection-vault). El fondo de los personajes está quitado.
 - Logo de Imaginators: [Skylanders Collector](https://github.com/karasu-huginn/skylanders_collector).
 - Carátulas: [libretro-thumbnails](https://github.com/libretro-thumbnails) y, la de Swap Force, [PriceCharting](https://www.pricecharting.com/game/pal-wii-u/skylanders-swap-force).
+- Logros, carátulas, logos y paisajes de los juegos de Steam: [Steam](https://store.steampowered.com/). Los textos del DLC de Outer Wilds están traducidos, porque Steam solo los tiene en inglés.
 - Letras: [Lilita One](https://fonts.google.com/specimen/Lilita+One) y [Nunito Sans](https://fonts.google.com/specimen/Nunito+Sans), con licencia OFL.

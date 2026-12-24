@@ -4,7 +4,7 @@
     "nombre": "Skylanders Giants",
     "saga": "Skylanders",
     "anio": 2012,
-    "emulador": "Cemu",
+    "plataforma": "Cemu",
     "color": "#e8742a",
     "imagen": "img/juegos/skylanders-giants.webp",
     "caja": "#0e9ccb",
@@ -375,7 +375,7 @@
     "nombre": "Skylanders Swap Force",
     "saga": "Skylanders",
     "anio": 2013,
-    "emulador": "Cemu",
+    "plataforma": "Cemu",
     "color": "#1f9d6b",
     "imagen": "img/juegos/skylanders-swap-force.webp",
     "caja": "#0e9ccb",
@@ -740,7 +740,7 @@
     "nombre": "Skylanders Trap Team",
     "saga": "Skylanders",
     "anio": 2014,
-    "emulador": "Cemu",
+    "plataforma": "Cemu",
     "color": "#c2307c",
     "imagen": "img/juegos/skylanders-trap-team.webp",
     "caja": "#0e9ccb",
@@ -1112,7 +1112,7 @@
     "nombre": "Skylanders SuperChargers",
     "saga": "Skylanders",
     "anio": 2015,
-    "emulador": "Cemu",
+    "plataforma": "Cemu",
     "color": "#d8382c",
     "imagen": "img/juegos/skylanders-superchargers.webp",
     "caja": "#0e9ccb",
@@ -1458,7 +1458,7 @@
     "nombre": "Skylanders Imaginators",
     "saga": "Skylanders",
     "anio": 2016,
-    "emulador": "Cemu",
+    "plataforma": "Cemu",
     "color": "#6b48c8",
     "imagen": "img/juegos/skylanders-imaginators.webp",
     "caja": "#0e9ccb",
@@ -1783,6 +1783,1995 @@
         "nombre": "Really is Epic",
         "grado": "bronce",
         "descripcion": "Equipa un arma épica a un Imaginator."
+      }
+    ]
+  },
+  {
+    "id": "red-dead-redemption-2",
+    "nombre": "Red Dead Redemption 2",
+    "saga": "Steam",
+    "anio": 2018,
+    "plataforma": "Steam",
+    "steam": 1174180,
+    "color": "#c4101c",
+    "noche": "#33060a",
+    "imagen": "img/juegos/red-dead-redemption-2.webp",
+    "logo": "img/juegos/red-dead-redemption-2-logo.webp",
+    "fondo": "img/juegos/red-dead-redemption-2-fondo.webp",
+    "foco": 0.75,
+    "horas": 182,
+    "fuenteHoras": {
+      "nombre": "How Long to Game",
+      "url": "https://howlongto.gametimes.workers.dev/games/red-dead-redemption-2/"
+    },
+    "fuenteObjetivos": {
+      "nombre": "Steam",
+      "url": "https://steamcommunity.com/stats/1174180/achievements"
+    },
+    "avisos": [
+      {
+        "texto": "17 de los 51 logros son de Red Dead Online. Cuentan para el 100 % y necesitan conexión."
+      }
+    ],
+    "objetivos": [
+      {
+        "id": "Achievement1",
+        "nombre": "De vuelta al barro",
+        "descripcion": "Completa el capítulo 1.",
+        "oculto": true
+      },
+      {
+        "id": "Achievement2",
+        "nombre": "Solo es un rasguño",
+        "descripcion": "Completa «Entra, perseguido por un recuerdo».",
+        "oculto": true
+      },
+      {
+        "id": "Achievement3",
+        "nombre": "Hacia prados más verdes",
+        "descripcion": "Completa el capítulo 2.",
+        "oculto": true
+      },
+      {
+        "id": "Achievement4",
+        "nombre": "Zanjando disputas",
+        "descripcion": "Completa el capítulo 3.",
+        "oculto": true
+      },
+      {
+        "id": "Achievement5",
+        "nombre": "Arrastrado por la corriente",
+        "descripcion": "Completa el capítulo 4.",
+        "oculto": true
+      },
+      {
+        "id": "Achievement6",
+        "nombre": "Sin traidores",
+        "descripcion": "Completa el capítulo 5.",
+        "oculto": true
+      },
+      {
+        "id": "Achievement7",
+        "nombre": "A la tercera va la vencida",
+        "descripcion": "Completa «Adiós, querido amigo».",
+        "oculto": true
+      },
+      {
+        "id": "Achievement8",
+        "nombre": "Redención",
+        "descripcion": "Completa «Red Dead Redemption».",
+        "oculto": true
+      },
+      {
+        "id": "Achievement9",
+        "nombre": "Vaquero constructor",
+        "descripcion": "Completa «Una nueva Jerusalén».",
+        "oculto": true
+      },
+      {
+        "id": "Achievement10",
+        "nombre": "Verano eterno",
+        "descripcion": "Completa el epílogo.",
+        "oculto": true
+      },
+      {
+        "id": "Achievement11",
+        "nombre": "Echar una mano",
+        "descripcion": "Completa todas las misiones opcionales de honor del Modo Historia."
+      },
+      {
+        "id": "Achievement12",
+        "nombre": "El mejor del Oeste",
+        "descripcion": "Completa el juego al 100 %."
+      },
+      {
+        "id": "Achievement13",
+        "nombre": "Fiebre del oro",
+        "descripcion": "Consigue 70 medallas de oro en misiones de la historia."
+      },
+      {
+        "id": "Achievement14",
+        "nombre": "Amistad con beneficios",
+        "descripcion": "Completa una actividad con un compañero en cada campamento."
+      },
+      {
+        "id": "Achievement15",
+        "nombre": "El juego está servido",
+        "descripcion": "Juega a todos los minijuegos."
+      },
+      {
+        "id": "Achievement16",
+        "nombre": "Forzar y entrar",
+        "descripcion": "Recupera el botín de 4 casas."
+      },
+      {
+        "id": "Achievement17",
+        "nombre": "Inteligencia artificial",
+        "descripcion": "Descubre el destino de Marko Dragic."
+      },
+      {
+        "id": "Achievement18",
+        "nombre": "Robar a los ricos",
+        "descripcion": "Roba o saquea 250 $."
+      },
+      {
+        "id": "Achievement19",
+        "nombre": "Dárselo a los pobres",
+        "descripcion": "Dona 250 $ a la caja de diezmo de la banda."
+      },
+      {
+        "id": "Achievement20",
+        "nombre": "Apoquinar",
+        "descripcion": "Gasta 5000 $ en las tiendas."
+      },
+      {
+        "id": "Achievement21",
+        "nombre": "Personalidad extrema",
+        "descripcion": "Consigue el nivel de honor máximo o mínimo."
+      },
+      {
+        "id": "Achievement22",
+        "nombre": "Forastero del Oeste",
+        "descripcion": "Completa 10 misiones de Forastero."
+      },
+      {
+        "id": "Achievement23",
+        "nombre": "Recompensado",
+        "descripcion": "Sobrevive 3 días con una recompensa por tu cabeza de 250 $ en todos los estados."
+      },
+      {
+        "id": "Achievement24",
+        "nombre": "Objeto de coleccionista",
+        "descripcion": "Completa uno de los hilos argumentales de coleccionables."
+      },
+      {
+        "id": "Achievement25",
+        "nombre": "Presentar tus respetos",
+        "descripcion": "Encuentra las tumbas de todos tus compañeros caídos.",
+        "oculto": true
+      },
+      {
+        "id": "Achievement26",
+        "nombre": "Chico de los recados",
+        "descripcion": "Entrega 5 objetos solicitados por compañeros del campamento."
+      },
+      {
+        "id": "Achievement27",
+        "nombre": "¡He dicho que es arte!",
+        "descripcion": "Encuentra un hogar permanente para la ardilla disecada.",
+        "oculto": true
+      },
+      {
+        "id": "Achievement28",
+        "nombre": "Autosuficiente",
+        "descripcion": "Crea 30 objetos artesanales únicos en el Modo Historia."
+      },
+      {
+        "id": "Achievement29",
+        "nombre": "A flor de piel",
+        "descripcion": "Despelleja a todas las especies de animales en el Modo Historia."
+      },
+      {
+        "id": "Achievement30",
+        "nombre": "Zoólogo",
+        "descripcion": "Estudia a todos los animales de cada estado en el Modo Historia."
+      },
+      {
+        "id": "Achievement31",
+        "nombre": "¡Era ASÍ de grande!",
+        "descripcion": "Pesca un pez que pese al menos 16 libras (7,3 kg)."
+      },
+      {
+        "id": "Achievement32",
+        "nombre": "Cargada y preparada",
+        "descripcion": "Mejora todos los componentes disponibles de un arma corta o un arma larga."
+      },
+      {
+        "id": "Achievement33",
+        "nombre": "Osado",
+        "descripcion": "Sobrevive al ataque de 18 osos y mátalos todas las veces en el Modo Historia."
+      },
+      {
+        "id": "Achievement34",
+        "nombre": "Caballo leal",
+        "descripcion": "Alcanza el máximo nivel de vínculo con un caballo."
+      },
+      {
+        "id": "Achievement35",
+        "nombre": "Fuga",
+        "descripcion": "Red Dead Online: Completa la introducción.",
+        "online": true
+      },
+      {
+        "id": "Achievement36",
+        "nombre": "Experto en series",
+        "descripcion": "Red Dead Online: Participa en una de las series.",
+        "online": true
+      },
+      {
+        "id": "Achievement37",
+        "nombre": "Mercenario",
+        "descripcion": "Red Dead Online: Acepta 10 misiones del Modo Libre de personajes que encuentres por el mundo.",
+        "online": true
+      },
+      {
+        "id": "Achievement38",
+        "nombre": "Memorable",
+        "descripcion": "Red Dead Online: Juega 5 eventos del Modo Libre.",
+        "online": true
+      },
+      {
+        "id": "Achievement39",
+        "nombre": "Abróchate el cinturón",
+        "descripcion": "Red Dead Online: Consigue 5 hebillas de oro en premios.",
+        "online": true
+      },
+      {
+        "id": "Achievement40",
+        "nombre": "El mejor",
+        "descripcion": "Red Dead Online: Sé MVP 3 veces en una partida con al menos 4 jugadores.",
+        "online": true
+      },
+      {
+        "id": "Achievement41",
+        "nombre": "Un puñado de caballos",
+        "descripcion": "Red Dead Online: Consigue tener 5 caballos en propiedad al mismo tiempo.",
+        "online": true
+      },
+      {
+        "id": "Achievement42",
+        "nombre": "Ponte en marcha",
+        "descripcion": "Red Dead Online: Llega al nivel 10.",
+        "online": true
+      },
+      {
+        "id": "Achievement43",
+        "nombre": "Infame",
+        "descripcion": "Red Dead Online: Llega al nivel 50.",
+        "online": true
+      },
+      {
+        "id": "Achievement44",
+        "nombre": "Todo vale",
+        "descripcion": "Red Dead Online: Impide que otra cuadrilla realice con éxito una misión del Modo Libre.",
+        "online": true
+      },
+      {
+        "id": "Achievement45",
+        "nombre": "Como en casa",
+        "descripcion": "Red Dead Online: Compra 5 mejoras del campamento.",
+        "online": true
+      },
+      {
+        "id": "Achievement46",
+        "nombre": "Sin regulación",
+        "descripcion": "Red Dead Online: Crea 25 artículos de munición.",
+        "online": true
+      },
+      {
+        "id": "Achievement47",
+        "nombre": "Entre amigos",
+        "descripcion": "Red Dead Online: Forma una cuadrilla persistente.",
+        "online": true
+      },
+      {
+        "id": "Achievement48",
+        "nombre": "Maestro creador",
+        "descripcion": "Red Dead Online: Crea 20 artículos (sin contar munición).",
+        "online": true
+      },
+      {
+        "id": "Achievement49",
+        "nombre": "Venta encarnizada",
+        "descripcion": "Red Dead Online: Vende 20 artículos al carnicero.",
+        "online": true
+      },
+      {
+        "id": "Achievement50",
+        "nombre": "Recolección perfecta",
+        "descripcion": "Red Dead Online: Recoge 25 hierbas.",
+        "online": true
+      },
+      {
+        "id": "Achievement51",
+        "nombre": "La unión hace la fuerza",
+        "descripcion": "Red Dead Online: Completa una misión del Modo Libre en una cuadrilla con al menos 2 miembros.",
+        "online": true
+      }
+    ]
+  },
+  {
+    "id": "outer-wilds",
+    "nombre": "Outer Wilds",
+    "saga": "Steam",
+    "anio": 2019,
+    "plataforma": "Steam",
+    "steam": 753640,
+    "color": "#e2762b",
+    "noche": "#08151f",
+    "imagen": "img/juegos/outer-wilds.webp",
+    "logo": "img/juegos/outer-wilds-logo.webp",
+    "fondo": "img/juegos/outer-wilds-fondo.webp",
+    "foco": 0.76,
+    "horas": 29,
+    "fuenteHoras": {
+      "nombre": "How Long to Game",
+      "url": "https://howlongto.gametimes.workers.dev/games/outer-wilds/"
+    },
+    "fuenteObjetivos": {
+      "nombre": "Steam",
+      "url": "https://steamcommunity.com/stats/753640/achievements"
+    },
+    "avisos": [],
+    "objetivos": [
+      {
+        "id": "TERRIBLE_FATE",
+        "nombre": "Te encontraste con un destino terrible.",
+        "descripcion": "Ya no hay vuelta atrás.",
+        "oculto": true
+      },
+      {
+        "id": "WHATS_THIS_BUTTON",
+        "nombre": "Oye, ¿para qué sirve este botón?",
+        "descripcion": "Oprime el botón de eyección en la nave.",
+        "oculto": true
+      },
+      {
+        "id": "ALPHA_PILOT",
+        "nombre": "Piloto estrella",
+        "descripcion": "Vuela de forma manual hasta la Estación Solar.",
+        "oculto": true
+      },
+      {
+        "id": "YOU_TRIED",
+        "nombre": "Buen intento.",
+        "descripcion": "Trataste de escapar del sistema solar.",
+        "oculto": true
+      },
+      {
+        "id": "BEGINNERS_LUCK",
+        "nombre": "Suerte de principiante",
+        "descripcion": "Llega al Ojo del universo en un solo bucle.",
+        "oculto": true
+      },
+      {
+        "id": "RIGIDBODY",
+        "nombre": "Cuerpo rígido",
+        "descripcion": "Saca de órbita el satélite lumbreano.",
+        "oculto": true
+      },
+      {
+        "id": "HEARTH_TO_MOON",
+        "nombre": "De la Lumbre a la Luna",
+        "descripcion": "Haz aterrizar el modelo de cohete en Rocaterra."
+      },
+      {
+        "id": "DEEP_IMPACT",
+        "nombre": "El ojo del abismo",
+        "descripcion": "Ingresa en el océano de Abismo del Gigante con la velocidad necesaria para atravesar la corriente.",
+        "oculto": true
+      },
+      {
+        "id": "HARMONIC_CONVERGENCE",
+        "nombre": "Convergencia armónica",
+        "descripcion": "Consigue todos los instrumentos de los viajeros en simultáneo con tu señaloscopio."
+      },
+      {
+        "id": "MUSEUM",
+        "nombre": "¡Eso debería estar en un museo!",
+        "descripcion": "Lleva un artefacto al museo.",
+        "oculto": true
+      },
+      {
+        "id": "DIEHARD",
+        "nombre": "Duro de matar",
+        "descripcion": "Completa un bucle temporal (con vida) tras haber sufrido (y curado) más de 1000 puntos de daño."
+      },
+      {
+        "id": "PCHOOOOOOO",
+        "nombre": "¡Fiuuuuuuuu!",
+        "descripcion": "Haz despegar tu nave con un cañón gravitatorio."
+      },
+      {
+        "id": "GONE_IN_60_SECONDS",
+        "nombre": "60 segundos",
+        "descripcion": "Muere en menos de 60 s tras despertar."
+      },
+      {
+        "id": "CARCINOGENS",
+        "nombre": "Mmm, cancerígenos...",
+        "descripcion": "Come 10 malvaviscos quemados.",
+        "oculto": true
+      },
+      {
+        "id": "CUTTING_IT_CLOSE",
+        "nombre": "Propulsión improvisada",
+        "descripcion": "Usa el oxígeno de tu traje de manera imprudente."
+      },
+      {
+        "id": "MICAS_WRATH",
+        "nombre": "La furia de Mica",
+        "descripcion": "Destruye el modelo de cohete haciéndolo volar hacia el Sol o Farol de la Hondonada.",
+        "oculto": true
+      },
+      {
+        "id": "STUDIOUS",
+        "nombre": "Arqueología",
+        "descripcion": "Completa el registro de la nave."
+      },
+      {
+        "id": "ACHIEVEMENT_1",
+        "nombre": "Around the world in 90 seconds",
+        "descripcion": "Da una vuelta en balsa al Forastero en menos de 90 segundos.",
+        "oculto": true,
+        "dlc": "Echoes of the Eye"
+      },
+      {
+        "id": "ACHIEVEMENT_2",
+        "nombre": "The Silenced Cartographer",
+        "descripcion": "Deja inservible el satélite del espacio profundo.",
+        "oculto": true,
+        "dlc": "Echoes of the Eye"
+      },
+      {
+        "id": "ACHIEVEMENT_3",
+        "nombre": "Tubular!",
+        "descripcion": "Aguanta 15 segundos sobre la cara de la ola en una balsa.",
+        "oculto": true,
+        "dlc": "Echoes of the Eye"
+      },
+      {
+        "id": "ACHIEVEMENT_4",
+        "nombre": "Early Adopter",
+        "descripcion": "Intenta usar el segundo prototipo del artefacto. La curiosidad mató al gato, pero un bucle temporal lo trajo de vuelta.",
+        "oculto": true,
+        "dlc": "Echoes of the Eye"
+      },
+      {
+        "id": "ACHIEVEMENT_5",
+        "nombre": "The Grate Filter",
+        "descripcion": "Cruza a nado la rejilla de la presa. ¡No todos lo consiguen!",
+        "oculto": true,
+        "dlc": "Echoes of the Eye"
+      },
+      {
+        "id": "ACHIEVEMENT_6",
+        "nombre": "Flat Hearther",
+        "descripcion": "No te muevas bajo un ascensor de cadena en marcha.",
+        "oculto": true,
+        "dlc": "Echoes of the Eye"
+      },
+      {
+        "id": "ACHIEVEMENT_7",
+        "nombre": "Celsius 232.78",
+        "descripcion": "¡Este conocimiento no se va a prohibir solo!",
+        "oculto": true,
+        "dlc": "Echoes of the Eye"
+      },
+      {
+        "id": "ACHIEVEMENT_8",
+        "nombre": "Ghosts in the Machine",
+        "descripcion": "Llega a los 3 archivos prohibidos en un solo bucle sin que te atrapen.",
+        "oculto": true,
+        "dlc": "Echoes of the Eye"
+      },
+      {
+        "id": "ACHIEVEMENT_9",
+        "nombre": "Sleep. Wake. Repeat.",
+        "descripcion": "Haz que te despierten de un sueño de 5 maneras distintas en un solo bucle.",
+        "oculto": true,
+        "dlc": "Echoes of the Eye"
+      },
+      {
+        "id": "ACHIEVEMENT_10",
+        "nombre": "Simulation Hypothesis",
+        "descripcion": "Intenta usar el artefacto en una hoguera normal. ¡Asunto resuelto!",
+        "oculto": true,
+        "dlc": "Echoes of the Eye"
+      },
+      {
+        "id": "ACHIEVEMENT_11",
+        "nombre": "Fire Arrows",
+        "descripcion": "Lanza la pequeña sonda al sol artificial del Forastero.",
+        "oculto": true,
+        "dlc": "Echoes of the Eye"
+      },
+      {
+        "id": "ACHIEVEMENT_12",
+        "nombre": "1 / 900",
+        "descripcion": "¡Yahaha! ¡Me has encontrado!",
+        "oculto": true,
+        "dlc": "Echoes of the Eye"
+      },
+      {
+        "id": "ACHIEVEMENT_13",
+        "nombre": "You'll Never Take Me Alive!",
+        "descripcion": "Escapa de tus perseguidores saltando hacia tu «muerte» en vez de esquivarlos.",
+        "oculto": true,
+        "dlc": "Echoes of the Eye"
+      },
+      {
+        "id": "ACHIEVEMENT_14",
+        "nombre": "Oof Ouch, My Bones",
+        "descripcion": "Deja que un perseguidor te coloque la espalda.",
+        "oculto": true,
+        "dlc": "Echoes of the Eye"
+      }
+    ]
+  },
+  {
+    "id": "hades",
+    "nombre": "Hades",
+    "saga": "Steam",
+    "anio": 2020,
+    "plataforma": "Steam",
+    "steam": 1145360,
+    "color": "#d8391f",
+    "noche": "#250a0d",
+    "imagen": "img/juegos/hades.webp",
+    "logo": "img/juegos/hades-logo.webp",
+    "fondo": "img/juegos/hades-fondo.webp",
+    "foco": 0.53,
+    "horas": 92,
+    "fuenteHoras": {
+      "nombre": "How Long to Game",
+      "url": "https://howlongto.gametimes.workers.dev/games/hades/"
+    },
+    "fuenteObjetivos": {
+      "nombre": "Steam",
+      "url": "https://steamcommunity.com/stats/1145360/achievements"
+    },
+    "avisos": [],
+    "objetivos": [
+      {
+        "id": "AchClearTartarus",
+        "nombre": "Huida del Tártaro",
+        "descripcion": "Supera el Tártaro."
+      },
+      {
+        "id": "AchClearAsphodel",
+        "nombre": "Huida de los Asfódelos",
+        "descripcion": "Supera los Asfódelos."
+      },
+      {
+        "id": "AchClearElysium",
+        "nombre": "Huida del Elíseo",
+        "descripcion": "Supera el Elíseo."
+      },
+      {
+        "id": "AchClearElysiumEM",
+        "nombre": "Campeón del Elíseo",
+        "descripcion": "Supera el Elíseo con la condición «Medidas extremas»."
+      },
+      {
+        "id": "AchClearHeatGate",
+        "nombre": "Sin cebolla, por favor",
+        "descripcion": "Supera una Puerta del Érebo sin tomar daño."
+      },
+      {
+        "id": "AchClearAnyRun",
+        "nombre": "¿No hay escapatoria?",
+        "descripcion": "Supera una tentativa de huida."
+      },
+      {
+        "id": "AchClearRun4thAspect",
+        "nombre": "Arma del destino",
+        "descripcion": "Supera una tentativa de huida con un aspecto de arma oculto."
+      },
+      {
+        "id": "AchBeatCharon",
+        "nombre": "A Caronte lo que es de Caronte",
+        "descripcion": "Consigue una carta de lealtad."
+      },
+      {
+        "id": "AchBronzeSkellyTrophy",
+        "nombre": "La fruslería inútil",
+        "descripcion": "Gana el primero de los premios de Huesos."
+      },
+      {
+        "id": "AchSilverSkellyTrophy",
+        "nombre": "Últimas lamentaciones de Huesos",
+        "descripcion": "Gana el segundo de los premios de Huesos."
+      },
+      {
+        "id": "AchFoundKeepsakes",
+        "nombre": "Un poco de todos",
+        "descripcion": "Desbloquea todos los recuerdos estándar."
+      },
+      {
+        "id": "AchLeveledKeepsakes",
+        "nombre": "Amigos para siempre",
+        "descripcion": "Consigue el nivel máximo de todos los recuerdos estándar."
+      },
+      {
+        "id": "AchFoundSummon",
+        "nombre": "Coleccionable insólito",
+        "descripcion": "Equipa un compañero ctónico."
+      },
+      {
+        "id": "AchFoundAllSummons",
+        "nombre": "Colección completa",
+        "descripcion": "Consigue todos los compañeros ctónicos."
+      },
+      {
+        "id": "AchMaxedAnyAspect",
+        "nombre": "Lazos de sangre",
+        "descripcion": "Consigue el nivel máximo de cualquier aspecto de arma."
+      },
+      {
+        "id": "ActUnlockedAllAspects",
+        "nombre": "Armas infernales",
+        "descripcion": "Desbloquea todos los aspectos de arma."
+      },
+      {
+        "id": "AchPickedManyBoons",
+        "nombre": "Bendecido por los Dioses",
+        "descripcion": "Elige 100 efectos de bendiciones de dioses olímpicos diferentes."
+      },
+      {
+        "id": "AchPurgedLegendBoon",
+        "nombre": "Gracias por nada",
+        "descripcion": "Purga una bendición legendaria."
+      },
+      {
+        "id": "AchPickedManyHammers",
+        "nombre": "Herramientas del arquitecto",
+        "descripcion": "Elige 50 encantamientos del Martillo de Dédalo diferentes."
+      },
+      {
+        "id": "AchUnlockedAllWeapons",
+        "nombre": "Coleccionista de armas",
+        "descripcion": "Desbloquea todas las armas infernales."
+      },
+      {
+        "id": "AchForgedBond",
+        "nombre": "Fraternidad",
+        "descripcion": "Forja un vínculo con cualquier personaje."
+      },
+      {
+        "id": "AchOlympiansCodex",
+        "nombre": "Docto",
+        "descripcion": "Desbloquea por completo las entradas del Códice de los dioses del Olimpo."
+      },
+      {
+        "id": "AchManyBrokerTrades",
+        "nombre": "Comerciante a tiempo completo",
+        "descripcion": "Comercia 20 veces con el Cambista miserable."
+      },
+      {
+        "id": "AchManyCosmetics",
+        "nombre": "Reforma del hogar",
+        "descripcion": "Paga 50 trabajos del Contratista de la morada."
+      },
+      {
+        "id": "AchManyQuests",
+        "nombre": "Tenía que pasar",
+        "descripcion": "Cumple 15 profecías."
+      },
+      {
+        "id": "AchFishFromEachBiome",
+        "nombre": "Moradores del río",
+        "descripcion": "Pesca un pez de cada región."
+      },
+      {
+        "id": "AchOrpheusSingsAgain",
+        "nombre": "Música para mis oídos",
+        "descripcion": "Consigue que Orfeo cante de nuevo."
+      },
+      {
+        "id": "AchMirrorAllUnlocked",
+        "nombre": "Espejo de Nicte",
+        "descripcion": "Consigue al menos un nivel en todos los talentos del Espejo de la Noche."
+      },
+      {
+        "id": "AchNyxChaosReunion",
+        "nombre": "Noche y oscuridad",
+        "descripcion": "Cumple la profecía «Noche y oscuridad»."
+      },
+      {
+        "id": "AchMeetChthonicGods",
+        "nombre": "Compañeros ctónicos",
+        "descripcion": "Cumple la profecía «Compañeros ctónicos»."
+      },
+      {
+        "id": "AchAresKills",
+        "nombre": "Sed de sangre del Dios de la Guerra",
+        "descripcion": "Cumple la profecía «Sed de sangre del Dios de la Guerra»."
+      },
+      {
+        "id": "AchSisyphusLiberation",
+        "nombre": "Fin del tormento",
+        "descripcion": "Cumple la profecía «Fin del tormento»."
+      },
+      {
+        "id": "AchSingersReunion",
+        "nombre": "El músico y la musa",
+        "descripcion": "Cumple la profecía «El músico y la musa»."
+      },
+      {
+        "id": "AchMyrmidonReunion",
+        "nombre": "Separados por la muerte",
+        "descripcion": "Cumple la profecía «Separados por la muerte»."
+      },
+      {
+        "id": "AchMirrorUpgradeClears",
+        "nombre": "Reflejos oscuros",
+        "descripcion": "Cumple la profecía «Reflejos oscuros»."
+      },
+      {
+        "id": "AchPactUpgradesClears",
+        "nombre": "Condiciones infrahumanas",
+        "descripcion": "Cumple la profecía «Condiciones infrahumanas»."
+      },
+      {
+        "id": "AchWeaponClears",
+        "nombre": "Maestro de armas",
+        "descripcion": "Cumple la profecía «Maestro de armas»."
+      },
+      {
+        "id": "AchEliteAttributeKills",
+        "nombre": "Ventajas recortadas",
+        "descripcion": "Cumple la profecía «Ventajas recortadas»."
+      },
+      {
+        "id": "AchAccessAdminChamber",
+        "nombre": "Vuelta al trabajo",
+        "descripcion": "Consigue acceso y entra a la Cámara administrativa."
+      },
+      {
+        "id": "AchReachedEnding",
+        "nombre": "El secreto familiar",
+        "descripcion": "Completa la misión principal de la historia."
+      },
+      {
+        "id": "AchReachedEpilogue",
+        "nombre": "Para la posteridad",
+        "descripcion": "Alcanza el epílogo de la historia."
+      },
+      {
+        "id": "AchWellShopItems",
+        "nombre": "Bien abastecido",
+        "descripcion": "Compra 9 objetos del «Pozo de Caronte» en una tentativa de huida."
+      },
+      {
+        "id": "AchBuffedButterfly",
+        "nombre": "Espina de Tánatos",
+        "descripcion": "Consigue una bonificación de daño del 30 % con la Mariposa Perforada."
+      },
+      {
+        "id": "AchBuffedPlume",
+        "nombre": "Velocidad de Hermes",
+        "descripcion": "Consigue un 20 % de probabilidad de esquivar con la Pluma Refulgente."
+      },
+      {
+        "id": "AchCrushedThanatos",
+        "nombre": "Mercader de la muerte",
+        "descripcion": "Vence a Tánatos con 15 muertes o más."
+      },
+      {
+        "id": "AchGreaterCall",
+        "nombre": "Amigos en las altas esferas",
+        "descripcion": "Usa el Llamamiento Superior para invocar el favor de un dios del Olimpo."
+      },
+      {
+        "id": "AchGreaterCallSpurned",
+        "nombre": "Mala decisión",
+        "descripcion": "Usa un Llamamiento Superior de un dios del Olimpo para usarlo en su contra en un Juicio."
+      },
+      {
+        "id": "AchSkellyKills",
+        "nombre": "Aniquilador de Huesos",
+        "descripcion": "Aniquila a Huesos 15 veces."
+      },
+      {
+        "id": "AchCerberusPets",
+        "nombre": "Cachorro tricéfalo",
+        "descripcion": "Acaricia a Cerbero 10 veces."
+      }
+    ]
+  },
+  {
+    "id": "cyberpunk-2077",
+    "nombre": "Cyberpunk 2077",
+    "saga": "Steam",
+    "anio": 2020,
+    "plataforma": "Steam",
+    "steam": 1091500,
+    "color": "#e3d900",
+    "noche": "#15140c",
+    "imagen": "img/juegos/cyberpunk-2077.webp",
+    "logo": "img/juegos/cyberpunk-2077-logo.webp",
+    "fondo": "img/juegos/cyberpunk-2077-fondo.webp",
+    "foco": 0.69,
+    "horas": 104,
+    "fuenteHoras": {
+      "nombre": "How Long to Game",
+      "url": "https://howlongto.gametimes.workers.dev/games/cyberpunk-2077/"
+    },
+    "fuenteObjetivos": {
+      "nombre": "Steam",
+      "url": "https://steamcommunity.com/stats/1091500/achievements"
+    },
+    "avisos": [],
+    "objetivos": [
+      {
+        "id": "TheFool",
+        "nombre": "El Loco",
+        "descripcion": "Conviértete en mercenario.",
+        "oculto": true
+      },
+      {
+        "id": "TheLovers",
+        "nombre": "Los Amantes",
+        "descripcion": "Roba el Relic.",
+        "oculto": true
+      },
+      {
+        "id": "TheHermit",
+        "nombre": "El Ermitaño",
+        "descripcion": "Encuentra a Alt Cunningham.",
+        "oculto": true
+      },
+      {
+        "id": "TheWheelOfFortune",
+        "nombre": "La Rueda de la Fortuna",
+        "descripcion": "Interroga a Anders Hellman.",
+        "oculto": true
+      },
+      {
+        "id": "TheHightPriestess",
+        "nombre": "La Sacerdotisa",
+        "descripcion": "Habla con Hanako Arasaka.",
+        "oculto": true
+      },
+      {
+        "id": "TheWorld",
+        "nombre": "El Mundo",
+        "descripcion": "Completa el arco argumental principal."
+      },
+      {
+        "id": "TheDevil",
+        "nombre": "El Diablo",
+        "descripcion": "Ayuda a Takemura a vengar la muerte de Saburo Arasaka.",
+        "oculto": true
+      },
+      {
+        "id": "TheStar",
+        "nombre": "La Estrella",
+        "descripcion": "Abandona Night City con los Aldecaldo.",
+        "oculto": true
+      },
+      {
+        "id": "TheSun",
+        "nombre": "El Sol",
+        "descripcion": "Conviértete en una leyenda del Afterlife.",
+        "oculto": true
+      },
+      {
+        "id": "Temperance",
+        "nombre": "Templanza",
+        "descripcion": "Deja que Johnny Silverhand controle tu cuerpo.",
+        "oculto": true
+      },
+      {
+        "id": "FollowingTheRiver",
+        "nombre": "Proteger y servir",
+        "descripcion": "Completa el arco argumental de River Ward.",
+        "oculto": true
+      },
+      {
+        "id": "BornToBeWild",
+        "nombre": "Quemando cromo",
+        "descripcion": "Completa el arco argumental de Kerry Eurodyne.",
+        "oculto": true
+      },
+      {
+        "id": "UnderPressure",
+        "nombre": "Judy contra Night City",
+        "descripcion": "Completa el arco argumental de Judy Álvarez.",
+        "oculto": true
+      },
+      {
+        "id": "QueenOfTheHighway",
+        "nombre": "Dos en la carretera",
+        "descripcion": "Completa el arco argumental de Panam Palmer.",
+        "oculto": true
+      },
+      {
+        "id": "BushidoAndChill",
+        "nombre": "Bushido y mantita",
+        "descripcion": "Ve a ver Bushido X con Rogue.",
+        "oculto": true
+      },
+      {
+        "id": "NeverFadeAway",
+        "nombre": "«Breathtaking»",
+        "descripcion": "Reúne todos los objetos que una vez pertenecieron a Johnny Silverhand."
+      },
+      {
+        "id": "YipMan",
+        "nombre": "Elemental",
+        "descripcion": "Completa todos los encargos y chanchullos del escáner del NCPD en Watson."
+      },
+      {
+        "id": "IAmMaxTac",
+        "nombre": "Soy la ley",
+        "descripcion": "Completa todos los encuentros con ciberpsicópatas."
+      },
+      {
+        "id": "ThisIsPacifica",
+        "nombre": "Desde Pacífica con amor",
+        "descripcion": "Completa todos los encargos y chanchullos del escáner del NCPD en Pacífica."
+      },
+      {
+        "id": "NoMansLand",
+        "nombre": "Guerrero de la carretera",
+        "descripcion": "Completa todos los encargos y chanchullos del escáner del NCPD en las Badlands."
+      },
+      {
+        "id": "LittleTokyo",
+        "nombre": "Pequeña Tokio",
+        "descripcion": "Completa todos los encargos y chanchullos del escáner del NCPD en Westbrook."
+      },
+      {
+        "id": "LikeFatherLikeSon",
+        "nombre": "Malas calles",
+        "descripcion": "Completa todos los encargos y chanchullos del escáner del NCPD en Heywood."
+      },
+      {
+        "id": "TradeUnion",
+        "nombre": "La jungla de asfalto",
+        "descripcion": "Completa todos los encargos y chanchullos del escáner del NCPD en Santo Domingo."
+      },
+      {
+        "id": "Bladerunner",
+        "nombre": "Luces de la ciudad",
+        "descripcion": "Completa todos los encargos y chanchullos del escáner del NCPD en el Distrito Cero."
+      },
+      {
+        "id": "Cyberjunkie",
+        "nombre": "Carbono modificado",
+        "descripcion": "Instala al menos un implante en cada sistema y parte del cuerpo."
+      },
+      {
+        "id": "GunKata",
+        "nombre": "Arma marcial",
+        "descripcion": "Mata o incapacita a 3 enemigos seguidos con un revólver o una pistola en combate cuerpo a cuerpo."
+      },
+      {
+        "id": "MasterRunner",
+        "nombre": "Criptonomicón",
+        "descripcion": "Completa un Protocolo de invasión cargando tres daemons como mínimo."
+      },
+      {
+        "id": "Specialist",
+        "nombre": "Diez de diez",
+        "descripcion": "Consigue el nivel máximo de una habilidad cualquiera."
+      },
+      {
+        "id": "Gunslinger",
+        "nombre": "Pistolero",
+        "descripcion": "Dispara a una granada enemiga en el aire con un revólver."
+      },
+      {
+        "id": "TwoHeadsOneBullet",
+        "nombre": "Dos pájaros de un tiro",
+        "descripcion": "Mata o incapacita a dos enemigos de un solo tiro con un fusil de francotirador."
+      },
+      {
+        "id": "ThatIsSoHardForTheKnees",
+        "nombre": "Aterrizaje forzoso",
+        "descripcion": "Cuando Berserker esté activo, haz un Aterrizaje de superhéroe y mata o incapacita a dos enemigos."
+      },
+      {
+        "id": "Roleplayer",
+        "nombre": "Método Stanislavski",
+        "descripcion": "Usa una opción de diálogo relacionada con el pasado de V diez veces."
+      },
+      {
+        "id": "Gearhead",
+        "nombre": "Motorexia",
+        "descripcion": "Compra todos los vehículos a la venta."
+      },
+      {
+        "id": "HandyMan",
+        "nombre": "Creador maestro",
+        "descripcion": "Crea tres objetos legendarios."
+      },
+      {
+        "id": "NotTheMobile",
+        "nombre": "Neuromante",
+        "descripcion": "Mata o incapacita a tres enemigos con un hackeo rápido «Detonar granada»."
+      },
+      {
+        "id": "MaxPain",
+        "nombre": "Mona Lisa acelerada",
+        "descripcion": "Mata o incapacita a 50 enemigos con el tiempo ralentizado."
+      },
+      {
+        "id": "MustBeTheRats",
+        "nombre": "Luz de gas",
+        "descripcion": "Usa el hackeo rápido Distraer enemigos 30 veces sin llamar la atención."
+      },
+      {
+        "id": "VForVendetta",
+        "nombre": "V de Vendetta",
+        "descripcion": "Cuando revivas con Segundo corazón, mata o incapacita en menos de 5 s al enemigo que te mató."
+      },
+      {
+        "id": "TrueSoldier",
+        "nombre": "Soldado universal",
+        "descripcion": "Mata o incapacita a 300 enemigos con armas a distancia."
+      },
+      {
+        "id": "TrueWarrior",
+        "nombre": "Guerrero universal",
+        "descripcion": "Mata o incapacita a 100 enemigos con armas cuerpo a cuerpo."
+      },
+      {
+        "id": "Denied",
+        "nombre": "Devolver al remitente",
+        "descripcion": "Mata o incapacita a un enemigo que te haya lanzado una granada."
+      },
+      {
+        "id": "Fortuneteller",
+        "nombre": "Loco errante",
+        "descripcion": "Encuentra todos los murales del tarot para el curro Todo se transforma."
+      },
+      {
+        "id": "GetMeThereScottie",
+        "nombre": "Viajero frecuente",
+        "descripcion": "Encuentra todos los dataterms de viaje rápido."
+      },
+      {
+        "id": "YouKnowWhoIAm",
+        "nombre": "Leyenda del Afterlife",
+        "descripcion": "Alcanza el nivel máximo de reputación."
+      },
+      {
+        "id": "KingOfTheCups",
+        "nombre": "Rey de copas",
+        "descripcion": "Cumple la petición de Songbird.",
+        "oculto": true,
+        "dlc": "Phantom Liberty"
+      },
+      {
+        "id": "KingOfThePentacles",
+        "nombre": "Rey de oros",
+        "descripcion": "Rehúsa cumplir la petición de Songbird.",
+        "oculto": true,
+        "dlc": "Phantom Liberty"
+      },
+      {
+        "id": "KingOfTheWands",
+        "nombre": "Rey de bastos",
+        "descripcion": "Lleva a Songbird a las estrellas.",
+        "oculto": true,
+        "dlc": "Phantom Liberty"
+      },
+      {
+        "id": "KingOfTheSwords",
+        "nombre": "Rey de espadas",
+        "descripcion": "Lleva a Songbird a casa.",
+        "oculto": true,
+        "dlc": "Phantom Liberty"
+      },
+      {
+        "id": "TheTower",
+        "nombre": "La Torre",
+        "descripcion": "Completa «Punto sin retorno».",
+        "oculto": true,
+        "dlc": "Phantom Liberty"
+      },
+      {
+        "id": "Kingmaker",
+        "nombre": "Me representa",
+        "descripcion": "Completa «Para no ver el final».",
+        "oculto": true,
+        "dlc": "Phantom Liberty"
+      },
+      {
+        "id": "AllThePresidentsMen",
+        "nombre": "Todos los hombres de la presidenta",
+        "descripcion": "Salva a la presidenta Myers.",
+        "dlc": "Phantom Liberty"
+      },
+      {
+        "id": "DirtyWork",
+        "nombre": "Curros cochambrosos",
+        "descripcion": "Completa todos los encargos en Dogtown.",
+        "dlc": "Phantom Liberty"
+      },
+      {
+        "id": "HydraIsDead",
+        "nombre": "El Día del Juicio Final",
+        "descripcion": "Neutraliza a tres jefes de la categoría «Actividad criminal intensificada».",
+        "dlc": "Phantom Liberty"
+      },
+      {
+        "id": "EasyComeEasyGo",
+        "nombre": "Lo que fácil viene fácil se va",
+        "descripcion": "Roba el camión médico de Arasaka o entrégale 10 vehículos al Capitán.",
+        "dlc": "Phantom Liberty"
+      },
+      {
+        "id": "IHateSpider",
+        "nombre": "Aracnofobia",
+        "descripcion": "Derrota al Quimera.",
+        "oculto": true,
+        "dlc": "Phantom Liberty"
+      },
+      {
+        "id": "RelicMaster",
+        "nombre": "Gobernante del Relic",
+        "descripcion": "Desbloquea todas las ventajas en el árbol de ventajas del Relic.",
+        "dlc": "Phantom Liberty"
+      },
+      {
+        "id": "DogtownLaw",
+        "nombre": "Ni con órdenes de búsqueda",
+        "descripcion": "Conviértete en el enemigo público n.º 1 de Dogtown.",
+        "dlc": "Phantom Liberty"
+      }
+    ]
+  },
+  {
+    "id": "dying-light",
+    "nombre": "Dying Light",
+    "saga": "Steam",
+    "anio": 2015,
+    "plataforma": "Steam",
+    "steam": 239140,
+    "color": "#d59a2b",
+    "noche": "#1c1710",
+    "imagen": "img/juegos/dying-light.webp",
+    "logo": "img/juegos/dying-light-logo.webp",
+    "fondo": "img/juegos/dying-light-fondo.webp",
+    "foco": 0.72,
+    "horas": 45,
+    "fuenteHoras": {
+      "nombre": "Nerd Burglars",
+      "url": "https://nerdburglars.net/trophy-guides/dying-light/"
+    },
+    "fuenteObjetivos": {
+      "nombre": "Steam",
+      "url": "https://steamcommunity.com/stats/239140/achievements"
+    },
+    "avisos": [
+      {
+        "texto": "4 logros piden jugar en cooperativo. «Poliamor» necesita cuatro jugadores."
+      }
+    ],
+    "objetivos": [
+      {
+        "id": "ACH_1",
+        "nombre": "Salto mortal",
+        "descripcion": "Salta desde la grúa.",
+        "oculto": true
+      },
+      {
+        "id": "ACH_2",
+        "nombre": "¿Mi derecha o tu derecha?",
+        "descripcion": "Reúnete con Rais.",
+        "oculto": true
+      },
+      {
+        "id": "ACH_3",
+        "nombre": "Traidor",
+        "descripcion": "Escapa de la arena.",
+        "oculto": true
+      },
+      {
+        "id": "ACH_4",
+        "nombre": "Turismo",
+        "descripcion": "Alcanza la ciudad vieja.",
+        "oculto": true
+      },
+      {
+        "id": "ACH_5",
+        "nombre": "Muecas",
+        "descripcion": "Muéstrale al mundo que sigues con vida.",
+        "oculto": true
+      },
+      {
+        "id": "ACH_6",
+        "nombre": "Cabos atados",
+        "descripcion": "Ocúpate de Tahir.",
+        "oculto": true
+      },
+      {
+        "id": "ACH_7",
+        "nombre": "Ya puedes entrar",
+        "descripcion": "Encuentra a Camden.",
+        "oculto": true
+      },
+      {
+        "id": "ACH_8",
+        "nombre": "Vértigo",
+        "descripcion": "Activa el amplificador.",
+        "oculto": true
+      },
+      {
+        "id": "ACH_9",
+        "nombre": "Final agridulce",
+        "descripcion": "Termina el juego.",
+        "oculto": true
+      },
+      {
+        "id": "ACH_10",
+        "nombre": "Historia completa",
+        "descripcion": "Termina todas las misiones secundarias."
+      },
+      {
+        "id": "ACH_11",
+        "nombre": "Recuperación de catástrofes",
+        "descripcion": "Obtén 15 PAS."
+      },
+      {
+        "id": "ACH_12",
+        "nombre": "Estamos todos juntos en esto",
+        "descripcion": "Salva a 15 supervivientes de los zombis."
+      },
+      {
+        "id": "ACH_13",
+        "nombre": "Homo Homini Lupus Est",
+        "descripcion": "Salva a 15 supervivientes de los hombres de Rais."
+      },
+      {
+        "id": "ACH_14",
+        "nombre": "Cacería de liebres",
+        "descripcion": "Atrapa a 5 huidizos."
+      },
+      {
+        "id": "ACH_15",
+        "nombre": "Soy un corredor y un luchador",
+        "descripcion": "Completa 15 desafíos de Agilidad o Potencia."
+      },
+      {
+        "id": "ACH_16",
+        "nombre": "El 7 de la suerte",
+        "descripcion": "Gana 7 competiciones cooperativas.",
+        "online": true
+      },
+      {
+        "id": "ACH_17",
+        "nombre": "Mundial de Atletismo de Harran",
+        "descripcion": "Forma parte de 10 competiciones cooperativas.",
+        "online": true
+      },
+      {
+        "id": "ACH_18",
+        "nombre": "Sociedad mercantil",
+        "descripcion": "Vende objetos por valor de 10 000 dólares."
+      },
+      {
+        "id": "ACH_19",
+        "nombre": "Allanamiento",
+        "descripcion": "Completa todas las zonas de cuarentena."
+      },
+      {
+        "id": "ACH_20",
+        "nombre": "A salvo",
+        "descripcion": "Captura todas las zonas seguras."
+      },
+      {
+        "id": "ACH_21",
+        "nombre": "Filípides",
+        "descripcion": "Corre (muévete o esprinta) al menos 42 195 m."
+      },
+      {
+        "id": "ACH_22",
+        "nombre": "Monte Everest",
+        "descripcion": "Escala, al menos, 8848 m sobre diversos objetos."
+      },
+      {
+        "id": "ACH_23",
+        "nombre": "¿De veras es necesario?",
+        "descripcion": "Mata a tu primer infectado."
+      },
+      {
+        "id": "ACH_24",
+        "nombre": "¡Todos a bailar!",
+        "descripcion": "Electrocuta a 5 monstruos a la vez."
+      },
+      {
+        "id": "ACH_25",
+        "nombre": "Intocable",
+        "descripcion": "Mata a 20 enemigos seguidos sin sufrir daños."
+      },
+      {
+        "id": "ACH_26",
+        "nombre": "¡Esto es Harraaaan!",
+        "descripcion": "Mata a 100 enemigos arrojándolos de una patada desde tejados o precipicios."
+      },
+      {
+        "id": "ACH_27",
+        "nombre": "Boquiabierto",
+        "descripcion": "Mata a un colérico."
+      },
+      {
+        "id": "ACH_28",
+        "nombre": "Cierra el pico",
+        "descripcion": "Haz callar a un aullador."
+      },
+      {
+        "id": "ACH_29",
+        "nombre": "Barbacoa",
+        "descripcion": "Ensarta a los zombis en llamas."
+      },
+      {
+        "id": "ACH_30",
+        "nombre": "Balón prisionero",
+        "descripcion": "Mata a 50 enemigos con armas arrojadizas."
+      },
+      {
+        "id": "ACH_31",
+        "nombre": "Club de tiro de Harran",
+        "descripcion": "Mata a 50 enemigos con armas de fuego."
+      },
+      {
+        "id": "ACH_32",
+        "nombre": "¡Electrificado!",
+        "descripcion": "Captura a 25 enemigos en la trampa en forma de valla electrificada."
+      },
+      {
+        "id": "ACH_33",
+        "nombre": "Cegado por la luz",
+        "descripcion": "Ciega a 25 coléricos con bengalas o una linterna."
+      },
+      {
+        "id": "ACH_34",
+        "nombre": "Altos vuelos",
+        "descripcion": "Mata a 25 enemigos con Golpe terrestre o Muerte aérea."
+      },
+      {
+        "id": "ACH_35",
+        "nombre": "Maestro de judo",
+        "descripcion": "Lanza a 50 enemigos con el gancho."
+      },
+      {
+        "id": "ACH_36",
+        "nombre": "Fiesta de graduación",
+        "descripcion": "Sobrevive a una persecución nocturna de nivel 2 o superior."
+      },
+      {
+        "id": "ACH_37",
+        "nombre": "¡Iluminación!",
+        "descripcion": "Ciega a 25 enemigos con una trampa lumínica."
+      },
+      {
+        "id": "ACH_38",
+        "nombre": "Pequeño artesano",
+        "descripcion": "Crea tu primer objeto."
+      },
+      {
+        "id": "ACH_39",
+        "nombre": "Maestro artesano",
+        "descripcion": "Usa diseños al menos 100 veces."
+      },
+      {
+        "id": "ACH_40",
+        "nombre": "Ábrete, Sésamo",
+        "descripcion": "Abre 10 cerraduras."
+      },
+      {
+        "id": "ACH_41",
+        "nombre": "Todo el mundo conoce a Kyle",
+        "descripcion": "Alcanza el nivel 12."
+      },
+      {
+        "id": "ACH_42",
+        "nombre": "La leyenda de Harran",
+        "descripcion": "Alcanza el nivel 18."
+      },
+      {
+        "id": "ACH_43",
+        "nombre": "Ágil",
+        "descripcion": "Alcanza el nivel profesional 10 de Agilidad."
+      },
+      {
+        "id": "ACH_44",
+        "nombre": "Fuerte",
+        "descripcion": "Alcanza el nivel profesional 10 de Potencia."
+      },
+      {
+        "id": "ACH_45",
+        "nombre": "Todo por escrito",
+        "descripcion": "Encuentra todos los coleccionables de texto."
+      },
+      {
+        "id": "ACH_46",
+        "nombre": "Yo te cubro",
+        "descripcion": "Termina 1 misión en una partida cooperativa.",
+        "online": true
+      },
+      {
+        "id": "ACH_47",
+        "nombre": "Poliamor",
+        "descripcion": "Termina 5 misiones en una única partida cooperativa con los 3 mismos compañeros.",
+        "online": true
+      },
+      {
+        "id": "ACH_48",
+        "nombre": "Fontanero",
+        "descripcion": "Mata a un zombi con una llave inglesa usando Salto veloz, seguido de Muerte aérea."
+      },
+      {
+        "id": "ACH_49",
+        "nombre": "Espada de Gabriel",
+        "descripcion": "Añade un efecto elemental de fuego a una espada o un sable curvo."
+      },
+      {
+        "id": "ACH_50",
+        "nombre": "Caída interminable",
+        "descripcion": "Salta al agua de noche desde el puente de la Infamia."
+      },
+      {
+        "id": "ACH_51",
+        "nombre": "El chico que corrió",
+        "descripcion": "Completa todos los desafíos de Fiebre de Parkour.",
+        "dlc": "Parkour Fever"
+      },
+      {
+        "id": "ACH_52",
+        "nombre": "Puto instructor de parkour",
+        "descripcion": "Completa todos los desafíos de Fiebre de Parkour de Noche.",
+        "dlc": "Parkour Fever"
+      },
+      {
+        "id": "ACH_53",
+        "nombre": "Perlas en el barro",
+        "descripcion": "Abre 5 cofres del SAI en zonas de cuarentena.",
+        "dlc": "Parkour Fever"
+      },
+      {
+        "id": "ACH_54",
+        "nombre": "A por Bozak",
+        "descripcion": "Completa el desafío de Bozak.",
+        "dlc": "The Bozak Horde"
+      },
+      {
+        "id": "ACH_55",
+        "nombre": "Juntos por siempre",
+        "descripcion": "Sé el último que queda en pie.",
+        "online": true,
+        "dlc": "The Bozak Horde"
+      },
+      {
+        "id": "ACH_56",
+        "nombre": "Susurros eléctricos",
+        "descripcion": "Aprende a fabricar flechas eléctricas.",
+        "dlc": "The Bozak Horde"
+      },
+      {
+        "id": "ACH_57",
+        "nombre": "Cosas que hacen bum",
+        "descripcion": "Aprende a fabricar flechas explosivas.",
+        "dlc": "The Bozak Horde"
+      },
+      {
+        "id": "ACH_58",
+        "nombre": "Efecto Robin Hood",
+        "descripcion": "Realiza 10 disparos a la cabeza con el arco a los hombres de Rais.",
+        "dlc": "The Bozak Horde"
+      },
+      {
+        "id": "ACH_59",
+        "nombre": "¿Te da miedo mojarte?",
+        "descripcion": "Ve al campo.",
+        "dlc": "The Following"
+      },
+      {
+        "id": "ACH_60",
+        "nombre": "Y a ti te gustaba, ¿verdad?",
+        "descripcion": "Reúnete con una vieja amistad.",
+        "dlc": "The Following"
+      },
+      {
+        "id": "ACH_61",
+        "nombre": "Te he esperado durante tanto tiempo…",
+        "descripcion": "Conviértete en un Sin rostro.",
+        "dlc": "The Following"
+      },
+      {
+        "id": "ACH_62",
+        "nombre": "¿Te sudan las manos?",
+        "descripcion": "Mata a un demoledor con un vehículo.",
+        "dlc": "The Following"
+      },
+      {
+        "id": "ACH_63",
+        "nombre": "No ha sido tan difícil, ¿a que no?",
+        "descripcion": "Gana la carrera de Bilal.",
+        "dlc": "The Following"
+      },
+      {
+        "id": "ACH_64",
+        "nombre": "¿Y si hubieses elegido la otra opción?",
+        "descripcion": "Toma una decisión.",
+        "dlc": "The Following"
+      },
+      {
+        "id": "ACH_65",
+        "nombre": "Sentí tu presencia",
+        "descripcion": "Observa la reunión de los Seguidores.",
+        "dlc": "The Following"
+      },
+      {
+        "id": "ACH_66",
+        "nombre": "Sabes que son solo puntos, ¿verdad?",
+        "descripcion": "Llega al rango 12 de conductor.",
+        "dlc": "The Following"
+      },
+      {
+        "id": "ACH_67",
+        "nombre": "¿Te dan miedo los espantapájaros?",
+        "descripcion": "Destruye 50 espantapájaros.",
+        "dlc": "The Following"
+      },
+      {
+        "id": "ACH_68",
+        "nombre": "No apruebo la diversión sin control",
+        "descripcion": "Mata a 500 zombis con tu vehículo.",
+        "dlc": "The Following"
+      },
+      {
+        "id": "ACH_70",
+        "nombre": "Inicios duros",
+        "descripcion": "Muere tres veces en el primer piso, antes del primer fragmento de la piedra de Clavis.",
+        "oculto": true,
+        "dlc": "Hellraid"
+      },
+      {
+        "id": "ACH_71",
+        "nombre": "Lánzame un hueso",
+        "descripcion": "Mata a 50 esqueletos con daño de caída.",
+        "dlc": "Hellraid"
+      },
+      {
+        "id": "ACH_72",
+        "nombre": "Non omnis moriar",
+        "descripcion": "Acaba Hellraid con solo una vida restante y 0 botiquines.",
+        "dlc": "Hellraid"
+      },
+      {
+        "id": "ACH_73",
+        "nombre": "Bloqueo de Ba’al",
+        "descripcion": "Alcanza el nivel 10 de rango en Hellraid.",
+        "dlc": "Hellraid"
+      },
+      {
+        "id": "ACH_74",
+        "nombre": "Clavis es la clave",
+        "descripcion": "Pon los fragmentos de Clavis en la arena.",
+        "dlc": "Hellraid"
+      },
+      {
+        "id": "ACH_75",
+        "nombre": "Hora de tributar",
+        "descripcion": "Consigue más de 3000 monedas en una pasada.",
+        "dlc": "Hellraid"
+      },
+      {
+        "id": "ACH_76",
+        "nombre": "¡Despierta!",
+        "descripcion": "Acaba Hellraid en dificultad Pesadilla.",
+        "dlc": "Hellraid"
+      },
+      {
+        "id": "ACH_77",
+        "nombre": "Fan de la lectura",
+        "descripcion": "Reúne las 10 notas.",
+        "dlc": "Hellraid"
+      },
+      {
+        "id": "ACH_78",
+        "nombre": "Velocidad infernal",
+        "descripcion": "Acaba Hellraid en menos de 30 minutos.",
+        "dlc": "Hellraid"
+      },
+      {
+        "id": "ACH_79",
+        "nombre": "A la lava",
+        "descripcion": "Tira al enemigo a la lava.",
+        "oculto": true,
+        "dlc": "Hellraid"
+      }
+    ]
+  },
+  {
+    "id": "dying-light-2",
+    "nombre": "Dying Light 2 Stay Human",
+    "saga": "Steam",
+    "anio": 2022,
+    "plataforma": "Steam",
+    "steam": 534380,
+    "color": "#2d7fc4",
+    "noche": "#0b1826",
+    "imagen": "img/juegos/dying-light-2.webp",
+    "logo": "img/juegos/dying-light-2-logo.webp",
+    "fondo": "img/juegos/dying-light-2-fondo.webp",
+    "foco": 0.63,
+    "horas": 100,
+    "fuenteHoras": {
+      "nombre": "GamesRadar",
+      "url": "https://www.gamesradar.com/uk/dying-light-2-length-how-long-to-beat"
+    },
+    "fuenteObjetivos": {
+      "nombre": "Steam",
+      "url": "https://steamcommunity.com/stats/534380/achievements"
+    },
+    "avisos": [
+      {
+        "texto": "2 logros piden jugar en cooperativo. «¡Eso es trabajo en equipo!» necesita tres jugadores."
+      }
+    ],
+    "objetivos": [
+      {
+        "id": "ACH_1",
+        "nombre": "En lo desconocido",
+        "descripcion": "Llega a Villedor."
+      },
+      {
+        "id": "ACH_2",
+        "nombre": "Primer disparo",
+        "descripcion": "Utiliza un inhibidor por primera vez."
+      },
+      {
+        "id": "ACH_3",
+        "nombre": "¡Herzlich Wilkommen!",
+        "descripcion": "Entra al Bazar."
+      },
+      {
+        "id": "ACH_4",
+        "nombre": "Bajo presión",
+        "descripcion": "Activa el primer depósito de agua."
+      },
+      {
+        "id": "ACH_5",
+        "nombre": "Tras la pista del enemigo",
+        "descripcion": "Descubre la ubicación de Waltz.",
+        "oculto": true
+      },
+      {
+        "id": "ACH_6",
+        "nombre": "Luz en la oscuridad",
+        "descripcion": "Activa una subestación eléctrica por primera vez."
+      },
+      {
+        "id": "ACH_7",
+        "nombre": "¡Vete de mi casa!",
+        "descripcion": "Derrota a los renegados que atacan el Ojo de Pez.",
+        "oculto": true
+      },
+      {
+        "id": "ACH_8",
+        "nombre": "Escombros y cenizas",
+        "descripcion": "Llega al observatorio.",
+        "oculto": true
+      },
+      {
+        "id": "ACH_9",
+        "nombre": "¡Nos haremos oír!",
+        "descripcion": "Restaura la torre de transmisión de radio.",
+        "oculto": true
+      },
+      {
+        "id": "ACH_10",
+        "nombre": "Socio conocido",
+        "descripcion": "Descubre el paradero de Veronika Ryan.",
+        "oculto": true
+      },
+      {
+        "id": "ACH_11",
+        "nombre": "Tontea con la muerte",
+        "descripcion": "Despierta después del ataque con misiles.",
+        "oculto": true
+      },
+      {
+        "id": "ACH_12",
+        "nombre": "En caída",
+        "descripcion": "Entra en el ascensor de X-13.",
+        "oculto": true
+      },
+      {
+        "id": "ACH_13",
+        "nombre": "La familia es lo primero",
+        "descripcion": "Encuentra a tu hermana.",
+        "oculto": true
+      },
+      {
+        "id": "ACH_14",
+        "nombre": "Tu mundo, tus reglas",
+        "descripcion": "Termina el juego con cualquier final."
+      },
+      {
+        "id": "ACH_15",
+        "nombre": "Servicios municipales",
+        "descripcion": "Asigna todas las instalaciones."
+      },
+      {
+        "id": "ACH_16",
+        "nombre": "Entrada del túnel",
+        "descripcion": "Activa una estación de metro por primera vez."
+      },
+      {
+        "id": "ACH_17",
+        "nombre": "Mapa del metro",
+        "descripcion": "Activa todas las estaciones de metro."
+      },
+      {
+        "id": "ACH_18",
+        "nombre": "Sancho Panza",
+        "descripcion": "Activa un molino por primera vez."
+      },
+      {
+        "id": "ACH_19",
+        "nombre": "¡Billetes, por favor!",
+        "descripcion": "Utiliza una estación de metro para hacer un viaje rápido."
+      },
+      {
+        "id": "ACH_20",
+        "nombre": "Don Quijote",
+        "descripcion": "Activa todos los molinos."
+      },
+      {
+        "id": "ACH_21",
+        "nombre": "¿No sabes leer las señales?",
+        "descripcion": "Consigue todos los inhibidores escondidos en las zonas de cuarentenas del SAI."
+      },
+      {
+        "id": "ACH_22",
+        "nombre": "¿Has visto algo interesante?",
+        "descripcion": "Descubre todas las entregas aéreas."
+      },
+      {
+        "id": "ACH_23",
+        "nombre": "No ha sido tan difícil, ¿a que no?",
+        "descripcion": "Derrota a tu primera anomalía del SAI."
+      },
+      {
+        "id": "ACH_24",
+        "nombre": "Apariciones",
+        "descripcion": "Derrota a todas las anomalías del SAI."
+      },
+      {
+        "id": "ACH_25",
+        "nombre": "Quema de bandera",
+        "descripcion": "Despeja un campamento de bandidos por primera vez."
+      },
+      {
+        "id": "ACH_26",
+        "nombre": "Martillo de la ley",
+        "descripcion": "Despeja todos los campamentos de bandidos."
+      },
+      {
+        "id": "ACH_27",
+        "nombre": "El primero nunca se olvida...",
+        "descripcion": "Crea tu primer objeto."
+      },
+      {
+        "id": "ACH_28",
+        "nombre": "Ah, ¡así es como funciona!",
+        "descripcion": "Modifica tu arma por primera vez."
+      },
+      {
+        "id": "ACH_29",
+        "nombre": "Un amigo en apuros...",
+        "descripcion": "Ayuda a 50 supervivientes en Encuentros."
+      },
+      {
+        "id": "ACH_30",
+        "nombre": "Maestro del parkour",
+        "descripcion": "Consigue la máxima destreza de parkour."
+      },
+      {
+        "id": "ACH_31",
+        "nombre": "Maestro de combate",
+        "descripcion": "Consigue la máxima destreza de combate."
+      },
+      {
+        "id": "ACH_32",
+        "nombre": "Lameculos",
+        "descripcion": "Llega a la Alineación de la Ciudad 7 para cualquiera de las facciones."
+      },
+      {
+        "id": "ACH_33",
+        "nombre": "Quién quiere ser...",
+        "descripcion": "Consigue 1 000 000 en dinero del Viejo Mundo."
+      },
+      {
+        "id": "ACH_34",
+        "nombre": "Un hombre con una misión",
+        "descripcion": "Conoce a todos tus intereses amorosos Sparker."
+      },
+      {
+        "id": "ACH_35",
+        "nombre": "Ultramaratón",
+        "descripcion": "Viaja por lo menos 960 km."
+      },
+      {
+        "id": "ACH_36",
+        "nombre": "Tras la Caída",
+        "descripcion": "Cae de una altura combinada de por lo menos 10 994 metros."
+      },
+      {
+        "id": "ACH_37",
+        "nombre": "Buenas noches y buena suerte",
+        "descripcion": "Sobrevive a tu primera noche."
+      },
+      {
+        "id": "ACH_38",
+        "nombre": "¡Intocable!",
+        "descripcion": "Mata a 20 enemigos seguidos con armas cuerpo a cuerpo sin sufrir daños."
+      },
+      {
+        "id": "ACH_39",
+        "nombre": "Cazador nocturno",
+        "descripcion": "Mata a un colérico."
+      },
+      {
+        "id": "ACH_40",
+        "nombre": "Muerte de lejos",
+        "descripcion": "Mata a un escupidor con un arma a distancia."
+      },
+      {
+        "id": "ACH_41",
+        "nombre": "Salón de bronceado",
+        "descripcion": "Usa la linterna ultravioleta para matar a un vírico."
+      },
+      {
+        "id": "ACH_42",
+        "nombre": "Dolor de cabeza terminal",
+        "descripcion": "Realiza 50 disparos a la cabeza con un arma a distancia."
+      },
+      {
+        "id": "ACH_43",
+        "nombre": "¡Lentorro!",
+        "descripcion": "Escapa del nivel máximo de persecución."
+      },
+      {
+        "id": "ACH_44",
+        "nombre": "Ser sociable",
+        "descripcion": "Únete a una sesión cooperativa.",
+        "online": true
+      },
+      {
+        "id": "ACH_45",
+        "nombre": "¡Eso es trabajo en equipo!",
+        "descripcion": "Mata a 100 enemigos jugando con al menos 2 jugadores más.",
+        "online": true
+      },
+      {
+        "id": "ACH_46",
+        "nombre": "Reflejos de puma",
+        "descripcion": "Realiza un Bloqueo Perfecto 10 veces seguidas sin sufrir daños."
+      },
+      {
+        "id": "ACH_47",
+        "nombre": "Modificador",
+        "descripcion": "Modifica tus armas por lo menos 50 veces."
+      },
+      {
+        "id": "ACH_48",
+        "nombre": "Sano como una manzana",
+        "descripcion": "Aumenta al máximo tu Salud."
+      },
+      {
+        "id": "ACH_49",
+        "nombre": "Corazón de hierro",
+        "descripcion": "Aumenta al máximo tu Resistencia."
+      },
+      {
+        "id": "ACH_50",
+        "nombre": "¡Vas al suelo!",
+        "descripcion": "Realiza 50 eliminaciones."
+      },
+      {
+        "id": "ACH_51",
+        "nombre": "No mires arriba",
+        "descripcion": "Realiza al menos 50 Muertes Aéreas."
+      },
+      {
+        "id": "ACH_52",
+        "nombre": "Punta de lanza",
+        "descripcion": "Mata a 50 enemigos con una Lanza."
+      },
+      {
+        "id": "ACH_53",
+        "nombre": "Un verdadero corredor nocturno",
+        "descripcion": "Completa todas las pruebas de los corredores nocturnos."
+      },
+      {
+        "id": "ACH_54",
+        "nombre": "¡¡Bing Bang Boom!!",
+        "descripcion": "Realiza una Patada Aérea después de una Carrera de Pared Doble."
+      },
+      {
+        "id": "ACH_55",
+        "nombre": "Coleccionista",
+        "descripcion": "Encuentra todas las Notas Coleccionables."
+      },
+      {
+        "id": "ACH_56",
+        "nombre": "Audiófilo",
+        "descripcion": "Encuentra todas las Grabaciones Coleccionables."
+      },
+      {
+        "id": "ACH_57",
+        "nombre": "Aficionado al arte callejero",
+        "descripcion": "Descubre todos los Coleccionables de Grafiti."
+      },
+      {
+        "id": "ACH_58",
+        "nombre": "Némesis",
+        "descripcion": "Tópate con Skullface.",
+        "dlc": "Bloody Ties"
+      },
+      {
+        "id": "ACH_59",
+        "nombre": "Accediendo al espectáculo",
+        "descripcion": "Llega a Carnage Hall.",
+        "dlc": "Bloody Ties"
+      },
+      {
+        "id": "ACH_60",
+        "nombre": "Noche de terror",
+        "descripcion": "Sobrevive a la Noche de terror.",
+        "oculto": true,
+        "dlc": "Bloody Ties"
+      },
+      {
+        "id": "ACH_61",
+        "nombre": "Mi amigo Ciro",
+        "descripcion": "Determina el destino de Ciro.",
+        "oculto": true,
+        "dlc": "Bloody Ties"
+      },
+      {
+        "id": "ACH_62",
+        "nombre": "Aplastacalaveras",
+        "descripcion": "Derrota a Skullface.",
+        "oculto": true,
+        "dlc": "Bloody Ties"
+      },
+      {
+        "id": "ACH_63",
+        "nombre": "El lunático de Villedor",
+        "descripcion": "Consigue una medalla de oro en todas las pruebas de «Lunáticos de Villedor».",
+        "dlc": "Bloody Ties"
+      },
+      {
+        "id": "ACH_64",
+        "nombre": "Campeón de verdad",
+        "descripcion": "Consigue una medalla de oro en todos los espectáculos de Carnage Hall.",
+        "dlc": "Bloody Ties"
+      },
+      {
+        "id": "ACH_65",
+        "nombre": "Entendido en el tema",
+        "descripcion": "Encuentra todos los coleccionables de Carnage Hall.",
+        "dlc": "Bloody Ties"
       }
     ]
   }

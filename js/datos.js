@@ -67,8 +67,10 @@ function fechaDe(juego, objetivo) {
   return editado !== undefined ? editado : progresoPublicado[juego.id]?.[objetivo.id];
 }
 
-// Los objetivos que ya no se pueden conseguir ("noDisponible") no cuentan para el 100 %.
-const disponibles = (juego) => juego.objetivos.filter((objetivo) => !objetivo.noDisponible);
+// Para el 100 % no cuentan los objetivos que ya no se pueden conseguir ("noDisponible") ni los
+// de contenido descargable ("dlc"), igual que el platino de PlayStation no pide los de los DLC.
+const cuenta = (objetivo) => !objetivo.noDisponible && !objetivo.dlc;
+const disponibles = (juego) => juego.objetivos.filter(cuenta);
 
 // Ids de los objetivos conseguidos. Además de los marcados, cuentan:
 // - los incluidos en otro: terminar la historia incluye todos sus capítulos;
