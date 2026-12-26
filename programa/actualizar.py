@@ -284,9 +284,22 @@ class Vigilante:
 
 # ---------- Web en este PC ----------
 
+def ordenar_listas(cambiadas):
+    """Las tier lists con los cambios de la web. Solo se pueden mover personajes: no puede faltar ni sobrar ninguno."""
+    listas = leer_json(DATOS / "tierlists.json", {})
+    for juego, filas in cambiadas.items():
+        antes = listas[juego]
+        nombres, nombres_antes = (sorted(n for fila in filas_ for n in fila) for filas_ in (filas.values(), antes.values()))
+        if filas.keys() != antes.keys() or nombres != nombres_antes:
+            raise ValueError
+        listas[juego] = {fila: list(filas[fila]) for fila in antes}
+    return listas
+
+
 def aplicar_cambios(cambios):
-    """Guarda lo que se ha marcado o añadido en la web."""
+    """Guarda lo que se ha marcado, añadido o movido en la web."""
     with cerrojo:
+        listas = ordenar_listas(cambios.get("listas", {}))  # si están mal, no se guarda nada
         juegos = leer_json(DATOS / "juegos.json", [])
         ids = {j["id"] for j in juegos}
         anadidos = [j for j in cambios["juegos"] if isinstance(j["objetivos"], list) and j["id"] not in ids]
@@ -301,6 +314,8 @@ def aplicar_cambios(cambios):
                 else:
                     hechos.pop(id_objetivo, None)
         escribir_json(DATOS / "progreso.json", progreso)
+        if cambios.get("listas"):
+            escribir_json(DATOS / "tierlists.json", listas)  # Zero lee este mismo archivo
 
 
 def crear_servidor(vigilante):
@@ -325,7 +340,7 @@ def crear_servidor(vigilante):
 
         def do_GET(self):
             if self.path == "/estado":
-                return self.responder(200, {"programa": True})
+                return self.responder(200, {"programa": True, "listas": True})
             super().do_GET()
 
         def send_head(self):

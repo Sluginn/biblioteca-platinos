@@ -132,8 +132,13 @@ h1 .copa { color: var(--amarillo); }
 }
 #personaje figcaption strong { display: block; font: 400 22px/1.2 var(--titulos); }
 
+/* Enlaces a las partes de la página */
+#atajos { display: flex; flex-wrap: wrap; gap: 4px 22px; margin-bottom: 18px; }
+#atajos a { padding-block: 8px; font-weight: 700; text-underline-offset: 4px; }
+main > section:focus { outline: none; }
+
 /* ---------- Biblioteca: las cajas de los juegos ---------- */
-#biblioteca { grid-area: biblioteca; margin-top: 28px; }
+#biblioteca { grid-area: biblioteca; margin-top: 16px; }
 #controles { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 12px; margin-bottom: 20px; }
 #estanteria { display: grid; grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)); gap: 20px 16px; }
 #estanteria a { display: block; text-decoration: none; }
@@ -253,6 +258,38 @@ h1 .copa { color: var(--amarillo); }
 #extras ul { margin-top: 8px; }
 #extras li { border-top: 1px solid var(--linea); }
 #extras label { display: flex; align-items: center; gap: 14px; min-height: 46px; padding-block: 7px; font-size: 15px; font-weight: 400; line-height: 1.35; color: var(--suave); }
+
+/* ---------- Tier list ---------- */
+#tierlist { padding-block: clamp(36px, 5vw, 72px); background: color-mix(in srgb, var(--noche) 78%, #000); }
+#tierlist h2 { font-size: clamp(28px, 3.4vw, 40px); }
+#tierlist-nota { max-width: 75ch; min-height: 3em; margin-block: 10px 14px; color: var(--hielo); }
+#tierlist-nota b { color: #fff; }
+.tier { --letra: #dce4ee; display: grid; grid-template-columns: 76px 1fr; margin-top: 6px; border-radius: 12px; overflow: hidden; background: rgb(255 255 255 / .07); }
+.tier[data-fila="S"] { --letra: #ff7f7f; } .tier[data-fila="A"] { --letra: #ffbf7f; } .tier[data-fila="B"] { --letra: #ffdf7f; }
+.tier[data-fila="C"] { --letra: #ffff7f; } .tier[data-fila="D"] { --letra: #bfff7f; }
+.tier.destino { background: rgb(255 255 255 / .2); }
+.tier h3, .tier h3 button { display: grid; place-items: center; font-size: 38px; }
+.tier h3 { background: var(--letra); color: #10264a; }
+.tier h3 button { width: 100%; height: 100%; padding: 0; border: 4px dashed; border-radius: 12px 0 0 12px; font-family: var(--titulos); font-weight: 400; }
+.tier[data-fila="Sin colocar"] :is(h3, h3 button) { font-size: 17px; text-align: center; }
+.tier ul { display: grid; grid-template-columns: repeat(auto-fill, 88px); gap: 12px; min-height: 124px; padding: 12px; }
+
+.ficha { position: relative; display: block; width: 88px; min-height: 0; padding: 0; border: 0; border-radius: 12px; background: none; color: #fff; text-align: center; font-size: 13px; font-weight: 400; line-height: 1.2; }
+.ficha .retrato { display: block; padding: 3px; border-radius: 12px; background: radial-gradient(circle at 50% 30%, #fff, var(--elemento) 75%); }
+.ficha img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; }
+.ficha strong { display: block; margin-top: 5px; font-weight: 800; }
+.ficha i { font-style: normal; color: var(--hielo); }
+button.ficha { cursor: grab; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+button.ficha:hover { background: none; }
+button.ficha:hover .retrato { box-shadow: 0 0 0 3px #fff; }
+button.ficha[aria-pressed="true"] { background: none; color: var(--amarillo); }
+button.ficha[aria-pressed="true"] .retrato { box-shadow: 0 0 0 4px var(--amarillo); }
+/* Al arrastrar: el hueco que deja, la copia que sigue al puntero y la raya que señala el sitio */
+.ficha.hueco { opacity: .3; }
+.ficha.copia { position: fixed; top: 0; left: 0; z-index: 10; pointer-events: none; rotate: 4deg; scale: 1.08; }
+.ficha.copia .retrato { box-shadow: 0 12px 24px rgb(0 8 30 / .6); }
+.ficha:is(.antes, .despues)::before { content: ""; position: absolute; inset: 0 auto 0 -8px; width: 4px; border-radius: 4px; background: var(--amarillo); }
+.ficha.despues::before { inset: 0 -8px 0 auto; }
 
 /* ---------- Ranking ---------- */
 #ranking {
@@ -384,6 +421,11 @@ input[type="color"] { padding: 4px; }
   #controles { grid-template-columns: 1fr 1fr; }
   #controles label:first-child { grid-column: 1 / -1; }
   #estanteria { grid-auto-flow: column; grid-auto-columns: 112px; grid-template-columns: none; gap: 14px; overflow-x: auto; margin-inline: -16px; padding: 12px 16px; }
+  .tier { grid-template-columns: 48px 1fr; }
+  .tier h3, .tier h3 button { font-size: 28px; }
+  .tier[data-fila="Sin colocar"] :is(h3, h3 button) { font-size: 12px; }
+  .tier ul { grid-template-columns: repeat(auto-fill, minmax(68px, 1fr)); gap: 10px 8px; min-height: 100px; padding: 10px 8px; }
+  .ficha { width: 100%; font-size: 12px; }
   #podio li:nth-child(1) .escalon { height: 220px; } #podio li:nth-child(2) .escalon { height: 194px; } #podio li:nth-child(3) .escalon { height: 172px; }
   #figuras, #vueltas { grid-template-columns: 1fr; }
   #ahora { align-items: start; padding: 12px 16px; gap: 12px; }

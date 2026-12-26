@@ -14,6 +14,7 @@
 <script defer src="js/pintar.js"></script>
 <script defer src="js/hoy.js"></script>
 <script defer src="js/ruta.js"></script>
+<script defer src="js/tierlist.js"></script>
 <script defer src="js/ranking.js"></script>
 <script defer src="js/app.js"></script>
 </head>
@@ -49,6 +50,7 @@
     <p id="porcentaje"></p>
     <div id="trofeos"></div>
     <div id="biblioteca">
+      <nav id="atajos" aria-label="Partes de la página"></nav>
       <!-- Salen cuando hay muchos juegos -->
       <div id="controles" hidden>
         <label>Buscar <input type="search" id="buscar" placeholder="Nombre del juego"></label>
@@ -81,7 +83,7 @@
   </section>
 
   <!-- Solo sale en los juegos que tienen ruta -->
-  <section id="ruta" class="hoja" aria-labelledby="titulo-ruta" hidden>
+  <section id="ruta" class="hoja" aria-labelledby="titulo-ruta" tabindex="-1" hidden>
     <div class="ancho">
       <h2 id="titulo-ruta">Ruta al 100 %</h2>
       <div id="ahora"></div>
@@ -96,7 +98,7 @@
     </div>
   </section>
 
-  <section id="lista" class="hoja" aria-labelledby="titulo-lista">
+  <section id="lista" class="hoja" aria-labelledby="titulo-lista" tabindex="-1">
     <div class="ancho">
       <div class="cabecera">
         <h2 id="titulo-lista">Objetivos</h2>
@@ -113,7 +115,16 @@
     </div>
   </section>
 
-  <section id="ranking" aria-labelledby="titulo-ranking" hidden>
+  <!-- Solo sale en los juegos que tienen tier list -->
+  <section id="tierlist" aria-labelledby="titulo-tierlist" tabindex="-1" hidden>
+    <div class="ancho">
+      <h2 id="titulo-tierlist"></h2>
+      <p id="tierlist-nota" role="status"></p>
+      <ol id="filas"></ol>
+    </div>
+  </section>
+
+  <section id="ranking" aria-labelledby="titulo-ranking" tabindex="-1" hidden>
     <div class="ancho">
       <div class="cabecera">
         <h2 id="titulo-ranking">Mis personajes más usados</h2>

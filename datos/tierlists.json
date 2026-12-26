@@ -1,0 +1,237 @@
+{
+  "Giants": {
+    "S": [
+      "Eye Brawl",
+      "Flashwing",
+      "Terrafin"
+    ],
+    "A": [
+      "Fright Rider",
+      "Spyro",
+      "Hot Dog",
+      "Prism Break",
+      "Bouncer",
+      "Swarm",
+      "Pop Fizz",
+      "Bash",
+      "Tree Rex",
+      "Lightning Rod",
+      "Flameslinger",
+      "Trigger Happy",
+      "Thumpback"
+    ],
+    "B": [
+      "Hot Head",
+      "Double Trouble",
+      "Ninjini",
+      "Chill",
+      "Zap",
+      "Gill Grunt",
+      "Wrecking Ball",
+      "Shroomboom",
+      "Ignitor",
+      "Chop Chop",
+      "Eruptor",
+      "Stealth Elf"
+    ],
+    "C": [
+      "Crusher",
+      "Drobot",
+      "Slam Bam",
+      "Zook",
+      "Sprocket",
+      "Jet Vac"
+    ],
+    "D": [
+      "Whirlwind",
+      "Stump Smash",
+      "Sonic Boom"
+    ],
+    "Sin colocar": []
+  },
+  "Swap Force": {
+    "S": [
+      "Fire Kraken",
+      "Freeze Blade",
+      "Rattle Shake",
+      "Hoot Loop"
+    ],
+    "A": [
+      "Trap Shadow",
+      "Night Shift",
+      "Wash Buckler",
+      "Stink Bomb",
+      "Roller Brawl",
+      "Rubble Rouser",
+      "Grim Creeper",
+      "Magna Charge",
+      "Free Ranger",
+      "Boom Jet"
+    ],
+    "B": [
+      "Spy Rise",
+      "Grilla Drilla",
+      "Zoo Lou",
+      "Fryno",
+      "Smolderdash",
+      "Dune Bug",
+      "Star Strike"
+    ],
+    "C": [
+      "Pop Thorn",
+      "Blast Zone",
+      "Rip Tide",
+      "Punk Shock",
+      "Wind Up",
+      "Doom Stone",
+      "Slobber Tooth",
+      "Scorp",
+      "Scratch",
+      "Bumble Blast",
+      "Countdown"
+    ],
+    "D": [],
+    "Sin colocar": []
+  },
+  "Trap Team": {
+    "S": [
+      "Wallop",
+      "Wildfire",
+      "Knight Light",
+      "Blastermind",
+      "Krypt King",
+      "Lob Star"
+    ],
+    "A": [
+      "Chopper",
+      "Funny Bone",
+      "Tread Head",
+      "Snap Shot",
+      "Bushwack",
+      "Fist Bump",
+      "Gusto",
+      "Spotlight",
+      "Gearshift",
+      "Tuff Luck",
+      "Jawbreaker",
+      "Blackout",
+      "Short Cut",
+      "Fling Kong",
+      "Cobra Candabra",
+      "High Five",
+      "Echo"
+    ],
+    "B": [
+      "Food Fight",
+      "Ka Boom",
+      "Blades",
+      "Head Rush",
+      "Rocky Roll",
+      "Thunderbolt",
+      "Bat Spin",
+      "Enigma",
+      "Knight Mare",
+      "Deja Vu"
+    ],
+    "C": [
+      "Trail Blazer",
+      "Flip Wreck",
+      "Torch"
+    ],
+    "D": [],
+    "Sin colocar": [
+      "Bop",
+      "Terrabite",
+      "Breeze",
+      "Pet Vac",
+      "Weeruptor",
+      "Small Fry",
+      "Drobit",
+      "Trigger Snappy",
+      "Whisper Elf",
+      "Barkley",
+      "Thumpling",
+      "Gill Runt",
+      "Mini-Jini",
+      "Spry",
+      "Hijinx",
+      "Eye Small"
+    ]
+  },
+  "SuperChargers": {
+    "S": [
+      "Spitfire",
+      "Bone Bash Roller Brawl",
+      "Hammer Slam Bowser",
+      "Turbo Charge Donkey Kong",
+      "Dive-Clops"
+    ],
+    "A": [
+      "Smash Hit",
+      "Stormblade",
+      "Nightfall",
+      "Shark Shooter Terrafin",
+      "Big Bubble Pop Fizz",
+      "Lava Lance Eruptor",
+      "Thrillipede",
+      "Astroblast"
+    ],
+    "B": [
+      "Double Dare Trigger Happy",
+      "Super Shot Stealth Elf",
+      "Hurricane Jet Vac",
+      "Splat"
+    ],
+    "C": [
+      "Deep Dive Gill Grunt",
+      "High Volt",
+      "Fiesta"
+    ],
+    "D": [],
+    "Sin colocar": []
+  },
+  "Imaginators": {
+    "S": [
+      "Crash Bandicoot",
+      "Blaster-Tron",
+      "Tri-Tip",
+      "Wolfgang",
+      "Chopscotch",
+      "Starcast",
+      "Boom Bloom",
+      "Dr. Neo Cortex",
+      "Ambush",
+      "Mysticat",
+      "Flare Wolf",
+      "Tidepool"
+    ],
+    "A": [
+      "Hood Sickle",
+      "Dr. Krankcase",
+      "Chompy Mage",
+      "Pain-Yatta",
+      "King Pen",
+      "Golden Queen",
+      "Bad Juju",
+      "Buckshot",
+      "Ember",
+      "Wild Storm"
+    ],
+    "B": [
+      "Tae Kwon Crow",
+      "Chain Reaction",
+      "Pit Boss",
+      "Grave Clobber",
+      "Ro-Bow",
+      "Aurora",
+      "Barbella"
+    ],
+    "C": [
+      "Air Strike"
+    ],
+    "D": [],
+    "Sin colocar": [
+      "Kaos"
+    ]
+  }
+}

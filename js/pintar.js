@@ -3,6 +3,7 @@
 const JUEGOS_PARA_BUSCAR = 6; // con más juegos salen el buscador y los filtros
 
 let editando = false;
+let juegoPintado = null;
 
 const $ = (id) => document.getElementById(id);
 
@@ -49,6 +50,7 @@ function pintar() {
   pintarCabecera();
   pintarBarraEdicion();
   if (!juego) return poner("nombre", "Todavía no hay juegos");
+  juegoPintado = juego.id;
 
   const deLaSaga = todosLosJuegos().filter((otro) => sagaDe(otro) === sagaDe(juego));
   pintarPestanas(juego);
@@ -57,10 +59,12 @@ function pintar() {
   pintarHoy();
   pintarRuta(juego);
   pintarLista(juego);
+  pintarTierlist(juego);
 
   // Solo hay ranking en las sagas con personajes.
   $("ranking").hidden = !deLaSaga.some((otro) => otro.personaje);
   if (!$("ranking").hidden) pintarRanking(ejemplo ?? partidas, deLaSaga, Boolean(ejemplo));
+  pintarAtajos(juego);
 }
 
 // Repinta sin perder el foco del elemento que se estaba usando.
@@ -87,6 +91,14 @@ function pintarPestanas(juego) {
     return `<a href="#${escapar(primero.id)}" aria-current="${saga === sagaDe(juego)}">${escapar(saga)}</a>`;
   }).join(""));
   poner("sagas", sagas.map((saga) => `<option value="${escapar(saga)}"></option>`).join(""));
+}
+
+// Enlaces a las partes de la página que tiene este juego.
+const PARTES = { ruta: "Ruta al 100 %", lista: "Objetivos", tierlist: "Tier list", ranking: "Más usados" };
+
+function pintarAtajos(juego) {
+  poner("atajos", Object.entries(PARTES).filter(([id]) => !$(id).hidden)
+    .map(([id, texto]) => `<a href="#${escapar(juego.id)}/${id}">${texto}</a>`).join(""));
 }
 
 // ---------- El juego elegido ----------

@@ -14,12 +14,15 @@ Web estática para seguir mi progreso hacia el platino o el 100 % de cada juego,
 | `js/pintar.js` | Convierte los datos en HTML |
 | `js/hoy.js` | Propone qué jugar hoy, según lo que llevas |
 | `js/ruta.js` | Pinta la ruta al 100 % de los juegos que la tienen |
+| `js/tierlist.js` | La tier list de cada juego: pintarla y mover personajes |
 | `js/ranking.js` | Calcula y pinta el ranking de personajes |
 | `js/app.js` | El arranque y lo que pasa al pulsar cada cosa |
 | `datos/juegos.json` | Los juegos y sus objetivos |
 | `datos/progreso.json` | Los objetivos conseguidos y las casillas de la ruta, con su fecha |
 | `datos/partidas.json` | Horas jugadas y uso de cada personaje; lo escribe el programa |
 | `datos/personajes.json` | Nombre, elemento e imágenes de cada personaje |
+| `datos/tierlists.json` | Las tier lists, con cada fila ordenada del mejor al peor |
+| `datos/apodos.json` | El apodo con el que se le pide cada personaje a Zero |
 | `datos/ejemplo.json` | Datos inventados para el botón «Ver un ejemplo» |
 | `img/` | Carátulas, logos, fondos, elementos y personajes |
 | `programa/` | Lo que lee Cemu y Steam y actualiza los datos (Python) |
@@ -48,7 +51,7 @@ El programa solo lee los archivos de Cemu, de Steam y de las figuras; nunca los 
 
 ## Cambiar a una versión nueva de la web
 
-Para no perder tu progreso, copia de la carpeta vieja a la nueva `datos/progreso.json`, `datos/partidas.json`, `programa/config.json` y `programa/estado.json`.
+Para no perder tu progreso, copia de la carpeta vieja a la nueva `datos/progreso.json`, `datos/partidas.json`, `datos/tierlists.json`, `programa/config.json` y `programa/estado.json`.
 Si has añadido juegos desde la web, están en `datos/juegos.json`: pásalos también a la lista nueva.
 
 ## Actualización a mano
@@ -84,6 +87,7 @@ El aspecto de cada juego se pone en `juegos.json`. Todo es opcional:
 | `color` | El color de fondo mientras no hay paisaje |
 | `noche` | El tono oscuro de la página, si no pega el azul |
 | `plataforma` | Dónde se juega |
+| `tierlist` | El nombre de su lista en `tierlists.json` |
 | `personaje` | El personaje que sale hasta que haya uno más usado. Solo los juegos que lo tienen salen en el ranking |
 
 Para que un juego de Steam se marque solo, pon su número en `steam` (está en la dirección de su tienda) y, como `id` de cada objetivo, el nombre interno del logro.
@@ -106,6 +110,16 @@ Un juego puede llevar en `ruta` una guía por pasos, con casillas para no repeti
 - `metas`: los objetivos que se cumplen al marcar cierto número de casillas. `{ "3": ["speed-demon"] }` quiere decir que con tres se consigue «Speed Demon».
 
 La web enseña arriba el siguiente paso sin hacer. Las casillas se guardan en `progreso.json`, por ejemplo `"dificil:mount-cloudbreak": "2026-12-26"`, y marcan solas sus objetivos.
+
+## Tier lists
+
+Cada juego de Skylanders tiene la suya. En modo edición, un personaje se mueve de tres formas: arrastrándolo (en el móvil, manteniendo el dedo), pulsándolo y pulsando después su sitio, o eligiéndolo con Intro y moviéndolo con las flechas.
+
+Las usa también Zero, mi asistente de voz: lee `datos/tierlists.json` en el PC y, en cada zona del juego, elige al primero de su elemento. Por eso hay que mover los personajes en `http://localhost:8765`, con el programa abierto; en la web pública el cambio se queda en el navegador.
+
+El programa solo acepta listas con los mismos personajes que había, para no perder ninguno. Para añadir uno nuevo, escríbelo en la fila `Sin colocar`, con el nombre que tenga en `personajes.json`.
+
+Se puede enlazar a una parte de la página: `#skylanders-giants/tierlist`. También valen `ruta`, `lista` y `ranking`.
 
 ## Ranking
 

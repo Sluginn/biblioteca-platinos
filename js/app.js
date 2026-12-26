@@ -14,19 +14,38 @@ function precargar(juego) {
   }));
 }
 
+// Baja a la parte que diga la dirección: #skylanders-giants/tierlist
+function irAParte() {
+  const id = location.hash.split("/")[1];
+  if (!(id in PARTES)) return;
+  $(id).scrollIntoView();
+  $(id).focus({ preventScroll: true }); // para seguir desde ahí con el teclado
+}
+
 // Funde un juego con otro. Antes espera a sus imágenes, pero nunca más de 0,4 segundos.
 async function cambiarDeJuego() {
+  if (juegoElegido().id === juegoPintado) return irAParte();
   const sinAnimacion = !document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (sinAnimacion) return pintar();
+  const cambiar = () => {
+    pintar();
+    irAParte();
+  };
+  if (sinAnimacion) return cambiar();
   await Promise.race([precargar(juegoElegido()), esperar(400)]);
-  document.startViewTransition(pintar);
+  document.startViewTransition(cambiar);
 }
 
 // ---------- Guardar ----------
 
+let envio = Promise.resolve();
+
 // Guarda en el navegador y, si el programa está abierto, también en los archivos.
-async function guardar() {
+function guardar() {
   if (!guardarEnNavegador()) $("estado-cambios").textContent = "Este navegador no deja guardar: copia tus cambios antes de cerrar.";
+  envio = envio.then(enviar); // de uno en uno, para que ninguno se adelante
+}
+
+async function enviar() {
   if (!conPrograma || !contarCambios()) return;
   try {
     await guardarEnPC();
@@ -92,6 +111,9 @@ function prepararEventos() {
     });
   }
 
+  prepararTierlist();
+  $("atajos").addEventListener("click", ({ target }) => target.hash === location.hash && irAParte());
+
   // Ranking
   $("ver-ejemplo").addEventListener("click", async () => {
     ejemplo = await cargar("datos/ejemplo.json");
@@ -142,7 +164,7 @@ async function refrescar() {
 
 async function iniciar() {
   try {
-    [conPrograma, personajes] = await Promise.all([buscarPrograma(), cargar("datos/personajes.json"), cargarDatos()]);
+    [personajes, apodos] = await Promise.all([cargar("datos/personajes.json"), cargar("datos/apodos.json"), buscarPrograma(), cargarDatos()]);
   } catch (error) {
     console.error(error);
     $("resumen").textContent = "No se han podido cargar los datos. Si has abierto el archivo directamente, usa Live Server o iniciar.bat.";
@@ -153,6 +175,7 @@ async function iniciar() {
   prepararEventos();
   pintar();
   document.body.classList.add("cargada");
+  irAParte();
   if (conPrograma) {
     guardar(); // por si quedó algo pendiente de otra vez
     setInterval(refrescar, 20000);

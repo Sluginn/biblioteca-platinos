@@ -518,6 +518,7 @@
       ],
       "nota": "Los nombres de las zonas están en inglés."
     },
+    "tierlist": "Giants",
     "objetivos": [
       {
         "id": "no-way",
@@ -1254,6 +1255,7 @@
       ],
       "nota": "Los nombres de las zonas están en inglés."
     },
+    "tierlist": "Swap Force",
     "objetivos": [
       {
         "id": "no-way",
@@ -2038,6 +2040,7 @@
       ],
       "nota": "Los nombres de las zonas están en inglés."
     },
+    "tierlist": "Trap Team",
     "objetivos": [
       {
         "id": "impossible",
@@ -2845,6 +2848,7 @@
       ],
       "nota": "Los nombres de las zonas están en inglés."
     },
+    "tierlist": "SuperChargers",
     "objetivos": [
       {
         "id": "supercharged",
@@ -3486,6 +3490,7 @@
       ],
       "nota": "Los nombres de las zonas están en inglés."
     },
+    "tierlist": "Imaginators",
     "objetivos": [
       {
         "id": "prolander",

@@ -4,6 +4,8 @@
 //   datos/progreso.json    lo conseguido: { "id-juego": { "id-objetivo": "2026-12-24" } }, y las casillas de la ruta
 //   datos/partidas.json    horas jugadas y uso de cada personaje; lo escribe programa/actualizar.py
 //   datos/personajes.json  { "id": [nombre, elemento, variantes con imagen propia] }
+//   datos/tierlists.json   { "Giants": { "S": [nombres, del mejor al peor], "A": ... } }; lo lee también Zero
+//   datos/apodos.json      { "Eye Brawl": "cíclope" }, cómo se le pide cada personaje a Zero
 //
 // Con el programa abierto en el PC, lo que se edita se guarda solo en esos archivos.
 // Sin él, se queda en este navegador (localStorage) hasta que se copia a mano.
@@ -14,29 +16,35 @@ let juegosPublicados = [];
 let progresoPublicado = {};
 let partidas = {};
 let personajes = {};
+let apodos = {};
+let listasPublicadas = {};
 let conPrograma = false; // true si la web la sirve programa/actualizar.py
-let cambios = { progreso: {}, juegos: [] }; // en progreso, null = objetivo desmarcado
+let programaViejo = false; // true si ese programa aún no sabe guardar las tier lists
+
+const sinCambios = () => ({ progreso: {}, juegos: [], listas: {} });
+let cambios = sinCambios(); // en progreso, null = objetivo desmarcado
 
 // ---------- Cargar ----------
 
 async function cargar(ruta) {
-  const respuesta = await fetch(ruta, { cache: "no-cache" });
+  // El programa puede cambiar un archivo dos veces en el mismo segundo, y la caché del navegador no lo notaría.
+  const respuesta = await fetch(ruta, { cache: conPrograma ? "no-store" : "no-cache" });
   if (!respuesta.ok) throw new Error(`${ruta}: error ${respuesta.status}`);
   return respuesta.json();
 }
 
 async function cargarDatos() {
-  [juegosPublicados, progresoPublicado, partidas] = await Promise.all(
-    ["datos/juegos.json", "datos/progreso.json", "datos/partidas.json"].map(cargar));
+  [juegosPublicados, progresoPublicado, partidas, listasPublicadas] = await Promise.all(
+    ["datos/juegos.json", "datos/progreso.json", "datos/partidas.json", "datos/tierlists.json"].map(cargar));
 }
 
 async function buscarPrograma() {
-  if (location.hostname !== "localhost") return false;
+  if (location.hostname !== "localhost") return;
   try {
-    return (await cargar("estado")).programa === true;
-  } catch {
-    return false;
-  }
+    const estado = await cargar("estado");
+    conPrograma = estado.programa === true;
+    programaViejo = conPrograma && !estado.listas;
+  } catch { /* se ve en el PC con otro servidor, como Live Server */ }
 }
 
 // ---------- Juegos ----------
@@ -52,12 +60,13 @@ const SUELTOS = "Otros juegos";
 const sagaDe = (juego) => juego.saga || SUELTOS;
 const todasLasSagas = () => [...new Set(todosLosJuegos().map(sagaDe))].sort((a, b) => (a === SUELTOS) - (b === SUELTOS));
 
-// El juego elegido va en la dirección (#skylanders-giants), así se puede enlazar.
+// El juego elegido va en la dirección, así se puede enlazar: #skylanders-giants.
+// Detrás puede llevar una parte de la página: #skylanders-giants/tierlist.
 // Si no hay ninguno, sale el último que se ha jugado.
 function juegoElegido() {
   const juegos = todosLosJuegos();
   const buscar = (id) => juegos.find((juego) => juego.id === id);
-  return buscar(location.hash.slice(1)) ?? buscar(partidas.ultimo) ?? juegos[0];
+  return buscar(location.hash.slice(1).split("/")[0]) ?? buscar(partidas.ultimo) ?? juegos[0];
 }
 
 // ---------- Progreso ----------
@@ -146,7 +155,32 @@ function calcular(juego) {
   return { total, hechos, porcentaje: porciento(hechos, total) };
 }
 
+// ---------- Tier lists ----------
+
+// Los juegos con tier list dicen cuál es la suya en "tierlist".
+const listaDe = (juego) => cambios.listas[juego.tierlist] ?? listasPublicadas[juego.tierlist];
+
+// Pone un personaje delante de otro o, sin él, al final de la fila.
+function mover(juego, nombre, fila, delanteDe) {
+  const lista = structuredClone(listaDe(juego));
+  for (const nombres of Object.values(lista)) {
+    if (nombres.includes(nombre)) nombres.splice(nombres.indexOf(nombre), 1);
+  }
+  const sitio = lista[fila].indexOf(delanteDe);
+  lista[fila].splice(sitio < 0 ? lista[fila].length : sitio, 0, nombre);
+  if (!conPrograma && JSON.stringify(lista) === JSON.stringify(listasPublicadas[juego.tierlist])) delete cambios.listas[juego.tierlist];
+  else cambios.listas[juego.tierlist] = lista;
+}
+
+// Una lista guardada en el navegador ya no vale si en la web se ha añadido o quitado algún personaje.
+function mismosPersonajes(lista, otra) {
+  const nombres = (filas) => Object.values(filas ?? {}).flat().sort().join();
+  return nombres(lista) === nombres(otra);
+}
+
 // ---------- Cambios ----------
+// Un cambio que deja algo como estaba en la web se olvida. Con el programa no, porque
+// puede haber otro envío en camino y hay que deshacerlo.
 
 function hoy() {
   const f = new Date();
@@ -157,7 +191,7 @@ function hoy() {
 function marcar(juego, idObjetivo, marcado) {
   const publicado = progresoPublicado[juego.id]?.[idObjetivo];
   const delJuego = (cambios.progreso[juego.id] ??= {});
-  if (marcado === Boolean(publicado)) delete delJuego[idObjetivo]; // vuelve a estar como en la web
+  if (!conPrograma && marcado === Boolean(publicado)) delete delJuego[idObjetivo]; // vuelve a estar como en la web
   else delJuego[idObjetivo] = marcado ? hoy() : null;
   if (!Object.keys(delJuego).length) delete cambios.progreso[juego.id];
 }
@@ -197,11 +231,11 @@ function anadirJuego(datos) {
 
 function contarCambios() {
   const marcas = Object.values(cambios.progreso).reduce((suma, juego) => suma + Object.keys(juego).length, 0);
-  return marcas + cambios.juegos.length;
+  return marcas + cambios.juegos.length + Object.keys(cambios.listas).length;
 }
 
 function olvidarCambios() {
-  cambios = { progreso: {}, juegos: [] };
+  cambios = sinCambios();
   guardarEnNavegador();
 }
 
@@ -218,6 +252,7 @@ function archivosNuevos() {
   const archivos = [];
   if (Object.keys(cambios.progreso).length) archivos.push(["datos/progreso.json", progreso]);
   if (cambios.juegos.length) archivos.push(["datos/juegos.json", todosLosJuegos()]);
+  if (Object.keys(cambios.listas).length) archivos.push(["datos/tierlists.json", { ...listasPublicadas, ...cambios.listas }]);
   return archivos;
 }
 
@@ -235,7 +270,11 @@ function guardarEnNavegador() {
 function leerDelNavegador() {
   try {
     const guardado = JSON.parse(localStorage.getItem(CLAVE));
-    if (guardado?.progreso && Array.isArray(guardado.juegos)) cambios = guardado;
+    if (!guardado?.progreso || !Array.isArray(guardado.juegos)) return;
+    cambios = { ...sinCambios(), ...guardado };
+    for (const [juego, lista] of Object.entries(cambios.listas)) {
+      if (!mismosPersonajes(lista, listasPublicadas[juego])) delete cambios.listas[juego];
+    }
   } catch { /* no hay nada guardado o no se puede leer */ }
 }
 
