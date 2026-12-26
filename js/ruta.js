@@ -1,0 +1,65 @@
+// Ruta al 100 %: la guía por pasos de un juego, con casillas para saber por dónde vas.
+
+function pintarRuta(juego) {
+  const { ruta } = juego;
+  $("ruta").hidden = !ruta;
+  if (!ruta) return;
+
+  const ids = conseguidos(juego);
+  const pasos = ruta.pasos.map((paso) => ({ ...paso, ...calcularPaso(juego, paso, ids) }));
+  const vueltas = pasos.filter((paso) => paso.porCapitulo);
+  const extras = pasos.filter((paso) => !paso.porCapitulo);
+  const actual = pasos.find((paso) => !paso.completo);
+
+  poner("ahora", ahoraToca(ruta, actual));
+  $("ruta-resumen").textContent = ruta.resumen;
+  poner("figuras", ruta.figuras.map((figura) => `
+    <li>${miniatura(figura.imagen)}<span><strong>${escapar(figura.nombre)}</strong>${escapar(figura.para)}</span></li>`).join(""));
+  poner("vueltas", vueltas.map((paso) => `
+    <li${paso === actual ? ` aria-current="step"` : ""}><h4>${escapar(paso.nombre)}</h4>${cuentaDe(paso)}<p>${escapar(paso.texto)}</p></li>`).join(""));
+  poner("capitulos", tablaDeCapitulos(juego, vueltas, actual));
+  poner("extras", extras.map((paso) => `
+    <section>
+      <h4>${escapar(paso.nombre)}</h4>${cuentaDe(paso)}<p>${escapar(paso.texto)}</p>
+      <ul>${paso.casillas.map((casilla) => `
+        <li><label>${casillaDe(juego, paso, casilla)}<span><strong>${escapar(casilla.nombre)}</strong>${escapar(casilla.nota)}</span></label></li>`).join("")}
+      </ul>
+    </section>`).join(""));
+  poner("ruta-fuentes", `Ruta hecha con las guías de ${ruta.fuentes.map((fuente) =>
+    `<a href="${enlace(fuente.url)}">${escapar(fuente.nombre)}</a>`).join(", ")}. Lo que marques aquí se marca solo en los objetivos.`);
+}
+
+const miniatura = (imagen) => `<img src="img/personajes/mini/${escapar(imagen)}.webp" alt="" width="56" height="56" loading="lazy">`;
+
+const cuentaDe = (paso) => `<p class="cuenta"><b>${Math.min(paso.hechas.size, paso.necesarias)}</b> de ${paso.necesarias}</p>`;
+
+// Si el paso entero se ha marcado abajo, en los objetivos, sus casillas no se pueden quitar de una en una.
+function casillaDe(juego, paso, casilla, nombre = "") {
+  const hecha = paso.hechas.has(casilla.id);
+  const bloqueada = !editando || (hecha && !fechaDe(juego, casilla));
+  return `<input type="checkbox" id="r-${escapar(casilla.id)}" data-objetivo="${escapar(casilla.id)}"
+    ${nombre ? `aria-label="${escapar(nombre)}"` : ""} ${hecha ? "checked" : ""} ${bloqueada ? "disabled" : ""}>`;
+}
+
+// La primera casilla sin marcar del primer paso sin completar.
+function ahoraToca(ruta, paso) {
+  if (!paso) return `<p><strong>Ruta completada</strong></p>`;
+  const casilla = paso.casillas.find((otra) => !paso.hechas.has(otra.id));
+  // En la primera vuelta hay que recoger cosas; en las demás ya no.
+  const recoger = paso.id === ruta.pasos[0].id && casilla.nota;
+  const detalle = paso.conTiempo ? `Baja de ${casilla.tiempo} para las 3 estrellas.` : recoger;
+  return `${miniatura(recoger ? casilla.figura : ruta.figuras[0].imagen)}
+    <p>Ahora toca<strong>${escapar(casilla.nombre)}</strong>${escapar(paso.nombre)}. ${escapar(detalle || "")}</p>`;
+}
+
+// Una fila por capítulo y una columna por vuelta. Lo que hay que recoger va en una segunda fila.
+function tablaDeCapitulos(juego, vueltas, actual) {
+  const columnas = vueltas.map((paso) => `<th scope="col"${paso === actual ? ` aria-current="step"` : ""}>${escapar(paso.corto)}</th>`).join("");
+  const filas = juego.ruta.capitulos.map((capitulo, i) => {
+    const celdas = vueltas.map((paso) => `
+      <td><label>${casillaDe(juego, paso, paso.casillas[i], `${capitulo.nombre}, ${paso.nombre}`)}${paso.conTiempo ? escapar(capitulo.tiempo) : ""}</label></td>`).join("");
+    const nota = capitulo.nota ? `<tr class="recoge"><td colspan="${vueltas.length + 1}"><div>${miniatura(capitulo.figura)}${escapar(capitulo.nota)}</div></td></tr>` : "";
+    return `<tbody><tr><th scope="row"><div><i>${i + 1}</i><span>${escapar(capitulo.nombre)}${capitulo.jefe ? " <small>Jefe</small>" : ""}</span></div></th>${celdas}</tr>${nota}</tbody>`;
+  }).join("");
+  return `<caption class="oculto">Capítulos hechos en cada vuelta</caption><thead><tr><th scope="col">Capítulo</th>${columnas}</tr></thead>${filas}`;
+}

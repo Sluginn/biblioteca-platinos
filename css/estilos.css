@@ -57,8 +57,8 @@ button[aria-pressed="true"], button.principal { background: var(--amarillo); bor
 
 .copa { width: 1.5em; height: 1.5em; flex: none; fill: currentColor; }
 .platino { color: #a5ecff; } .oro { color: #ffcb2e; } .plata { color: #cfd9e4; } .bronce { color: #eb9a5e; }
-#lista .platino { color: light-dark(#38b9de, #a5ecff); } #lista .oro { color: light-dark(#f0b400, #ffcb2e); }
-#lista .plata { color: light-dark(#9db0c4, #cfd9e4); } #lista .bronce { color: light-dark(#d58145, #eb9a5e); }
+.hoja .platino { color: light-dark(#38b9de, #a5ecff); } .hoja .oro { color: light-dark(#f0b400, #ffcb2e); }
+.hoja .plata { color: light-dark(#9db0c4, #cfd9e4); } .hoja .bronce { color: light-dark(#d58145, #eb9a5e); }
 
 /* ---------- Fondo del juego ---------- */
 #fondo {
@@ -154,11 +154,11 @@ h1 .copa { color: var(--amarillo); }
 #abrir-anadir { width: 100%; aspect-ratio: 5 / 7; border-style: dashed; font-size: 15px; line-height: 1.2; }
 #abrir-anadir span { display: block; font: 400 40px/1 var(--titulos); }
 
-/* ---------- Objetivos ---------- */
-#lista { background: var(--hoja); color: var(--tinta); padding-block: clamp(28px, 4vw, 52px); }
+/* ---------- Hojas: la ruta y los objetivos ---------- */
+.hoja { background: var(--hoja); color: var(--tinta); padding-block: clamp(28px, 4vw, 52px); }
 .cabecera { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; }
-.cabecera h2 { font-size: clamp(28px, 3.4vw, 40px); }
-#lista :focus-visible, dialog :focus-visible { outline-color: light-dark(#0b62c4, #ffd33d); }
+.hoja h2, .cabecera h2 { font-size: clamp(28px, 3.4vw, 40px); }
+.hoja :focus-visible, dialog :focus-visible { outline-color: light-dark(#0b62c4, #ffd33d); }
 
 #ver { display: flex; border: 2px solid var(--tinta); border-radius: 10px; overflow: hidden; }
 #ver label { position: relative; font-size: 16px; }
@@ -176,21 +176,68 @@ h1 .copa { color: var(--amarillo); }
 #objetivos .texto { flex: 1; }
 #objetivos .estado { flex: none; width: 82px; display: grid; justify-items: center; gap: 4px; font-size: 13px; line-height: 1; }
 #objetivos strong { display: block; color: var(--tinta); font-size: 17px; line-height: 1.3; }
-#objetivos small { display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 6px; font: 700 13px/1.5 "Nunito Sans", system-ui, sans-serif; vertical-align: 1px; color: var(--tinta); background: var(--linea); }
 #objetivos summary { padding: 6px 0; cursor: pointer; font-size: 17px; font-weight: 700; color: var(--tinta); }
 #objetivos summary::marker { color: var(--suave); }
 #objetivos details strong small { display: none; } /* ya salen junto a «Logro oculto» */
 #objetivos em { font-style: normal; font-weight: 700; }
-#objetivos input {
+.hoja [type="checkbox"] {
   flex: none; appearance: none; width: 30px; height: 30px; min-height: 0; margin: 0; padding: 0; border-radius: 50%;
   border: 2px solid color-mix(in srgb, var(--suave) 60%, transparent); display: grid; place-items: center;
 }
-#objetivos input:checked { background: #18a058; border-color: #18a058; }
-#objetivos input:checked::after { content: ""; width: 8px; height: 14px; margin-top: -4px; border: solid #fff; border-width: 0 3px 3px 0; rotate: 45deg; }
-.editando #objetivos input:enabled { border-color: var(--tinta); cursor: pointer; }
-.editando #objetivos label:has(input:enabled) { cursor: pointer; }
+.hoja [type="checkbox"]:checked { background: #18a058; border-color: #18a058; }
+.hoja [type="checkbox"]:checked::after { content: ""; width: 8px; height: 14px; margin-top: -4px; border: solid #fff; border-width: 0 3px 3px 0; rotate: 45deg; }
+.editando .hoja [type="checkbox"]:enabled { border-color: var(--tinta); cursor: pointer; }
+.editando .hoja label:has([type="checkbox"]:enabled) { cursor: pointer; }
 .imposible :is(.copa, input) { opacity: .5; }
-#fuentes { margin-top: 24px; font-size: 14px; color: var(--suave); }
+.fuentes { margin-top: 24px; font-size: 14px; color: var(--suave); }
+
+/* ---------- Ruta al 100 % ---------- */
+#ruta { border-bottom: 1px solid var(--linea); }
+#ruta h3 { margin-top: 40px; font-size: clamp(22px, 2.4vw, 28px); }
+#ruta h4 { margin: 0; font: 400 21px/1.15 var(--titulos); }
+#ruta strong { display: block; color: var(--tinta); font-size: 17px; line-height: 1.3; }
+#ruta-resumen { max-width: 75ch; margin-top: 20px; font-size: 17px; }
+
+/* Lo siguiente que hay que hacer */
+#ahora { display: flex; align-items: center; gap: 18px; margin-top: 18px; padding: 14px 22px; border-radius: 14px; background: linear-gradient(100deg, var(--noche) 45%, color-mix(in srgb, var(--color) 55%, var(--noche))); color: #fff; }
+#ahora img { flex: none; width: 104px; height: 104px; object-fit: contain; }
+#ahora p { font-weight: 600; max-width: 70ch; }
+#ahora strong { margin-block: 2px 4px; color: var(--amarillo); font: 400 clamp(26px, 3vw, 36px)/1.05 var(--titulos); }
+
+#figuras { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px 28px; margin-top: 22px; }
+#figuras li { display: flex; align-items: center; gap: 12px; color: var(--suave); line-height: 1.35; }
+#figuras img { flex: none; width: 76px; height: 76px; object-fit: contain; }
+
+#vueltas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px 28px; margin-top: 16px; counter-reset: vuelta; }
+#vueltas li { counter-increment: vuelta; padding-top: 12px; border-top: 4px solid var(--linea); color: var(--suave); }
+#vueltas li[aria-current] { border-color: var(--amarillo); }
+#vueltas h4 { color: var(--tinta); }
+#vueltas h4::before { content: counter(vuelta) ". "; }
+.cuenta { margin-block: 2px 6px; font-weight: 700; color: var(--tinta); }
+
+/* La tabla de capítulos y, al lado, lo que se hace entre ellos */
+#plan { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 32px clamp(28px, 5vw, 72px); align-items: start; margin-top: 28px; }
+#plan h3 { margin-top: 8px; }
+#capitulos { width: 100%; border-collapse: collapse; }
+#capitulos thead th { position: sticky; top: 0; z-index: 1; padding: 10px 0; background: linear-gradient(var(--raya, var(--linea)) 0 0) bottom / 100% 4px no-repeat var(--hoja); font-size: 14px; }
+#capitulos thead th[aria-current] { --raya: var(--amarillo); }
+#capitulos th:first-child { text-align: left; }
+#capitulos tbody { border-bottom: 1px solid var(--linea); }
+#capitulos tbody th { padding: 6px 8px 6px 0; font-size: 17px; line-height: 1.25; }
+#capitulos tbody th div { display: flex; align-items: baseline; gap: 6px; }
+#capitulos tbody th i { flex: none; width: 1.4em; color: var(--suave); font: 400 17px/1 var(--titulos); }
+#capitulos small { margin-left: 0; }
+#capitulos td:not([colspan]) { width: 74px; }
+#capitulos label { display: grid; justify-items: center; align-content: center; min-height: 52px; font-size: 13px; line-height: 1; font-variant-numeric: tabular-nums; }
+#capitulos .recoge div { display: flex; align-items: center; gap: 12px; padding: 0 0 10px; color: var(--suave); font-size: 15px; line-height: 1.4; }
+#capitulos .recoge img { flex: none; width: 44px; height: 44px; object-fit: contain; }
+.hoja small { display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 6px; font: 700 13px/1.5 "Nunito Sans", system-ui, sans-serif; vertical-align: 1px; color: var(--tinta); background: var(--linea); }
+
+#extras { display: grid; gap: 28px; margin-top: 16px; }
+#extras section > p:not(.cuenta) { color: var(--suave); }
+#extras ul { margin-top: 8px; }
+#extras li { border-top: 1px solid var(--linea); }
+#extras label { display: flex; align-items: center; gap: 14px; min-height: 46px; padding-block: 7px; font-size: 15px; font-weight: 400; line-height: 1.35; color: var(--suave); }
 
 /* ---------- Ranking ---------- */
 #ranking {
@@ -284,7 +331,11 @@ input[type="color"] { padding: 4px; }
 @keyframes entrar { from { opacity: 0; translate: 60px 0; } }
 
 /* ---------- Pantallas pequeñas ---------- */
+@media (max-width: 1080px) {
+  #figuras, #vueltas { grid-template-columns: 1fr 1fr; }
+}
 @media (max-width: 900px) {
+  #plan { grid-template-columns: minmax(0, 1fr); }
   .general { grid-template-columns: minmax(0, 1fr); }
   #personaje { --alto: 420px; }
   header { flex-wrap: wrap; padding-block: 12px; }
@@ -312,6 +363,13 @@ input[type="color"] { padding: 4px; }
   #controles label:first-child { grid-column: 1 / -1; }
   #estanteria { grid-auto-flow: column; grid-auto-columns: 112px; grid-template-columns: none; gap: 14px; overflow-x: auto; margin-inline: -16px; padding: 12px 16px; }
   #podio li:nth-child(1) .escalon { height: 220px; } #podio li:nth-child(2) .escalon { height: 194px; } #podio li:nth-child(3) .escalon { height: 172px; }
+  #figuras, #vueltas { grid-template-columns: 1fr; }
+  #ahora { padding: 12px 16px; gap: 12px; }
+  #ahora img { width: 76px; height: 76px; }
+  #capitulos td:not([colspan]) { width: 54px; }
+  #capitulos thead th { font-size: 12px; }
+  #capitulos tbody th { padding-right: 2px; font-size: 16px; }
+  #capitulos tbody th div { gap: 2px; }
   #ver { width: 100%; }
   #ver label { flex: 1; text-align: center; }
   #ver span { padding-inline: 4px; }

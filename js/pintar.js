@@ -54,6 +54,7 @@ function pintar() {
   pintarPestanas(juego);
   pintarJuego(juego);
   pintarEstanteria(juego, deLaSaga);
+  pintarRuta(juego);
   pintarLista(juego);
 
   // Solo hay ranking en las sagas con personajes.
@@ -185,7 +186,7 @@ function filaObjetivo(juego, objetivo, hecho) {
   const incluido = hecho && !dia && !esPlatino;
   const bloqueado = !editando || incluido || esPlatino || objetivo.noDisponible;
   const nota = objetivo.noDisponible ? "Ya no se puede conseguir."
-    : incluido ? "Incluido en otro objetivo."
+    : incluido ? (juego.ruta ? "Incluido en otro objetivo o en la ruta." : "Incluido en otro objetivo.")
     : objetivo.auto && !hecho ? "Se marca solo." : "";
   const etiquetas = [objetivo.online && "Online", objetivo.dlc && `DLC ${objetivo.dlc}`].filter(Boolean)
     .map((etiqueta) => `<small>${escapar(etiqueta)}</small>`).join("");

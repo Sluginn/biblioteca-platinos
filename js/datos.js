@@ -1,7 +1,7 @@
 // Datos: cargarlos, combinarlos con lo que se edita y hacer las cuentas.
 //
 //   datos/juegos.json      los juegos y sus objetivos
-//   datos/progreso.json    lo conseguido: { "id-juego": { "id-objetivo": "2026-12-24" } }
+//   datos/progreso.json    lo conseguido: { "id-juego": { "id-objetivo": "2026-12-24" } }, y las casillas de la ruta
 //   datos/partidas.json    horas jugadas y uso de cada personaje; lo escribe programa/actualizar.py
 //   datos/personajes.json  { "id": [nombre, elemento, variantes con imagen propia] }
 //
@@ -74,6 +74,7 @@ const disponibles = (juego) => juego.objetivos.filter(cuenta);
 
 // Ids de los objetivos conseguidos. Además de los marcados, cuentan:
 // - los incluidos en otro: terminar la historia incluye todos sus capítulos;
+// - los que se cumplen al marcar casillas de la ruta;
 // - el platino, cuando están todos los demás.
 function conseguidos(juego) {
   const hechos = new Set();
@@ -84,11 +85,42 @@ function conseguidos(juego) {
     porId.get(id)?.incluye?.forEach(anadir);
   };
   juego.objetivos.filter((objetivo) => fechaDe(juego, objetivo)).forEach((objetivo) => anadir(objetivo.id));
+  cumplidosEnRuta(juego).forEach(anadir);
 
   const platino = juego.objetivos.find((objetivo) => objetivo.grado === "platino");
   if (platino && disponibles(juego).every((otro) => otro === platino || hechos.has(otro.id))) hechos.add(platino.id);
   return hechos;
 }
+
+// ---------- Ruta ----------
+// Algunos juegos tienen una guía por pasos ("ruta"). Cada paso tiene casillas: las suyas o, si es una
+// vuelta a la historia, una por capítulo. Se guardan en progreso.json igual que los objetivos.
+
+function casillasDe(juego, paso) {
+  if (!paso.porCapitulo) return paso.casillas;
+  return juego.ruta.capitulos.map((capitulo) => ({ ...capitulo, id: `${paso.id}:${capitulo.id}` }));
+}
+
+// "metas" dice qué objetivo se cumple al llegar a cierto número de casillas: { "3": "speed-demon" }.
+function cumplidosEnRuta(juego) {
+  return (juego.ruta?.pasos ?? []).flatMap((paso) => {
+    const marcadas = casillasDe(juego, paso).filter((casilla) => fechaDe(juego, casilla));
+    const metas = Object.entries(paso.metas ?? {}).filter(([cuantas]) => marcadas.length >= cuantas);
+    return [...metas.map(([, id]) => id), ...(paso.historia ? marcadas.map((capitulo) => capitulo.objetivo) : [])];
+  });
+}
+
+// Cómo va un paso. Si su último objetivo ya está conseguido, valen todas sus casillas.
+function calcularPaso(juego, paso, ids) {
+  const casillas = casillasDe(juego, paso);
+  const [necesarias, meta] = Object.entries(paso.metas ?? {}).at(-1) ?? [casillas.length];
+  const conseguido = Boolean(meta) && ids.has(meta);
+  const hechas = new Set(casillas
+    .filter((casilla) => conseguido || ids.has(casilla.id) || fechaDe(juego, casilla)).map((casilla) => casilla.id));
+  return { casillas, hechas, conseguido, necesarias: Number(necesarias), completo: hechas.size >= necesarias };
+}
+
+// ---------- Porcentajes ----------
 
 // Se redondea hacia abajo para no enseñar 100 % si falta algo.
 const porciento = (parte, total) => (total ? Math.floor((parte / total) * 100) : 0);

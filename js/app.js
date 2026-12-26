@@ -77,13 +77,15 @@ function prepararEventos() {
     if (juego) precargar(juego);
   });
 
-  // Objetivos
+  // Objetivos y casillas de la ruta
   $("ver").addEventListener("change", repintar);
-  $("objetivos").addEventListener("change", ({ target }) => {
-    marcar(juegoElegido(), target.dataset.objetivo, target.checked);
-    repintar();
-    guardar();
-  });
+  for (const id of ["objetivos", "ruta"]) {
+    $(id).addEventListener("change", ({ target }) => {
+      marcar(juegoElegido(), target.dataset.objetivo, target.checked);
+      repintar();
+      guardar();
+    });
+  }
 
   // Ranking
   $("ver-ejemplo").addEventListener("click", async () => {

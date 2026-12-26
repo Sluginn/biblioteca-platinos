@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="css/estilos.css">
 <script defer src="js/datos.js"></script>
 <script defer src="js/pintar.js"></script>
+<script defer src="js/ruta.js"></script>
 <script defer src="js/ranking.js"></script>
 <script defer src="js/app.js"></script>
 </head>
@@ -71,7 +72,27 @@
     </div>
   </section>
 
-  <section id="lista" aria-labelledby="titulo-lista">
+  <!-- Solo sale en los juegos que tienen ruta -->
+  <section id="ruta" class="hoja" aria-labelledby="titulo-ruta" hidden>
+    <div class="ancho">
+      <h2 id="titulo-ruta">Ruta al 100 %</h2>
+      <div id="ahora"></div>
+      <p id="ruta-resumen"></p>
+      <ul id="figuras"></ul>
+      <h3>Las vueltas a la historia</h3>
+      <ol id="vueltas"></ol>
+      <div id="plan">
+        <table id="capitulos"></table>
+        <div>
+          <h3>Entre capítulo y capítulo</h3>
+          <div id="extras"></div>
+        </div>
+      </div>
+      <p id="ruta-fuentes" class="fuentes"></p>
+    </div>
+  </section>
+
+  <section id="lista" class="hoja" aria-labelledby="titulo-lista">
     <div class="ancho">
       <div class="cabecera">
         <h2 id="titulo-lista">Objetivos</h2>
@@ -84,7 +105,7 @@
       </div>
       <div id="avisos"></div>
       <ul id="objetivos"></ul>
-      <p id="fuentes"></p>
+      <p id="fuentes" class="fuentes"></p>
     </div>
   </section>
 

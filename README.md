@@ -12,10 +12,11 @@ Web estática para seguir mi progreso hacia el platino o el 100 % de cada juego,
 | `css/estilos.css` | El diseño, con modo claro y oscuro |
 | `js/datos.js` | Carga los datos, calcula los porcentajes y guarda los cambios |
 | `js/pintar.js` | Convierte los datos en HTML |
+| `js/ruta.js` | Pinta la ruta al 100 % de los juegos que la tienen |
 | `js/ranking.js` | Calcula y pinta el ranking de personajes |
 | `js/app.js` | El arranque y lo que pasa al pulsar cada cosa |
 | `datos/juegos.json` | Los juegos y sus objetivos |
-| `datos/progreso.json` | Los objetivos conseguidos, con su fecha |
+| `datos/progreso.json` | Los objetivos conseguidos y las casillas de la ruta, con su fecha |
 | `datos/partidas.json` | Horas jugadas y uso de cada personaje; lo escribe el programa |
 | `datos/personajes.json` | Nombre, elemento e imágenes de cada personaje |
 | `datos/ejemplo.json` | Datos inventados para el botón «Ver un ejemplo» |
@@ -85,6 +86,16 @@ El aspecto de cada juego se pone en `juegos.json`. Todo es opcional:
 | `personaje` | El personaje que sale hasta que haya uno más usado. Solo los juegos que lo tienen salen en el ranking |
 
 Para que un juego de Steam se marque solo, pon su número en `steam` (está en la dirección de su tienda) y, como `id` de cada objetivo, el nombre interno del logro.
+
+## Ruta al 100 %
+
+Un juego puede llevar en `ruta` una guía por pasos, con casillas para no repetir niveles. De momento la tiene Swap Force.
+
+- `capitulos`: los niveles, con lo que hay que recoger en cada uno (`nota` y `figura`) y el tiempo de las 3 estrellas en contrarreloj (`tiempo`).
+- `pasos`: con `porCapitulo`, el paso es una vuelta entera al juego y tiene una casilla por capítulo. Los demás llevan su lista de `casillas`.
+- `metas`: los objetivos que se cumplen al marcar cierto número de casillas. `{ "3": "speed-demon" }` quiere decir que con tres se consigue «Speed Demon».
+
+La web enseña arriba el siguiente paso sin hacer. Las casillas se guardan en `progreso.json`, por ejemplo `"dificil:mount-cloudbreak": "2026-12-26"`, y marcan solas sus objetivos.
 
 ## Ranking
 

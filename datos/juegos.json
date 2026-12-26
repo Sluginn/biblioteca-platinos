@@ -401,6 +401,306 @@
       "0005000010140400",
       "0005000010139200"
     ],
+    "ruta": {
+      "resumen": "Son cuatro vueltas a los 17 capítulos, cinco misiones extra, tres arenas y tres trofeos sueltos. Nada se puede perder, porque los capítulos se repiten cuando quieras. Ningún objetivo pide recoger los tesoros, sombreros o gemas de cada nivel, así que no te pares a buscarlos.",
+      "figuras": [
+        {
+          "imagen": "1015",
+          "nombre": "Wash Buckler",
+          "para": "Trepar: el mapa de tres misiones extra."
+        },
+        {
+          "imagen": "1010",
+          "nombre": "Magna Charge",
+          "para": "Velocidad: el mapa de otra misión, y el contrarreloj."
+        },
+        {
+          "imagen": "26-10245",
+          "nombre": "Ninja Stealth Elf",
+          "para": "Vida: la puerta de Iron Jaw Gulch. También va bien en Pesadilla."
+        },
+        {
+          "imagen": "1004",
+          "nombre": "Blast Zone",
+          "para": "Fuego: enciende los fuegos artificiales de Woodburrow."
+        }
+      ],
+      "pasos": [
+        {
+          "id": "dificil",
+          "nombre": "Historia en Difícil",
+          "corto": "Difícil",
+          "porCapitulo": true,
+          "historia": true,
+          "texto": "Elige Difícil desde el principio y te ahorras una vuelta: también cuenta como terminar la historia. No cambies la dificultad a mitad de un nivel, porque no te contaría.",
+          "metas": {
+            "17": "times-are-hard"
+          }
+        },
+        {
+          "id": "sueltos",
+          "nombre": "Trofeos sueltos",
+          "texto": "Los dos primeros son de Woodburrow. Sube por las setas al árbol más alto: pega a los fuegos artificiales con Blast Zone y, sin bajar, salta al agua desde la plataforma. Los gólems caen solos con las cuatro vueltas.",
+          "casillas": [
+            {
+              "id": "boom",
+              "nombre": "Boom!"
+            },
+            {
+              "id": "perch-plunge",
+              "nombre": "Perch Plunge"
+            },
+            {
+              "id": "golem-graveyard",
+              "nombre": "Golem Graveyard"
+            }
+          ]
+        },
+        {
+          "id": "misiones",
+          "nombre": "Misiones extra, 3 estrellas",
+          "texto": "Hacen falta cinco. Las cinco primeras se consiguen antes del capítulo 11; las demás son por si alguna se te resiste.",
+          "metas": {
+            "1": "up-and-coming",
+            "3": "rising-star",
+            "5": "heroic-champion"
+          },
+          "casillas": [
+            {
+              "id": "mision:fruit-fight",
+              "nombre": "Fruit Fight"
+            },
+            {
+              "id": "mision:plants-vs-cakes",
+              "nombre": "Plants vs Cakes"
+            },
+            {
+              "id": "mision:fishy-fishing",
+              "nombre": "Fishy Fishing"
+            },
+            {
+              "id": "mision:egg-royale",
+              "nombre": "Egg Royale"
+            },
+            {
+              "id": "mision:royal-gems",
+              "nombre": "Royal Gems"
+            },
+            {
+              "id": "mision:sweet-blizzard",
+              "nombre": "Sweet Blizzard",
+              "nota": "Reserva. Regalo junto al barco de Flynn, tras Mesmeralda's Show."
+            },
+            {
+              "id": "mision:chompy-sauce",
+              "nombre": "Chompy Sauce",
+              "nota": "Reserva. Fantasm Forest, zona de cohete, con Blast Zone."
+            },
+            {
+              "id": "mision:undercover-greebles",
+              "nombre": "Undercover Greebles",
+              "nota": "Reserva. Kaos' Fortress, zona de trepar, con Wash Buckler."
+            }
+          ]
+        },
+        {
+          "id": "arenas",
+          "nombre": "Arenas en equipo, 3 estrellas",
+          "texto": "Menú de pausa, arenas, Supervivencia en equipo. Hacen falta dos mandos y dos figuras, aunque juegues solo. Intenta que no caiga ninguna. Se abren según avanzas en la historia.",
+          "metas": {
+            "1": "enduring-the-onslaught",
+            "3": "coming-out-ahead"
+          },
+          "casillas": [
+            {
+              "id": "arena:1",
+              "nombre": "Primera arena"
+            },
+            {
+              "id": "arena:2",
+              "nombre": "Segunda arena"
+            },
+            {
+              "id": "arena:3",
+              "nombre": "Tercera arena"
+            }
+          ]
+        },
+        {
+          "id": "contrarreloj",
+          "nombre": "Contrarreloj en Fácil",
+          "corto": "Tiempo",
+          "porCapitulo": true,
+          "conTiempo": true,
+          "texto": "Se abre al terminar la historia. Para las 3 estrellas hay que bajar del tiempo de la tabla. Los 17 suman 2 h 20 min. Magna Charge atrae los iconos que paran el reloj.",
+          "metas": {
+            "1": "mad-dash",
+            "3": "speed-demon",
+            "17": "fastest-one-around"
+          }
+        },
+        {
+          "id": "puntuacion",
+          "nombre": "Puntuación en Normal",
+          "corto": "Puntos",
+          "porCapitulo": true,
+          "texto": "También se abre al terminar la historia. Cada golpe que recibes borra el multiplicador, así que ve con calma. Si en un jefe no llegas a las 3 estrellas, súbelo a Difícil.",
+          "metas": {
+            "1": "racking-up-the-points",
+            "3": "high-roller",
+            "17": "winning-streak"
+          }
+        },
+        {
+          "id": "pesadilla",
+          "nombre": "Historia en Pesadilla",
+          "corto": "Pesadilla",
+          "porCapitulo": true,
+          "historia": true,
+          "texto": "Déjala para el final, con las figuras al máximo nivel. No hace falta otra partida: cambia la dificultad en las opciones y ve eligiendo capítulos.",
+          "metas": {
+            "17": "knight-of-nightmares"
+          }
+        }
+      ],
+      "capitulos": [
+        {
+          "id": "mount-cloudbreak",
+          "nombre": "Mount Cloudbreak",
+          "objetivo": "welcome-to-woodburrow",
+          "tiempo": "5:30",
+          "figura": "1015",
+          "nota": "Casi al final, a la derecha, zona de trepar: mapa de Fruit Fight. Después, en Woodburrow, prueba ya «Boom!» y «Perch Plunge»."
+        },
+        {
+          "id": "cascade-glade",
+          "nombre": "Cascade Glade",
+          "objetivo": "chieftess-rescued",
+          "tiempo": "4:50",
+          "figura": "1010",
+          "nota": "Zona de velocidad: mapa de Plants vs Cakes."
+        },
+        {
+          "id": "mudwater-hollow",
+          "nombre": "Mudwater Hollow",
+          "objetivo": "swamp-secured",
+          "tiempo": "12:00"
+        },
+        {
+          "id": "rampant-ruins",
+          "nombre": "Rampant Ruins",
+          "objetivo": "ruins-romped",
+          "tiempo": "6:00",
+          "figura": "1015",
+          "nota": "Al entrar en Orangutan Tower, a la izquierda, zona de trepar: mapa de Fishy Fishing."
+        },
+        {
+          "id": "jungle-rumble",
+          "nombre": "Jungle Rumble",
+          "objetivo": "glumshanks-de-evilized",
+          "tiempo": "1:45",
+          "jefe": true
+        },
+        {
+          "id": "iron-jaw-gulch",
+          "nombre": "Iron Jaw Gulch",
+          "objetivo": "lawman",
+          "tiempo": "5:50",
+          "figura": "26-10245",
+          "nota": "Tras el puente de 10,000 Gallon Hat, puerta de Vida: mapa de Egg Royale."
+        },
+        {
+          "id": "motleyville",
+          "nombre": "Motleyville",
+          "objetivo": "new-law-in-town",
+          "tiempo": "11:00"
+        },
+        {
+          "id": "twisty-tunnels",
+          "nombre": "Twisty Tunnels",
+          "objetivo": "squid-squabble",
+          "tiempo": "10:00"
+        },
+        {
+          "id": "serpents-peak",
+          "nombre": "Serpent's Peak",
+          "objetivo": "vexed-viper",
+          "tiempo": "2:30",
+          "jefe": true
+        },
+        {
+          "id": "boney-islands",
+          "nombre": "Boney Islands",
+          "objetivo": "cold-caravan",
+          "tiempo": "11:40",
+          "figura": "1015",
+          "nota": "Tras salir lanzado de la caravana, en Paleo Pass, zona de trepar: mapa de Royal Gems. Es el quinto: ya tienes todos los que necesitas."
+        },
+        {
+          "id": "winter-keep",
+          "nombre": "Winter Keep",
+          "objetivo": "snowball-fight",
+          "tiempo": "14:00"
+        },
+        {
+          "id": "frostfest-mountains",
+          "nombre": "Frostfest Mountains",
+          "objetivo": "blizzard-bailout",
+          "tiempo": "6:30"
+        },
+        {
+          "id": "mesmeraldas-show",
+          "nombre": "Mesmeralda's Show",
+          "objetivo": "puppet-master-pounded",
+          "tiempo": "4:00",
+          "jefe": true
+        },
+        {
+          "id": "fantasm-forest",
+          "nombre": "Fantasm Forest",
+          "objetivo": "woods-wetted",
+          "tiempo": "20:00"
+        },
+        {
+          "id": "kaos-fortress",
+          "nombre": "Kaos' Fortress",
+          "objetivo": "kastle-krashed",
+          "tiempo": "8:30"
+        },
+        {
+          "id": "motherly-mayhem",
+          "nombre": "Motherly Mayhem",
+          "objetivo": "kalamity-averted",
+          "tiempo": "7:45",
+          "jefe": true
+        },
+        {
+          "id": "cloudbreak-core",
+          "nombre": "Cloudbreak Core",
+          "objetivo": "kaos-quashed",
+          "tiempo": "8:20",
+          "jefe": true
+        }
+      ],
+      "fuentes": [
+        {
+          "nombre": "PSTHC",
+          "url": "https://www.psthc.fr/unjeu/skylanders-swap-force-ps4/guide-trophees.htm"
+        },
+        {
+          "nombre": "Skylanders Wiki",
+          "url": "https://skylanderswiki.com/wiki/Time_Attack"
+        },
+        {
+          "nombre": "GamesRadar",
+          "url": "https://gamesradar.com/skylanders-swap-force-bonus-missions-locations-guide/2"
+        },
+        {
+          "nombre": "TrueAchievements",
+          "url": "https://www.trueachievements.com/game/Skylanders-SWAP-Force/reviews"
+        }
+      ]
+    },
     "objetivos": [
       {
         "id": "no-way",
