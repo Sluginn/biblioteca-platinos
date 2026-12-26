@@ -25,6 +25,498 @@
       "0005000010116000",
       "000500001010d700"
     ],
+    "ruta": {
+      "resumen": "Son dos partidas: una en Fácil, en la que consigues casi todo, y otra en Pesadilla. Nada se puede perder, porque los capítulos se repiten desde el menú. Con las tres figuras del pack de inicio se llega a todo; para Pesadilla conviene llevar más.",
+      "figuras": [
+        {
+          "imagen": "112",
+          "nombre": "Tree Rex",
+          "para": "Gigante y de Vida: abre puertas, tira de cadenas y lanza rocas."
+        },
+        {
+          "imagen": "100",
+          "nombre": "Jet-Vac",
+          "para": "Aire: su puerta del capítulo 1."
+        },
+        {
+          "imagen": "32-6145",
+          "nombre": "Cynder, serie 2",
+          "para": "Muertos: su puerta del capítulo 1. Se mejora entera sin buscar gema."
+        },
+        {
+          "imagen": "26",
+          "nombre": "Stealth Elf",
+          "para": "Para Pesadilla: su señuelo distrae a los enemigos."
+        }
+      ],
+      "pasos": [
+        {
+          "id": "historia",
+          "nombre": "Historia en Fácil",
+          "corto": "Historia",
+          "porCapitulo": true,
+          "historia": true,
+          "apuntes": true,
+          "texto": "Ningún trofeo pide Difícil, así que juega en Fácil y ve subiendo de nivel a tus figuras.",
+          "metas": {
+            "16": [
+              "savior-of-skylands"
+            ]
+          }
+        },
+        {
+          "id": "trofeos",
+          "nombre": "El trofeo del capítulo",
+          "corto": "Trofeo",
+          "porCapitulo": true,
+          "trofeos": true,
+          "apuntes": true,
+          "texto": "Cada capítulo tiene uno propio y sale en esa misma partida. Si se te escapa, repite solo ese capítulo."
+        },
+        {
+          "id": "piezas",
+          "nombre": "Pieza y pergamino",
+          "corto": "Pieza",
+          "porCapitulo": true,
+          "apuntes": true,
+          "texto": "Hay una pieza de barco y un pergamino por capítulo. Bastan diez de cada: marca el capítulo cuando tengas los dos.",
+          "metas": {
+            "10": [
+              "seeker-adept",
+              "hint-scholar"
+            ]
+          }
+        },
+        {
+          "id": "sueltos",
+          "nombre": "Trofeos sueltos",
+          "texto": "Casi todos, desde el barco, entre capítulo y capítulo.",
+          "casillas": [
+            {
+              "id": "completionist",
+              "nombre": "Completionist",
+              "nota": "El capítulo 1 es el más corto. Haz una pasada en menos de 4:20 y otra para recogerlo todo, vencer a 40 enemigos y que no caiga nadie."
+            },
+            {
+              "id": "a-new-hero",
+              "nombre": "A New Hero",
+              "nota": "Tras el capítulo 2, habla con Cali y completa un desafío heroico."
+            },
+            {
+              "id": "skystones-strategist",
+              "nombre": "Skystones Strategist",
+              "nota": "Tras el capítulo 4, reta a Dreadbeard en la sala de juegos. Deja libre el centro y captura dos piedras desde ahí."
+            },
+            {
+              "id": "clean-jersey",
+              "nombre": "Clean Jersey",
+              "nota": "Tras el capítulo 7, baja a la torreta del barco. Cuando toquen cohetes, aguanta sin daño. Si te dan, déjate perder y repite: al ganar, cambia el minijuego."
+            },
+            {
+              "id": "fashionista",
+              "nombre": "Fashionista",
+              "nota": "Diez sombreros. Salen por el camino, y la tienda de Auric vende más."
+            }
+          ]
+        },
+        {
+          "id": "figuras",
+          "nombre": "Con tus figuras",
+          "texto": "Estos cuatro se marcan solos con el programa abierto.",
+          "casillas": [
+            {
+              "id": "to-the-max",
+              "nombre": "To the Max",
+              "nota": "Juega siempre con la misma y haz las arenas: llega al 15 hacia el capítulo 12."
+            },
+            {
+              "id": "upgrade-uniter",
+              "nombre": "Upgrade Uniter",
+              "nota": "Unas 15.000 monedas. Hazlo con Cynder."
+            },
+            {
+              "id": "spend-that-loot",
+              "nombre": "Spend That Loot!",
+              "nota": "65.000 monedas a la vez, así que con esa figura no gastes. Usa otra distinta de Cynder."
+            },
+            {
+              "id": "soul-surfer",
+              "nombre": "Soul Surfer",
+              "nota": "Las gemas de los capítulos 12 y 14."
+            }
+          ]
+        },
+        {
+          "id": "arenas",
+          "nombre": "Las 21 pruebas de arena",
+          "texto": "Habla con Brock en el barco. Marca cada arena cuando acabes sus siete pruebas. En la última de cada una te vencen de un golpe, así que ve con una figura mejorada.",
+          "metas": {
+            "1": [
+              "1-and-0"
+            ],
+            "3": [
+              "great-gladiator"
+            ]
+          },
+          "casillas": [
+            {
+              "id": "arena:1",
+              "nombre": "Brock's Rump Roaster Ruckus",
+              "nota": "Tras el capítulo 3."
+            },
+            {
+              "id": "arena:2",
+              "nombre": "Kaos' Royal Flush",
+              "nota": "Tras el capítulo 9."
+            },
+            {
+              "id": "arena:3",
+              "nombre": "Pipsqueak's Mincemeat Mayhem",
+              "nota": "Tras el capítulo 12."
+            }
+          ]
+        },
+        {
+          "id": "pesadilla",
+          "nombre": "Historia en Pesadilla",
+          "corto": "Pesadilla",
+          "porCapitulo": true,
+          "historia": true,
+          "texto": "Se abre al terminar la historia y pide una partida nueva: no vale cambiar la dificultad de la tuya. Cada figura es una vida más. Lleva muchas y ve directo, sin recoger nada.",
+          "metas": {
+            "16": [
+              "nightmare-avenger"
+            ]
+          }
+        }
+      ],
+      "capitulos": [
+        {
+          "id": "time-of-the-giants",
+          "nombre": "Time of the Giants",
+          "trofeo": "elemental-enthusiast",
+          "apuntes": [
+            [
+              "Elemental Enthusiast",
+              "Abre las tres puertas: Vida, al salir de Hungry Depths; Aire, en Arkeyan Work Site, a la izquierda del robot; y Muertos, en The Planks."
+            ],
+            [
+              "Pieza",
+              "En The Planks, déjate caer por la derecha, detrás de los barriles."
+            ],
+            [
+              "Pergamino",
+              "En The Broken Bottom, rompe la valla de madera con un Gigante."
+            ]
+          ]
+        },
+        {
+          "id": "junkyard-isles",
+          "nombre": "Junkyard Isles",
+          "trofeo": "chain-champ",
+          "apuntes": [
+            [
+              "Chain Champ",
+              "En Hephaestus' Chain, a la izquierda de la primera plataforma de salto, tira de la cadena hasta el final con un Gigante."
+            ],
+            [
+              "Pieza",
+              "En Forger's Basement, tras la pared que se rompe con una bomba o un Gigante."
+            ],
+            [
+              "Pergamino",
+              "En Soda Square, salta a la isla pequeña y de ahí a la plataforma."
+            ]
+          ]
+        },
+        {
+          "id": "rumbletown",
+          "nombre": "Rumbletown",
+          "objetivo": "rumbletown-ranger",
+          "trofeo": "log-lifter",
+          "apuntes": [
+            [
+              "Log Lifter",
+              "Cuando rompan el puente, ve hacia abajo a la izquierda y levanta los troncos con un Gigante."
+            ],
+            [
+              "Pieza",
+              "En Watching Tower, haz un puente con los bloques, pisa el botón y cruza la puerta que se abre."
+            ],
+            [
+              "Pergamino",
+              "En Quigley's Grotto, tras la puerta de Vida: empuja el bloque a la izquierda y luego hacia arriba."
+            ]
+          ]
+        },
+        {
+          "id": "cutthroat-carnival",
+          "nombre": "Cutthroat Carnival",
+          "objetivo": "skystones-superstar",
+          "trofeo": "skystone-sampler",
+          "apuntes": [
+            [
+              "Skystone Sampler",
+              "Gana a los cuatro rivales: Fangs, el de Boat House, el de Pirate Prison y Dreadbeard. No muevas el barco con un Gigante en The Promenade, o te quedas sin el de Boat House."
+            ],
+            [
+              "Pieza",
+              "En Quartermaster's Cabin, pisa el botón y entra por la puerta del centro."
+            ],
+            [
+              "Pergamino",
+              "En House of Cards, detrás de Fangs, cuando le ganes."
+            ]
+          ]
+        },
+        {
+          "id": "glacier-gully",
+          "nombre": "Glacier Gully",
+          "objetivo": "glacier-great",
+          "trofeo": "snowman-slammer",
+          "apuntes": [
+            [
+              "Snowman Slammer",
+              "Rompe 7 de los 10 muñecos de nieve. Cinco están juntos, cerca del principio."
+            ],
+            [
+              "Pieza",
+              "En Frozen Cactus Shrine, lanza una bomba de Bag O'Boom al edificio de la izquierda y ve por el teletransporte. No venzas antes a ese enemigo."
+            ],
+            [
+              "Pergamino",
+              "En Crystal Shards, mueve el cristal dos huecos hacia arriba, tira una vez de la palanca derecha y rompe las dos paredes."
+            ]
+          ]
+        },
+        {
+          "id": "secret-vault-of-secrets",
+          "nombre": "Secret Vault of Secrets",
+          "objetivo": "vault-victor",
+          "trofeo": "autogyro-pyrotechnician",
+          "apuntes": [
+            [
+              "Autogyro Pyrotechnician",
+              "En las partes con el robot, derriba todos los autogiros grandes y naranjas; los pequeños no cuentan. Si se te escapa uno, vuelve al punto de control."
+            ],
+            [
+              "Pieza",
+              "En Vault Approach, rompe los jarrones de la derecha: esconden un teletransporte."
+            ],
+            [
+              "Pergamino",
+              "En West Dam Cliffside, al final del camino de la derecha."
+            ]
+          ]
+        },
+        {
+          "id": "wilikin-village",
+          "nombre": "Wilikin Village",
+          "objetivo": "wilikin-winner",
+          "trofeo": "talker-in-a-strange-land",
+          "apuntes": [
+            [
+              "Talker in a Strange Land",
+              "Habla con los 25 Wilikin. Se escapan fácil Livingston (antes del puente), Hazel (tras el puzle de Helena's Home) y Erickson (justo después de la bomba que rueda). En Lower Facadeville, no cojas la llave de Kate hasta haber hablado con todos. Vuelve al mundo Wilikin antes de abrir la puerta de tres cerraduras."
+            ],
+            [
+              "Pieza",
+              "En Cliffside Path, levanta la roca con un Gigante, déjate caer y cambia de mundo para entrar en la cueva."
+            ],
+            [
+              "Pergamino",
+              "En Planer Plateau, cambia de mundo a la derecha, junto a la tapa grande de metal."
+            ]
+          ]
+        },
+        {
+          "id": "troll-home-security",
+          "nombre": "Troll Home Security",
+          "objetivo": "security-breacher",
+          "trofeo": "cannon-confounder",
+          "apuntes": [
+            [
+              "Cannon Confounder",
+              "Que no te dé ningún cañón en todo el nivel. Rómpelos lanzándoles proyectiles con un Gigante, desde un lado, y cruza entre disparo y disparo."
+            ],
+            [
+              "Pieza",
+              "En Secret Cave, detrás de Gurglefin: gánale a las Skystones."
+            ],
+            [
+              "Pergamino",
+              "En Cheese Cavern, vence a los enemigos y salta arriba a la izquierda."
+            ]
+          ]
+        },
+        {
+          "id": "kaos-kastle",
+          "nombre": "Kaos' Kastle",
+          "objetivo": "king-of-the-castle",
+          "trofeo": "kaos-buster",
+          "apuntes": [
+            [
+              "Kaos Buster",
+              "Rompe los 10 bustos: tres ante la entrada, cuatro en la primera sala y tres en los dos caminos siguientes."
+            ],
+            [
+              "Pieza",
+              "En East Gallery, por la puerta izquierda de Man Cave."
+            ],
+            [
+              "Pergamino",
+              "En Castle Green, tras los últimos enemigos, salta a la izquierda y déjate caer por ese lado."
+            ]
+          ]
+        },
+        {
+          "id": "aerial-attack",
+          "nombre": "Aerial Attack!",
+          "objetivo": "sky-survivor",
+          "trofeo": "mine-menace",
+          "apuntes": [
+            [
+              "Mine Menace",
+              "En la torreta del barco, dispara a todas las minas que veas."
+            ],
+            [
+              "Pieza",
+              "En Freewind Flats, la zona de Aire, déjate caer por la derecha de la primera isla."
+            ],
+            [
+              "Pergamino",
+              "En Fishy River Grotto, en el edificio del fondo: empuja la bomba y rompe las estatuas de peces."
+            ]
+          ]
+        },
+        {
+          "id": "drill-xs-big-rig",
+          "nombre": "Drill-X's Big Rig",
+          "objetivo": "drill-x-defeator",
+          "trofeo": "pipe-petard",
+          "apuntes": [
+            [
+              "Pipe Petard",
+              "Nada más empezar el jefe, arranca una tubería del suelo con un Gigante y lánzasela. Luego las rompe él."
+            ],
+            [
+              "Pieza",
+              "En Triple Piston Trouble, pulsa los botones de los dos lados y sigue al frente."
+            ],
+            [
+              "Pergamino",
+              "En Landing Deck, baja por donde apunta la flecha del suelo, sube la rampa y entra."
+            ]
+          ]
+        },
+        {
+          "id": "molekin-mountain",
+          "nombre": "Molekin Mountain",
+          "objetivo": "molekin-liberator",
+          "trofeo": "hut-wrecker",
+          "apuntes": [
+            [
+              "Hut Wrecker",
+              "Con un Gigante, tira rocas a tres cabañas cuando parpadeen, sin acercarte mucho. Una está ante la primera puerta y dos a los lados de la mina."
+            ],
+            [
+              "Gema de Tree Rex",
+              "En el puzle de bloques de The Mechinarium. Antes de bajar, empuja el bloque del medio por el borde izquierdo."
+            ],
+            [
+              "Pieza",
+              "En Trappe Hut, pasada la tienda de Auric, al fondo de la cabaña."
+            ],
+            [
+              "Pergamino",
+              "En Allegory Pathway, baja la cuesta por la derecha."
+            ]
+          ]
+        },
+        {
+          "id": "the-oracle",
+          "nombre": "The Oracle",
+          "objetivo": "trial-taker",
+          "trofeo": "column-crusher",
+          "apuntes": [
+            [
+              "Column Crusher",
+              "En la segunda prueba, tira todas las columnas y rompe también los trozos."
+            ]
+          ]
+        },
+        {
+          "id": "autogyro-adventure",
+          "nombre": "Autogyro Adventure",
+          "objetivo": "copter-captain",
+          "trofeo": "pedal-to-the-metal",
+          "apuntes": [
+            [
+              "Pedal to the Metal",
+              "En The Long Hall, recoge los 16 potenciadores; el contador sale arriba a la derecha. No uses tu turbo. Si te chocas, solo repites ese tramo."
+            ],
+            [
+              "Gema de Jet-Vac",
+              "En Cold Storage Area A, aterriza en la plataforma de la izquierda y salta hasta Area B. Si te la pasas, toca repetir el nivel."
+            ],
+            [
+              "Pieza",
+              "En Cold Storage Area Z, arriba a la derecha, tras vencer al Blaze Brewer."
+            ],
+            [
+              "Pergamino",
+              "En Cold Storage Area A, entre unos jarrones."
+            ]
+          ]
+        },
+        {
+          "id": "lost-city-of-arkus",
+          "nombre": "Lost City of Arkus",
+          "objetivo": "arkus-adventurer",
+          "trofeo": "freebot-isn-t-free",
+          "apuntes": [
+            [
+              "Freebot Isn't Free",
+              "En Fractured Ledge, déjate caer entre las dos trampas de pinchos y rompe la pared con un Gigante. Gánale a las Skystones o usa la trampa que vende la tienda del barco por 500 monedas."
+            ],
+            [
+              "Pieza",
+              "En Hidden Ledge, a la izquierda."
+            ],
+            [
+              "Pergamino",
+              "En Azure Slide, bajando tras las trampas de pinchos. Al cogerlo vuelves al principio del nivel."
+            ]
+          ]
+        },
+        {
+          "id": "bringing-order-to-kaos",
+          "nombre": "Bringing Order to Kaos!",
+          "objetivo": "savior-of-skylands",
+          "trofeo": "keepin-cool",
+          "apuntes": [
+            [
+              "Keepin' Cool",
+              "No toques el fuego de las trampas ni caves por debajo. Empiezan en The Machinery y acaban antes del jefe."
+            ]
+          ]
+        }
+      ],
+      "fuentes": [
+        {
+          "nombre": "DarkSpyro",
+          "url": "https://www.darkspyro.net/giants/"
+        },
+        {
+          "nombre": "TrophiesHunter, con la lista de los 25 Wilikin",
+          "url": "https://trophieshunter.com/games/skylanders-giants-xbox-360/achievements/talker-in-a-strange-land"
+        },
+        {
+          "nombre": "Skylanders Wiki",
+          "url": "https://skylanderswiki.com/wiki/Time_of_the_Giants"
+        }
+      ]
+    },
     "objetivos": [
       {
         "id": "no-way",
@@ -224,7 +716,10 @@
         "id": "elemental-enthusiast",
         "nombre": "Elemental Enthusiast",
         "grado": "bronce",
-        "descripcion": "Capítulo 1: abre todas las zonas elementales."
+        "descripcion": "Capítulo 1: abre todas las zonas elementales.",
+        "incluye": [
+          "elemental-explorer"
+        ]
       },
       {
         "id": "chain-champ",
@@ -432,9 +927,12 @@
           "corto": "Difícil",
           "porCapitulo": true,
           "historia": true,
+          "apuntes": true,
           "texto": "Elige Difícil desde el principio y te ahorras una vuelta: también cuenta como terminar la historia. No cambies la dificultad a mitad de un nivel, porque no te contaría.",
           "metas": {
-            "17": "times-are-hard"
+            "17": [
+              "times-are-hard"
+            ]
           }
         },
         {
@@ -461,9 +959,15 @@
           "nombre": "Misiones extra, 3 estrellas",
           "texto": "Hacen falta cinco. Las cinco primeras se consiguen antes del capítulo 11; las demás son por si alguna se te resiste.",
           "metas": {
-            "1": "up-and-coming",
-            "3": "rising-star",
-            "5": "heroic-champion"
+            "1": [
+              "up-and-coming"
+            ],
+            "3": [
+              "rising-star"
+            ],
+            "5": [
+              "heroic-champion"
+            ]
           },
           "casillas": [
             {
@@ -508,8 +1012,12 @@
           "nombre": "Arenas en equipo, 3 estrellas",
           "texto": "Menú de pausa, arenas, Supervivencia en equipo. Hacen falta dos mandos y dos figuras, aunque juegues solo. Intenta que no caiga ninguna. Se abren según avanzas en la historia.",
           "metas": {
-            "1": "enduring-the-onslaught",
-            "3": "coming-out-ahead"
+            "1": [
+              "enduring-the-onslaught"
+            ],
+            "3": [
+              "coming-out-ahead"
+            ]
           },
           "casillas": [
             {
@@ -534,9 +1042,15 @@
           "conTiempo": true,
           "texto": "Se abre al terminar la historia. Para las 3 estrellas hay que bajar del tiempo de la tabla. Los 17 suman 2 h 20 min. Magna Charge atrae los iconos que paran el reloj.",
           "metas": {
-            "1": "mad-dash",
-            "3": "speed-demon",
-            "17": "fastest-one-around"
+            "1": [
+              "mad-dash"
+            ],
+            "3": [
+              "speed-demon"
+            ],
+            "17": [
+              "fastest-one-around"
+            ]
           }
         },
         {
@@ -546,9 +1060,15 @@
           "porCapitulo": true,
           "texto": "También se abre al terminar la historia. Cada golpe que recibes borra el multiplicador, así que ve con calma. Si en un jefe no llegas a las 3 estrellas, súbelo a Difícil.",
           "metas": {
-            "1": "racking-up-the-points",
-            "3": "high-roller",
-            "17": "winning-streak"
+            "1": [
+              "racking-up-the-points"
+            ],
+            "3": [
+              "high-roller"
+            ],
+            "17": [
+              "winning-streak"
+            ]
           }
         },
         {
@@ -559,7 +1079,9 @@
           "historia": true,
           "texto": "Déjala para el final, con las figuras al máximo nivel. No hace falta otra partida: cambia la dificultad en las opciones y ve eligiendo capítulos.",
           "metas": {
-            "17": "knight-of-nightmares"
+            "17": [
+              "knight-of-nightmares"
+            ]
           }
         }
       ],
@@ -570,7 +1092,16 @@
           "objetivo": "welcome-to-woodburrow",
           "tiempo": "5:30",
           "figura": "1015",
-          "nota": "Casi al final, a la derecha, zona de trepar: mapa de Fruit Fight. Después, en Woodburrow, prueba ya «Boom!» y «Perch Plunge»."
+          "apuntes": [
+            [
+              "Mapa de Fruit Fight",
+              "Casi al final, a la derecha, zona de trepar."
+            ],
+            [
+              "Woodburrow",
+              "Al llegar, prueba ya «Boom!» y «Perch Plunge»."
+            ]
+          ]
         },
         {
           "id": "cascade-glade",
@@ -578,7 +1109,12 @@
           "objetivo": "chieftess-rescued",
           "tiempo": "4:50",
           "figura": "1010",
-          "nota": "Zona de velocidad: mapa de Plants vs Cakes."
+          "apuntes": [
+            [
+              "Mapa de Plants vs Cakes",
+              "En la zona de velocidad."
+            ]
+          ]
         },
         {
           "id": "mudwater-hollow",
@@ -592,7 +1128,12 @@
           "objetivo": "ruins-romped",
           "tiempo": "6:00",
           "figura": "1015",
-          "nota": "Al entrar en Orangutan Tower, a la izquierda, zona de trepar: mapa de Fishy Fishing."
+          "apuntes": [
+            [
+              "Mapa de Fishy Fishing",
+              "Al entrar en Orangutan Tower, a la izquierda, zona de trepar."
+            ]
+          ]
         },
         {
           "id": "jungle-rumble",
@@ -607,7 +1148,12 @@
           "objetivo": "lawman",
           "tiempo": "5:50",
           "figura": "26-10245",
-          "nota": "Tras el puente de 10,000 Gallon Hat, puerta de Vida: mapa de Egg Royale."
+          "apuntes": [
+            [
+              "Mapa de Egg Royale",
+              "Tras el puente de 10,000 Gallon Hat, puerta de Vida."
+            ]
+          ]
         },
         {
           "id": "motleyville",
@@ -634,7 +1180,12 @@
           "objetivo": "cold-caravan",
           "tiempo": "11:40",
           "figura": "1015",
-          "nota": "Tras salir lanzado de la caravana, en Paleo Pass, zona de trepar: mapa de Royal Gems. Es el quinto: ya tienes todos los que necesitas."
+          "apuntes": [
+            [
+              "Mapa de Royal Gems",
+              "Tras salir lanzado de la caravana, en Paleo Pass, zona de trepar. Es el quinto: ya tienes todos los que necesitas."
+            ]
+          ]
         },
         {
           "id": "winter-keep",

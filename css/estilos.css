@@ -215,25 +215,28 @@ h1 .copa { color: var(--amarillo); }
 #vueltas h4::before { content: counter(vuelta) ". "; }
 .cuenta { margin-block: 2px 6px; font-weight: 700; color: var(--tinta); }
 
-/* La tabla de capítulos y, al lado, lo que se hace entre ellos */
-#plan { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 32px clamp(28px, 5vw, 72px); align-items: start; margin-top: 28px; }
-#plan h3 { margin-top: 8px; }
-#capitulos { width: 100%; border-collapse: collapse; }
+/* La tabla de capítulos */
+#capitulos { width: 100%; margin-top: 28px; border-collapse: collapse; }
 #capitulos thead th { position: sticky; top: 0; z-index: 1; padding: 10px 0; background: linear-gradient(var(--raya, var(--linea)) 0 0) bottom / 100% 4px no-repeat var(--hoja); font-size: 14px; }
 #capitulos thead th[aria-current] { --raya: var(--amarillo); }
-#capitulos th:first-child { text-align: left; }
-#capitulos tbody { border-bottom: 1px solid var(--linea); }
-#capitulos tbody th { padding: 6px 8px 6px 0; font-size: 17px; line-height: 1.25; }
+#capitulos :is(th:first-child, .apuntes) { text-align: left; }
+#capitulos tbody tr { border-bottom: 1px solid var(--linea); }
+#capitulos tbody th { width: 236px; padding: 8px 16px 8px 0; font-size: 17px; line-height: 1.25; }
 #capitulos tbody th div { display: flex; align-items: baseline; gap: 6px; }
 #capitulos tbody th i { flex: none; width: 1.4em; color: var(--suave); font: 400 17px/1 var(--titulos); }
+#capitulos td:not(.apuntes) { width: 76px; }
+#capitulos label { display: grid; justify-items: center; align-content: center; min-height: 54px; font-size: 13px; line-height: 1; font-variant-numeric: tabular-nums; }
+#capitulos td.apuntes { padding: 8px 20px 8px 0; color: var(--suave); font-size: 15px; line-height: 1.4; }
+.apuntes div { display: flex; align-items: center; gap: 12px; }
+.apuntes img { flex: none; width: 44px; height: 44px; object-fit: contain; }
+#ruta p > span { display: block; margin-top: 4px; }
+#ruta p > span:first-child { margin-top: 0; }
+#ruta p > span b { color: var(--tinta); }
+#ahora p > span b { color: inherit; font-weight: 800; }
 #capitulos small { margin-left: 0; }
-#capitulos td:not([colspan]) { width: 74px; }
-#capitulos label { display: grid; justify-items: center; align-content: center; min-height: 52px; font-size: 13px; line-height: 1; font-variant-numeric: tabular-nums; }
-#capitulos .recoge div { display: flex; align-items: center; gap: 12px; padding: 0 0 10px; color: var(--suave); font-size: 15px; line-height: 1.4; }
-#capitulos .recoge img { flex: none; width: 44px; height: 44px; object-fit: contain; }
 .hoja small { display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 6px; font: 700 13px/1.5 "Nunito Sans", system-ui, sans-serif; vertical-align: 1px; color: var(--tinta); background: var(--linea); }
 
-#extras { display: grid; gap: 28px; margin-top: 16px; }
+#extras { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px clamp(28px, 4vw, 56px); margin-top: 16px; }
 #extras section > p:not(.cuenta) { color: var(--suave); }
 #extras ul { margin-top: 8px; }
 #extras li { border-top: 1px solid var(--linea); }
@@ -335,7 +338,14 @@ input[type="color"] { padding: 4px; }
   #figuras, #vueltas { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 900px) {
-  #plan { grid-template-columns: minmax(0, 1fr); }
+  /* Los apuntes de cada capítulo pasan debajo de sus casillas */
+  #capitulos, #capitulos :is(thead, tbody) { display: block; }
+  #capitulos thead { position: sticky; top: 0; z-index: 1; }
+  #capitulos tr { display: grid; grid-template-columns: 1fr repeat(4, 76px); align-items: center; }
+  #capitulos :is(tbody th, td:not(.apuntes)) { width: auto; }
+  #capitulos td.apuntes { grid-column: 1 / -1; order: 1; padding: 0 0 12px; }
+  #capitulos :is(th.apuntes, td.apuntes:empty) { display: none; }
+  #extras { grid-template-columns: 1fr; }
   .general { grid-template-columns: minmax(0, 1fr); }
   #personaje { --alto: 420px; }
   header { flex-wrap: wrap; padding-block: 12px; }
@@ -364,9 +374,9 @@ input[type="color"] { padding: 4px; }
   #estanteria { grid-auto-flow: column; grid-auto-columns: 112px; grid-template-columns: none; gap: 14px; overflow-x: auto; margin-inline: -16px; padding: 12px 16px; }
   #podio li:nth-child(1) .escalon { height: 220px; } #podio li:nth-child(2) .escalon { height: 194px; } #podio li:nth-child(3) .escalon { height: 172px; }
   #figuras, #vueltas { grid-template-columns: 1fr; }
-  #ahora { padding: 12px 16px; gap: 12px; }
+  #ahora { align-items: start; padding: 12px 16px; gap: 12px; }
   #ahora img { width: 76px; height: 76px; }
-  #capitulos td:not([colspan]) { width: 54px; }
+  #capitulos tr { grid-template-columns: 1fr repeat(4, 54px); }
   #capitulos thead th { font-size: 12px; }
   #capitulos tbody th { padding-right: 2px; font-size: 16px; }
   #capitulos tbody th div { gap: 2px; }

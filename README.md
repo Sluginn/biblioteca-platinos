@@ -89,11 +89,12 @@ Para que un juego de Steam se marque solo, pon su número en `steam` (está en l
 
 ## Ruta al 100 %
 
-Un juego puede llevar en `ruta` una guía por pasos, con casillas para no repetir niveles. De momento la tiene Swap Force.
+Un juego puede llevar en `ruta` una guía por pasos, con casillas para no repetir niveles. De momento la tienen Giants y Swap Force.
 
-- `capitulos`: los niveles, con lo que hay que recoger en cada uno (`nota` y `figura`) y el tiempo de las 3 estrellas en contrarreloj (`tiempo`).
-- `pasos`: con `porCapitulo`, el paso es una vuelta entera al juego y tiene una casilla por capítulo. Los demás llevan su lista de `casillas`.
-- `metas`: los objetivos que se cumplen al marcar cierto número de casillas. `{ "3": "speed-demon" }` quiere decir que con tres se consigue «Speed Demon».
+- `capitulos`: los niveles, con lo que hay que hacer en cada uno (`apuntes`, pares de título y texto) y, si hace falta, el tiempo de las 3 estrellas en contrarreloj (`tiempo`).
+- `pasos`: con `porCapitulo`, el paso tiene una casilla por capítulo y sale como columna de la tabla. Los demás llevan su lista de `casillas`.
+- `trofeos`: en ese paso, la casilla de cada capítulo es su propio trofeo (`trofeo`).
+- `metas`: los objetivos que se cumplen al marcar cierto número de casillas. `{ "3": ["speed-demon"] }` quiere decir que con tres se consigue «Speed Demon».
 
 La web enseña arriba el siguiente paso sin hacer. Las casillas se guardan en `progreso.json`, por ejemplo `"dificil:mount-cloudbreak": "2026-12-26"`, y marcan solas sus objetivos.
 

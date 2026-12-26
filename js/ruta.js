@@ -26,7 +26,7 @@ function pintarRuta(juego) {
       </ul>
     </section>`).join(""));
   poner("ruta-fuentes", `Ruta hecha con las guías de ${ruta.fuentes.map((fuente) =>
-    `<a href="${enlace(fuente.url)}">${escapar(fuente.nombre)}</a>`).join(", ")}. Lo que marques aquí se marca solo en los objetivos.`);
+    `<a href="${enlace(fuente.url)}">${escapar(fuente.nombre)}</a>`).join("; ")}. Los nombres de las zonas están en inglés. Lo que marques aquí se marca solo en los objetivos.`);
 }
 
 const miniatura = (imagen) => `<img src="img/personajes/mini/${escapar(imagen)}.webp" alt="" width="56" height="56" loading="lazy">`;
@@ -41,25 +41,35 @@ function casillaDe(juego, paso, casilla, nombre = "") {
     ${nombre ? `aria-label="${escapar(nombre)}"` : ""} ${hecha ? "checked" : ""} ${bloqueada ? "disabled" : ""}>`;
 }
 
+// Lo que hay que hacer o recoger en un capítulo: [["Fruit Fight", "Casi al final, zona de trepar."], ...]
+const apuntesDe = (capitulo) => (capitulo.apuntes ?? [])
+  .map(([que, como]) => `<span><b>${escapar(que)}.</b> ${escapar(como)}</span>`).join("");
+
 // La primera casilla sin marcar del primer paso sin completar.
 function ahoraToca(ruta, paso) {
   if (!paso) return `<p><strong>Ruta completada</strong></p>`;
   const casilla = paso.casillas.find((otra) => !paso.hechas.has(otra.id));
-  // En la primera vuelta hay que recoger cosas; en las demás ya no.
-  const recoger = paso.id === ruta.pasos[0].id && casilla.nota;
-  const detalle = paso.conTiempo ? `Baja de ${casilla.tiempo} para las 3 estrellas.` : recoger;
-  return `${miniatura(recoger ? casilla.figura : ruta.figuras[0].imagen)}
-    <p>Ahora toca<strong>${escapar(casilla.nombre)}</strong>${escapar(paso.nombre)}. ${escapar(detalle || "")}</p>`;
+  const tiempo = paso.conTiempo ? ` Baja de ${casilla.tiempo} para las 3 estrellas.` : "";
+  return `${miniatura(paso.apuntes && casilla.figura || ruta.figuras[0].imagen)}
+    <p>Ahora toca<strong>${escapar(casilla.nombre)}</strong>${escapar(paso.nombre)}.${tiempo}${paso.apuntes ? apuntesDe(casilla) : ""}</p>`;
 }
 
-// Una fila por capítulo y una columna por vuelta. Lo que hay que recoger va en una segunda fila.
+// Una fila por capítulo y una columna por paso. En el móvil los apuntes bajan a su propia línea (css);
+// los "role" hacen que, aun así, los lectores de pantalla la lean como una tabla.
 function tablaDeCapitulos(juego, vueltas, actual) {
-  const columnas = vueltas.map((paso) => `<th scope="col"${paso === actual ? ` aria-current="step"` : ""}>${escapar(paso.corto)}</th>`).join("");
+  const columnas = vueltas.map((paso) => `
+    <th role="columnheader" scope="col"${paso === actual ? ` aria-current="step"` : ""}>${escapar(paso.corto)}</th>`).join("");
   const filas = juego.ruta.capitulos.map((capitulo, i) => {
     const celdas = vueltas.map((paso) => `
-      <td><label>${casillaDe(juego, paso, paso.casillas[i], `${capitulo.nombre}, ${paso.nombre}`)}${paso.conTiempo ? escapar(capitulo.tiempo) : ""}</label></td>`).join("");
-    const nota = capitulo.nota ? `<tr class="recoge"><td colspan="${vueltas.length + 1}"><div>${miniatura(capitulo.figura)}${escapar(capitulo.nota)}</div></td></tr>` : "";
-    return `<tbody><tr><th scope="row"><div><i>${i + 1}</i><span>${escapar(capitulo.nombre)}${capitulo.jefe ? " <small>Jefe</small>" : ""}</span></div></th>${celdas}</tr>${nota}</tbody>`;
+      <td role="cell"><label>${casillaDe(juego, paso, paso.casillas[i], `${capitulo.nombre}, ${paso.nombre}`)}${paso.conTiempo ? escapar(capitulo.tiempo) : ""}</label></td>`).join("");
+    const apuntes = capitulo.apuntes ? `<div>${capitulo.figura ? miniatura(capitulo.figura) : ""}<p>${apuntesDe(capitulo)}</p></div>` : "";
+    return `
+      <tr role="row">
+        <th role="rowheader" scope="row"><div><i>${i + 1}</i><span>${escapar(capitulo.nombre)}${capitulo.jefe ? " <small>Jefe</small>" : ""}</span></div></th>
+        <td role="cell" class="apuntes">${apuntes}</td>${celdas}
+      </tr>`;
   }).join("");
-  return `<caption class="oculto">Capítulos hechos en cada vuelta</caption><thead><tr><th scope="col">Capítulo</th>${columnas}</tr></thead>${filas}`;
+  return `
+    <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Capítulo</th><th role="columnheader" scope="col" class="apuntes">Qué hacer</th>${columnas}</tr></thead>
+    <tbody role="rowgroup">${filas}</tbody>`;
 }

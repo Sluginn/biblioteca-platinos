@@ -93,31 +93,36 @@ function conseguidos(juego) {
 }
 
 // ---------- Ruta ----------
-// Algunos juegos tienen una guía por pasos ("ruta"). Cada paso tiene casillas: las suyas o, si es una
-// vuelta a la historia, una por capítulo. Se guardan en progreso.json igual que los objetivos.
+// Algunos juegos tienen una guía por pasos ("ruta"). Cada paso tiene casillas: las suyas o, con "porCapitulo",
+// una por capítulo. Se guardan en progreso.json igual que los objetivos.
 
 function casillasDe(juego, paso) {
   if (!paso.porCapitulo) return paso.casillas;
-  return juego.ruta.capitulos.map((capitulo) => ({ ...capitulo, id: `${paso.id}:${capitulo.id}` }));
+  return juego.ruta.capitulos.map((capitulo) => ({
+    ...capitulo,
+    // Si el paso es conseguir el trofeo propio de cada capítulo, la casilla es ese objetivo.
+    id: paso.trofeos ? capitulo.trofeo : `${paso.id}:${capitulo.id}`,
+  }));
 }
 
-// "metas" dice qué objetivo se cumple al llegar a cierto número de casillas: { "3": "speed-demon" }.
+// "metas" dice qué se cumple al llegar a cierto número de casillas: { "3": ["speed-demon"] }.
 function cumplidosEnRuta(juego) {
   return (juego.ruta?.pasos ?? []).flatMap((paso) => {
     const marcadas = casillasDe(juego, paso).filter((casilla) => fechaDe(juego, casilla));
     const metas = Object.entries(paso.metas ?? {}).filter(([cuantas]) => marcadas.length >= cuantas);
-    return [...metas.map(([, id]) => id), ...(paso.historia ? marcadas.map((capitulo) => capitulo.objetivo) : [])];
+    const deCapitulos = paso.historia ? marcadas.map((capitulo) => capitulo.objetivo).filter(Boolean) : [];
+    return [...metas.flatMap(([, ids]) => ids), ...deCapitulos];
   });
 }
 
-// Cómo va un paso. Si su último objetivo ya está conseguido, valen todas sus casillas.
+// Cómo va un paso. Si ya se ha llegado a su última meta, valen todas sus casillas.
 function calcularPaso(juego, paso, ids) {
   const casillas = casillasDe(juego, paso);
-  const [necesarias, meta] = Object.entries(paso.metas ?? {}).at(-1) ?? [casillas.length];
-  const conseguido = Boolean(meta) && ids.has(meta);
+  const [necesarias, meta] = Object.entries(paso.metas ?? {}).at(-1) ?? [casillas.length, []];
+  const conseguido = meta.length > 0 && meta.every((id) => ids.has(id));
   const hechas = new Set(casillas
     .filter((casilla) => conseguido || ids.has(casilla.id) || fechaDe(juego, casilla)).map((casilla) => casilla.id));
-  return { casillas, hechas, conseguido, necesarias: Number(necesarias), completo: hechas.size >= necesarias };
+  return { casillas, hechas, necesarias: Number(necesarias), completo: conseguido || hechas.size >= necesarias };
 }
 
 // ---------- Porcentajes ----------
