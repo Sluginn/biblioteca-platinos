@@ -89,7 +89,7 @@ Para que un juego de Steam se marque solo, pon su número en `steam` (está en l
 
 ## Ruta al 100 %
 
-Un juego puede llevar en `ruta` una guía por pasos, con casillas para no repetir niveles. De momento la tienen Giants y Swap Force.
+Un juego puede llevar en `ruta` una guía por pasos, con casillas para no repetir niveles. De momento la tienen Giants, Swap Force y Trap Team.
 
 - `capitulos`: los niveles, con lo que hay que hacer en cada uno (`apuntes`, pares de título y texto) y, si hace falta, el tiempo de las 3 estrellas en contrarreloj (`tiempo`).
 - `pasos`: con `porCapitulo`, el paso tiene una casilla por capítulo y sale como columna de la tabla. Los demás llevan su lista de `casillas`.

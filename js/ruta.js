@@ -18,6 +18,7 @@ function pintarRuta(juego) {
   poner("vueltas", vueltas.map((paso) => `
     <li${paso === actual ? ` aria-current="step"` : ""}><h4>${escapar(paso.nombre)}</h4>${cuentaDe(paso)}<p>${escapar(paso.texto)}</p></li>`).join(""));
   poner("capitulos", tablaDeCapitulos(juego, vueltas, actual));
+  $("capitulos").style.setProperty("--columnas", vueltas.length);
   poner("extras", extras.map((paso) => `
     <section>
       <h4>${escapar(paso.nombre)}</h4>${cuentaDe(paso)}<p>${escapar(paso.texto)}</p>

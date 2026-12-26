@@ -208,7 +208,7 @@ h1 .copa { color: var(--amarillo); }
 #figuras li { display: flex; align-items: center; gap: 12px; color: var(--suave); line-height: 1.35; }
 #figuras img { flex: none; width: 76px; height: 76px; object-fit: contain; }
 
-#vueltas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px 28px; margin-top: 16px; counter-reset: vuelta; }
+#vueltas { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 24px 28px; margin-top: 16px; counter-reset: vuelta; }
 #vueltas li { counter-increment: vuelta; padding-top: 12px; border-top: 4px solid var(--linea); color: var(--suave); }
 #vueltas li[aria-current] { border-color: var(--amarillo); }
 #vueltas h4 { color: var(--tinta); }
@@ -341,7 +341,7 @@ input[type="color"] { padding: 4px; }
   /* Los apuntes de cada capítulo pasan debajo de sus casillas */
   #capitulos, #capitulos :is(thead, tbody) { display: block; }
   #capitulos thead { position: sticky; top: 0; z-index: 1; }
-  #capitulos tr { display: grid; grid-template-columns: 1fr repeat(4, 76px); align-items: center; }
+  #capitulos tr { display: grid; grid-template-columns: 1fr repeat(var(--columnas), 76px); align-items: center; }
   #capitulos :is(tbody th, td:not(.apuntes)) { width: auto; }
   #capitulos td.apuntes { grid-column: 1 / -1; order: 1; padding: 0 0 12px; }
   #capitulos :is(th.apuntes, td.apuntes:empty) { display: none; }
@@ -376,7 +376,7 @@ input[type="color"] { padding: 4px; }
   #figuras, #vueltas { grid-template-columns: 1fr; }
   #ahora { align-items: start; padding: 12px 16px; gap: 12px; }
   #ahora img { width: 76px; height: 76px; }
-  #capitulos tr { grid-template-columns: 1fr repeat(4, 54px); }
+  #capitulos tr { grid-template-columns: 1fr repeat(var(--columnas), 54px); }
   #capitulos thead th { font-size: 12px; }
   #capitulos tbody th { padding-right: 2px; font-size: 16px; }
   #capitulos tbody th div { gap: 2px; }

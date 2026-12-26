@@ -1612,6 +1612,429 @@
       "0005000010181f00",
       "000500001017c600"
     ],
+    "ruta": {
+      "resumen": "Son dos vueltas a la historia, una en Fácil y otra en Pesadilla, más las arenas y el modo Kaos. Nada se puede perder, porque los capítulos se repiten cuando quieras. Lleva siempre trampas vacías: los villanos cuentan para varios trofeos.",
+      "figuras": [
+        {
+          "imagen": "474",
+          "nombre": "Bushwhack",
+          "para": "Trap Master de Vida: abre la puerta del capítulo 1."
+        },
+        {
+          "imagen": "462",
+          "nombre": "Snap Shot",
+          "para": "Trap Master de Agua, del pack de inicio."
+        },
+        {
+          "imagen": "470",
+          "nombre": "Jawbreaker",
+          "para": "Trap Master de Tecnología, la otra puerta del capítulo 1."
+        },
+        {
+          "imagen": "476",
+          "nombre": "Food Fight",
+          "para": "Vida, del pack de inicio: ataca de lejos."
+        }
+      ],
+      "pasos": [
+        {
+          "id": "historia",
+          "nombre": "Historia en Fácil",
+          "corto": "Historia",
+          "porCapitulo": true,
+          "historia": true,
+          "apuntes": true,
+          "texto": "Ningún trofeo pide Difícil. Juega siempre con la misma figura para que llegue al nivel 20.",
+          "metas": {
+            "18": [
+              "savior-of-skylands-iv"
+            ]
+          }
+        },
+        {
+          "id": "trofeos",
+          "nombre": "El trofeo del capítulo",
+          "corto": "Trofeo",
+          "porCapitulo": true,
+          "trofeos": true,
+          "apuntes": true,
+          "texto": "Cada capítulo tiene uno y sale en esa misma vuelta. Si se te escapa, repite solo ese capítulo."
+        },
+        {
+          "id": "sueltos",
+          "nombre": "Trofeos sueltos",
+          "texto": "Los cuatro primeros salen casi solos mientras juegas.",
+          "casillas": [
+            {
+              "id": "hero-hunter",
+              "nombre": "Hero Hunter",
+              "nota": "Con trampas de Vida, Agua y Tecnología los tienes hacia el capítulo 4. Una sola trampa sirve para todos los villanos de su elemento."
+            },
+            {
+              "id": "skystones-scavenger",
+              "nombre": "Skystones Scavenger",
+              "nota": "Ganas una la primera vez que vences a cada villano, lo captures o no."
+            },
+            {
+              "id": "wow-that-s-tough",
+              "nombre": "Wow, That's Tough!",
+              "nota": "Pide 8 estrellas, y cada capítulo da hasta tres por sus objetivos."
+            },
+            {
+              "id": "all-the-way-up",
+              "nombre": "All the Way Up!",
+              "nota": "Se marca solo con el programa abierto."
+            },
+            {
+              "id": "arena-mogul",
+              "nombre": "Arena Mogul",
+              "nota": "Tras el capítulo 13, paga 1.200 monedas en la tienda de Auric."
+            }
+          ]
+        },
+        {
+          "id": "arenas",
+          "nombre": "Las seis arenas",
+          "texto": "Habla con Brock en la Academia, desde el capítulo 4. Cada una tiene cuatro pruebas de tres rondas: márcala cuando acabes las cuatro.",
+          "metas": {
+            "6": [
+              "chairman-of-the-rumble-club"
+            ]
+          },
+          "casillas": [
+            {
+              "id": "arena:1",
+              "nombre": "Phoenix Nest",
+              "nota": "No dejes de moverte: caen bombas."
+            },
+            {
+              "id": "arena:2",
+              "nombre": "Dream Quake",
+              "nota": "En la de las ovejas, basta con que quede una."
+            },
+            {
+              "id": "arena:3",
+              "nombre": "Drain of Sorrows",
+              "nota": "No toques la sustancia verde."
+            },
+            {
+              "id": "arena:4",
+              "nombre": "Exhaust Junction",
+              "nota": "En las dos últimas pruebas te vencen de un golpe."
+            },
+            {
+              "id": "arena:5",
+              "nombre": "Quicksand Coliseum",
+              "nota": "Salta las ondas rojas de las banderas."
+            },
+            {
+              "id": "arena:6",
+              "nombre": "Brock's Rumble Clubhouse",
+              "nota": "La más dura. Es la de los 1.200 de Auric."
+            }
+          ]
+        },
+        {
+          "id": "kaos",
+          "nombre": "Modo Kaos",
+          "texto": "Está en el menú principal. Da 50 estrellas en total, así que toca completar las 100 oleadas. Lleva figuras de todos los elementos para poner torres.",
+          "metas": {
+            "9": [
+              "star-star",
+              "kaos-mode-master"
+            ]
+          },
+          "casillas": [
+            {
+              "id": "kaos:1",
+              "nombre": "So It Begins",
+              "nota": "Oleadas 1 a 3. Es la de aprender."
+            },
+            {
+              "id": "kaos:2",
+              "nombre": "Enfuego Rain Temple",
+              "nota": "Oleadas 4 a 10."
+            },
+            {
+              "id": "kaos:3",
+              "nombre": "Horrible Something Temple",
+              "nota": "Oleadas 11 a 20. Cuidado con los pinchos del suelo."
+            },
+            {
+              "id": "kaos:4",
+              "nombre": "Worst Nightmare Marsh",
+              "nota": "Oleadas 21 a 30."
+            },
+            {
+              "id": "kaos:5",
+              "nombre": "Twice Doomed Marsh",
+              "nota": "Oleadas 31 a 40."
+            },
+            {
+              "id": "kaos:6",
+              "nombre": "Itchy Lilies Marsh",
+              "nota": "Oleadas 41 a 50."
+            },
+            {
+              "id": "kaos:7",
+              "nombre": "Kaos Fury Docks",
+              "nota": "Oleadas 51 a 65. Golpea el interruptor del centro para vaciar el medidor."
+            },
+            {
+              "id": "kaos:8",
+              "nombre": "Twisted Twister Docks",
+              "nota": "Oleadas 66 a 80."
+            },
+            {
+              "id": "kaos:9",
+              "nombre": "Finally Final Docks",
+              "nota": "Oleadas 81 a 100."
+            }
+          ]
+        },
+        {
+          "id": "pesadilla",
+          "nombre": "Historia en Pesadilla",
+          "corto": "Pesadilla",
+          "porCapitulo": true,
+          "historia": true,
+          "texto": "Se abre al terminar la historia. Déjala para el final, con las figuras al máximo. No he podido confirmar si vale cambiar la dificultad en tu partida o si pide una nueva.",
+          "metas": {
+            "18": [
+              "dream-a-little-nightmare"
+            ]
+          }
+        }
+      ],
+      "capitulos": [
+        {
+          "id": "soda-springs",
+          "nombre": "Soda Springs",
+          "objetivo": "soda-saver",
+          "trofeo": "not-out-of-your-element",
+          "apuntes": [
+            [
+              "Not Out of Your Element",
+              "Entra en la puerta de Vida, en Twisting Top, o en la de Tecnología, en Sugar Free Landing, bajando la rampa a la izquierda. Se abren con un Trap Master de ese elemento."
+            ]
+          ]
+        },
+        {
+          "id": "know-it-all-island",
+          "nombre": "Know-It-All Island",
+          "objetivo": "now-you-know-it-all",
+          "trofeo": "road-to-redemption",
+          "apuntes": [
+            [
+              "Road to Redemption",
+              "En Pompous Point, cruza el puente de la derecha y habla con Mags. Pide ayuda a The Gulper, el villano de Agua del capítulo 1: llévalo en su trampa."
+            ]
+          ]
+        },
+        {
+          "id": "chompy-mountain",
+          "nombre": "Chompy Mountain",
+          "objetivo": "chompy-champ",
+          "trofeo": "statue-smasher",
+          "apuntes": [
+            [
+              "Statue Smasher",
+              "Rompe las cuatro cabezas de Chompy: dos con el cañón que hay al pie de la rampa, otra con el cañón de Nort's Rescue y la última en Snuckles' Rescue, empujando el bloque del centro por el borde."
+            ]
+          ]
+        },
+        {
+          "id": "the-phoenix-psanctuary",
+          "nombre": "The Phoenix Psanctuary",
+          "objetivo": "bird-buddy",
+          "trofeo": "preemptive-power",
+          "apuntes": [
+            [
+              "Preemptive Power",
+              "En Clockwork Nest, tras los primeros trols, llegan refuerzos en naves. Destruye una, mejor con alguien que ataque de lejos."
+            ]
+          ]
+        },
+        {
+          "id": "chef-zeppelin",
+          "nombre": "Chef Zeppelin",
+          "objetivo": "master-of-chefs",
+          "trofeo": "cannon-completest",
+          "apuntes": [
+            [
+              "Cannon Completest",
+              "Nada más empezar, desde la torreta del barco, derriba ocho transportes trol. Son los primeros en salir y no hace falta hacerlo en un solo intento."
+            ]
+          ]
+        },
+        {
+          "id": "rainfish-riviera",
+          "nombre": "Rainfish Riviera",
+          "objetivo": "squid-seeker",
+          "trofeo": "pipe-down",
+          "apuntes": [
+            [
+              "Pipe Down",
+              "En Dredger's Yacht, coge con la grúa los cuatro montones de tuberías y suéltalos sobre los guardias. Hazlo antes de vencer al último Brawl and Chain."
+            ]
+          ]
+        },
+        {
+          "id": "monster-marsh",
+          "nombre": "Monster Marsh",
+          "objetivo": "swamp-survivor",
+          "trofeo": "no-coins-left-behind",
+          "apuntes": [
+            [
+              "No Coins Left Behind",
+              "En Misty Marshes, no te salgas del círculo de Marsha. Cuando se pare en tierra firme, empuja los bloques de piedra para hacer camino y recoge las monedas antes de seguir."
+            ]
+          ]
+        },
+        {
+          "id": "telescope-towers",
+          "nombre": "Telescope Towers",
+          "objetivo": "dreamcatcher-catcher",
+          "trofeo": "ball-sprawler",
+          "apuntes": [
+            [
+              "Ball Sprawler",
+              "En Observation Loggia, pisa el botón para bajar a Meditation Pool. Empuja despacio las 12 bolas doradas hasta la cascada del fondo."
+            ]
+          ]
+        },
+        {
+          "id": "mystic-mill",
+          "nombre": "Mystic Mill",
+          "objetivo": "lumber-liberator",
+          "trofeo": "evilikin-eliminator",
+          "apuntes": [
+            [
+              "Evilikin Eliminator",
+              "Al empezar, desde la torreta, dispara a los Evilikin que salen a manejar los cañones hasta llegar a 20. No tengas prisa por romper los cañones."
+            ]
+          ]
+        },
+        {
+          "id": "secret-sewers-of-supreme-stink",
+          "nombre": "Secret Sewers of Supreme Stink",
+          "objetivo": "aroma-avenger",
+          "trofeo": "no-goo-for-you",
+          "apuntes": [
+            [
+              "No Goo For You",
+              "No toques la sustancia verde hasta Splash Station. En Storm Drain, Flow Drain Dropoff y Digestion Deck sale a chorros: espera a que pare y cruza."
+            ]
+          ]
+        },
+        {
+          "id": "wilikin-workshop",
+          "nombre": "Wilikin Workshop",
+          "objetivo": "krankcase-kapturer",
+          "trofeo": "ride-the-rails",
+          "apuntes": [
+            [
+              "Ride the Rails",
+              "En Big Train Loading Area, sigue la valla de madera de la derecha y déjate caer donde acaba. Súbete a un tren y no te bajes hasta End of the Line."
+            ]
+          ]
+        },
+        {
+          "id": "time-town",
+          "nombre": "Time Town",
+          "objetivo": "clock-crusader",
+          "trofeo": "da-pinchy-defacer",
+          "apuntes": [
+            [
+              "Da Pinchy Defacer",
+              "Rompe cinco estatuas de Da Pinchy: una en Grand Approach y tres en la isla a la que lleva la plataforma de los cables. No he encontrado dónde está la quinta, así que rompe todas las que veas."
+            ]
+          ]
+        },
+        {
+          "id": "the-future-of-skylands",
+          "nombre": "The Future of Skylands",
+          "objetivo": "back-from-the-future",
+          "trofeo": "just-to-be-safe",
+          "apuntes": [
+            [
+              "Just to be Safe",
+              "En la parte de vuelo, rompe todos los hexágonos del escudo, que caen de un disparo, antes de ir a por los conductos de energía."
+            ]
+          ]
+        },
+        {
+          "id": "operation-troll-rocket-steal",
+          "nombre": "Operation: Troll Rocket Steal",
+          "objetivo": "rocket-recoverer",
+          "trofeo": "exhaust-all-possibilities",
+          "apuntes": [
+            [
+              "Exhaust All Possibilities",
+              "En la pelea de Mission Con-Troll, no te pongas delante de las puertas con calavera, que es por donde sale el fuego. En la tercera ronda se abren varias a la vez."
+            ]
+          ]
+        },
+        {
+          "id": "skyhighlands",
+          "nombre": "Skyhighlands",
+          "objetivo": "squadron-star",
+          "trofeo": "look-ma-no-rockets",
+          "apuntes": [
+            [
+              "Look Ma, No Rockets",
+              "En la parte de vuelo del principio, derriba a los 30 piratas solo con el cañón. Puedes coger cohetes, pero no los dispares."
+            ]
+          ]
+        },
+        {
+          "id": "the-golden-desert",
+          "nombre": "The Golden Desert",
+          "objetivo": "desert-dominator",
+          "trofeo": "garden-gladiator",
+          "apuntes": [
+            [
+              "Garden Gladiator",
+              "En Dust Bowl, dispara con la catapulta a los cactus. Hay más después, hasta llegar a los 10."
+            ]
+          ]
+        },
+        {
+          "id": "lair-of-the-golden-queen",
+          "nombre": "Lair of the Golden Queen",
+          "objetivo": "royal-flusher",
+          "trofeo": "highwire-act",
+          "apuntes": [
+            [
+              "Highwire Act",
+              "No te caigas de los puentes de baldosas: hay dos en Halls of Treachery, uno en Secret Vault y otro en Seat of Flowing Gold. Las que tiemblan aguantan poco y de las que tienen agujeros salen pinchos."
+            ]
+          ]
+        },
+        {
+          "id": "the-ultimate-weapon",
+          "nombre": "The Ultimate Weapon",
+          "objetivo": "kaos-komeuppance",
+          "trofeo": "do-a-barrel-roll",
+          "apuntes": [
+            [
+              "Do a Barrel Roll",
+              "En Matter Refactoring Room, el botón rojo de la tercera parte del puzle te tira al vacío. Recoge nueve monedas mientras caes."
+            ]
+          ]
+        }
+      ],
+      "fuentes": [
+        {
+          "nombre": "Prima Games",
+          "url": "https://primagames.com/eguides/skylanders-trap-team-signature-series-strategy-guide"
+        },
+        {
+          "nombre": "MetaGame",
+          "url": "https://metagame.guide/skylanders-trap-team-ps4/trophy-guide"
+        }
+      ]
+    },
     "objetivos": [
       {
         "id": "impossible",
