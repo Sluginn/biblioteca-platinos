@@ -96,7 +96,7 @@ El último juego que has abierto sale el primero. Los demás, de más a menos ge
 
 ## Ruta al 100 %
 
-Un juego puede llevar en `ruta` una guía por pasos, con casillas para no repetir niveles. De momento la tienen los juegos de Skylanders, menos SuperChargers.
+Un juego puede llevar en `ruta` una guía por pasos, con casillas para no repetir niveles. De momento la tienen los cinco juegos de Skylanders.
 
 - `capitulos`: los niveles, con lo que hay que hacer en cada uno (`apuntes`, pares de título y texto) y, si hace falta, el tiempo de las 3 estrellas en contrarreloj (`tiempo`).
 - `pasos`: con `porCapitulo`, el paso tiene una casilla por capítulo y sale como columna de la tabla. Los demás llevan su lista de `casillas`.

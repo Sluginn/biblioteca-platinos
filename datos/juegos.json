@@ -2412,6 +2412,435 @@
       "00050000101bfc00",
       "00050000101b8500"
     ],
+    "ruta": {
+      "resumen": "Una vuelta a los 13 niveles y, para Pesadilla, solo el último capítulo jugable de cada uno. Nada se puede perder. Lo más largo es el rango 70, así que recoge sobre la marcha las estrellas de mar y aire y los rayos de las cerraduras: dan rango y emblemas.",
+      "figuras": [
+        {
+          "imagen": "3412",
+          "nombre": "Spitfire",
+          "para": "Tierra, con su coche Hot Streak."
+        },
+        {
+          "imagen": "3422",
+          "nombre": "Deep Dive Gill Grunt",
+          "para": "Mar, con su Reef Ripper."
+        },
+        {
+          "imagen": "3413",
+          "nombre": "Hurricane Jet-Vac",
+          "para": "Aire, con su Jet Stream."
+        },
+        {
+          "imagen": "3428",
+          "nombre": "Uno de cada elemento",
+          "para": "Para las puertas elementales y las misiones de Hugo."
+        }
+      ],
+      "pasos": [
+        {
+          "id": "historia",
+          "nombre": "Historia",
+          "corto": "Historia",
+          "porCapitulo": true,
+          "historia": true,
+          "apuntes": true,
+          "texto": "En Normal, o en Difícil si vas bien: así avanzas el emblema de héroe, que pide todos los niveles en Difícil. Coge la estrella de coche de cada nivel que la tenga."
+        },
+        {
+          "id": "vehiculos",
+          "nombre": "Vehículos",
+          "texto": "Casi todo sale mientras juegas la historia.",
+          "casillas": [
+            {
+              "id": "perfect-pair",
+              "nombre": "Perfect Pair",
+              "nota": "Vence a un enemigo con un piloto en su propio vehículo, como Spitfire en Hot Streak."
+            },
+            {
+              "id": "horn-honker",
+              "nombre": "Horn Honker",
+              "nota": "Mientras conduces, pulsa el stick izquierdo."
+            },
+            {
+              "id": "mod-master",
+              "nombre": "Mod Master",
+              "nota": "Salen de las cajas de herramientas rojas. En Motley Meadows hay tres, y vuelven al repetir el capítulo."
+            },
+            {
+              "id": "check-out-my-ride",
+              "nombre": "Check Out My Ride",
+              "nota": "Tres piezas de distinto tipo en el mismo vehículo."
+            },
+            {
+              "id": "grease-monkey",
+              "nombre": "Grease Monkey",
+              "nota": "Escudo y arma al máximo: unos 10.000 engranajes. Usa siempre el mismo. Se marca solo con el programa abierto."
+            },
+            {
+              "id": "road-trip",
+              "nombre": "Road Trip",
+              "nota": "Con otra figura en el portal y un segundo mando, súbete a un vehículo de tierra."
+            },
+            {
+              "id": "best-driver-in-skylands",
+              "nombre": "Best Driver in Skylands",
+              "nota": "Sale en el último nivel si llevas todas las estrellas de coche. En Cloud Kingdom y Land of the Undead no he confirmado el capítulo."
+            }
+          ]
+        },
+        {
+          "id": "academia",
+          "nombre": "En la Academia",
+          "texto": "Las misiones se dan de tres en tres al día. Para no esperar, las guías adelantan un día la fecha de la consola.",
+          "casillas": [
+            {
+              "id": "live-wire-locksmith",
+              "nombre": "Live Wire Locksmith",
+              "nota": "Hay al menos 14 en la historia: no te saltes ninguna y coge los tres rayos."
+            },
+            {
+              "id": "skystones-savant",
+              "nombre": "Skystones Savant",
+              "nota": "Juega en Fácil: el rival tiene menos vida."
+            },
+            {
+              "id": "the-real-collector",
+              "nombre": "The Real Collector",
+              "nota": "Tienda, tragaperras, cofres, pozo y la primera vez que ganas a cada rival."
+            },
+            {
+              "id": "archaeologist",
+              "nombre": "Archaeologist",
+              "nota": "Salen de los mismos sitios que las Skystones."
+            },
+            {
+              "id": "feng-shui",
+              "nombre": "Feng Shui",
+              "nota": "Coloca cinco tesoros distintos en la Academia y déjalos activos."
+            },
+            {
+              "id": "driver-s-ed",
+              "nombre": "Driver's Ed",
+              "nota": "Habla con Buzz tras The Cloud Kingdom. Solo puedes llevar una misión a la vez."
+            },
+            {
+              "id": "pole-position",
+              "nombre": "Pole Position",
+              "nota": "Tras Land of the Undead, gana el mismo circuito en Fácil, Normal y Difícil."
+            },
+            {
+              "id": "tessa-s-traveler",
+              "nombre": "Tessa's Traveler",
+              "nota": "Tras Vault of the Ancients."
+            },
+            {
+              "id": "hugo-s-hero",
+              "nombre": "Hugo's Hero",
+              "nota": "Al terminar la historia. Piden muchas figuras y vehículos distintos."
+            }
+          ]
+        },
+        {
+          "id": "rango",
+          "nombre": "Rango y emblemas",
+          "texto": "El rango sube con las chispas rosas: estrellas, cerraduras, emblemas, misiones, carreras, cofres y el pozo de los deseos.",
+          "casillas": [
+            {
+              "id": "dime",
+              "nombre": "Dime",
+              "nota": "Sale solo en los primeros niveles."
+            },
+            {
+              "id": "quarter",
+              "nombre": "Quarter",
+              "nota": "Sale solo durante la historia."
+            },
+            {
+              "id": "quarter-nickel-dime",
+              "nombre": "Quarter, Nickel, Dime",
+              "nota": "Con estrellas, cerraduras y misiones."
+            },
+            {
+              "id": "pair-of-quarters-and-a-nickel",
+              "nombre": "Pair of Quarters and a Nickel",
+              "nota": "Ve a por los emblemas."
+            },
+            {
+              "id": "pair-of-quarters-pair-of-dimes",
+              "nombre": "Pair of Quarters, Pair of Dimes",
+              "nota": "Lo último que te quedará, junto a los emblemas."
+            },
+            {
+              "id": "gold-standard",
+              "nombre": "Gold Standard",
+              "nota": "Los más fáciles: combate, cofres, cerraduras y cartas."
+            },
+            {
+              "id": "ooh-shiny",
+              "nombre": "Ooh, Shiny",
+              "nota": "Hay 16. Sáltate el de carreras en línea y, si juegas solo, el de cooperativo."
+            }
+          ]
+        },
+        {
+          "id": "pesadilla",
+          "nombre": "Historia en Pesadilla",
+          "corto": "Pesadilla",
+          "porCapitulo": true,
+          "historia": true,
+          "apuntes": true,
+          "texto": "Repite solo el último capítulo jugable de cada nivel. Cada figura es una vida, y en Cemu las tienes todas.",
+          "metas": {
+            "13": [
+              "eon-s-elite"
+            ]
+          }
+        }
+      ],
+      "capitulos": [
+        {
+          "id": "the-rift-to-skylands",
+          "nombre": "The Rift to Skylands",
+          "objetivo": "jail-break",
+          "apuntes": [
+            [
+              "Estrella de coche",
+              "En Motley Meadows, salta por las rampas y choca en el aire con los tres tiburones de los postes. Luego destruye la torreta."
+            ],
+            [
+              "Mar y aire",
+              "A Fuel's Errand y The Great Breakout."
+            ],
+            [
+              "Pesadilla",
+              "Repite The Great Breakout."
+            ]
+          ]
+        },
+        {
+          "id": "the-cloudbreathers-crag",
+          "nombre": "The Cloudbreather's Crag",
+          "objetivo": "sock-sniffer",
+          "apuntes": [
+            [
+              "Estrella de coche",
+              "En Conquered By Kaos, destruye los dos camiones y aguanta las oleadas de después. Acaba saltando de la rampa al gong."
+            ],
+            [
+              "Mar y aire",
+              "City Under the Sea y Temple of the Cloudbreather."
+            ],
+            [
+              "Pesadilla",
+              "Repite Call Down the Thunder."
+            ]
+          ]
+        },
+        {
+          "id": "the-cloud-kingdom",
+          "nombre": "The Cloud Kingdom",
+          "objetivo": "cloud-kingdom-clearer",
+          "apuntes": [
+            [
+              "Estrella de coche",
+              "El tramo de coche está en All Roads Lead to Ruin."
+            ],
+            [
+              "Mar y aire",
+              "Mayhem at the Market y The Brewing Storm."
+            ],
+            [
+              "Pesadilla",
+              "Repite Clear Skies Ahead."
+            ]
+          ]
+        },
+        {
+          "id": "land-of-the-undead",
+          "nombre": "Land of the Undead",
+          "objetivo": "back-where-you-belong",
+          "apuntes": [
+            [
+              "Estrella de coche",
+              "En Not as Advertised, lleva el barril de pólvora por los portales y vuela con él la puerta de salida."
+            ],
+            [
+              "Mar y aire",
+              "Eon's Escape y Upside Downstairs Overtheres."
+            ],
+            [
+              "Pesadilla",
+              "Repite Moneyback Guarantee."
+            ]
+          ]
+        },
+        {
+          "id": "battlebrawl-island",
+          "nombre": "BattleBrawl Island",
+          "objetivo": "brawl-to-the-wall",
+          "apuntes": [
+            [
+              "Pesadilla",
+              "Repite Cast a Deadly Spellslamzer. Son solo peleas a pie."
+            ]
+          ]
+        },
+        {
+          "id": "the-spell-punk-library",
+          "nombre": "The Spell Punk Library",
+          "objetivo": "knowledge-is-power",
+          "apuntes": [
+            [
+              "Estrella de coche",
+              "En el último libro, The Core of Light: no dejes de disparar mientras conduces y esquiva el rayo."
+            ],
+            [
+              "Mar y aire",
+              "Los libros 4 y 2."
+            ],
+            [
+              "Pesadilla",
+              "Repite el nivel, que es de un solo capítulo."
+            ]
+          ]
+        },
+        {
+          "id": "gadfly-glades",
+          "nombre": "Gadfly Glades",
+          "objetivo": "yard-work",
+          "apuntes": [
+            [
+              "Estrella de coche",
+              "En Waterdrop Way, aguanta dos oleadas de enemigos grandes. Llévalos bajo el pie gigante para que los pise."
+            ],
+            [
+              "Mar y aire",
+              "Fungi Funhouse y Waterdrop Way."
+            ],
+            [
+              "Pesadilla",
+              "Repite Waterdrop Way."
+            ]
+          ]
+        },
+        {
+          "id": "capn-clucks-chicken-hq",
+          "nombre": "Cap'n Cluck's Chicken HQ",
+          "objetivo": "chicken-bites",
+          "apuntes": [
+            [
+              "Estrella de coche",
+              "En Running Afowl, empuja un pollo a cada una de las tres tuberías marcadas. Ve despacio para que no se te escape."
+            ],
+            [
+              "Mar y aire",
+              "Running Afowl y Cuckoo's Nest."
+            ],
+            [
+              "Pesadilla",
+              "Repite Big Boss Cluck."
+            ]
+          ]
+        },
+        {
+          "id": "monstrous-isles",
+          "nombre": "Monstrous Isles",
+          "objetivo": "vacation-getaway",
+          "apuntes": [
+            [
+              "Estrella de coche",
+              "En Titanopolis, rompe las tres barreras, empezando por la de la derecha."
+            ],
+            [
+              "Mar y aire",
+              "Exclusive Shores y Basalt Basin."
+            ],
+            [
+              "Pesadilla",
+              "Repite Titanopolis."
+            ]
+          ]
+        },
+        {
+          "id": "ridepocalypse-demo-derby",
+          "nombre": "Ridepocalypse Demo Derby",
+          "objetivo": "demolition-derby",
+          "apuntes": [
+            [
+              "Estrella de coche",
+              "En Win, Lose or Glumshanks, te la dan al ganar la última pelea."
+            ],
+            [
+              "Pesadilla",
+              "Repite Win, Lose or Glumshanks."
+            ]
+          ]
+        },
+        {
+          "id": "vault-of-the-ancients",
+          "nombre": "Vault of the Ancients",
+          "objetivo": "power-of-attraction",
+          "apuntes": [
+            [
+              "Estrella de coche",
+              "En Whispering Wilds, lleva las cuatro piezas a las estatuas con el imán. También atrae las minas: apágalo o dispárales."
+            ],
+            [
+              "Mar y aire",
+              "Slumbering Spires y Riftward Road."
+            ],
+            [
+              "Pesadilla",
+              "Repite Aerial Ambush."
+            ]
+          ]
+        },
+        {
+          "id": "the-bandit-train",
+          "nombre": "The Bandit Train",
+          "objetivo": "raiding-the-raiders",
+          "apuntes": [
+            [
+              "Pesadilla",
+              "Repite Highway Robbery."
+            ]
+          ]
+        },
+        {
+          "id": "the-sky-eater",
+          "nombre": "The Sky Eater",
+          "objetivo": "light-giver",
+          "apuntes": [
+            [
+              "Estrella de coche",
+              "En Grinding Gears, haz que la mano gigante golpee los botones. En la sala de tres puertas, sal por la del medio."
+            ],
+            [
+              "Mar y aire",
+              "Darkest Goo y The Sky Eater."
+            ],
+            [
+              "Pesadilla",
+              "Empieza en Crush of Kaos y sigue hasta el final: aquí no vale solo el último."
+            ]
+          ]
+        }
+      ],
+      "fuentes": [
+        {
+          "nombre": "PSTHC",
+          "url": "https://www.psthc.fr/unjeu/skylanders-superchargers-ps3/guide-trophees.htm"
+        },
+        {
+          "nombre": "DarkSpyro",
+          "url": "https://www.darkspyro.net/superchargers/walkthrough/"
+        },
+        {
+          "nombre": "Prima Games",
+          "url": "https://primagames.com/eguides/skylanders-superchargers-eguide"
+        }
+      ]
+    },
     "objetivos": [
       {
         "id": "supercharged",
