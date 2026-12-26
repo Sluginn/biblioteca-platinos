@@ -5244,7 +5244,7 @@
             {
               "id": "BushidoAndChill",
               "nombre": "Bushido y mantita",
-              "nota": "Al final de «Chippin' In», en los campos petrolíferos, sé amable con Johnny. Luego, acaba «Mi novio es un zombi»."
+              "nota": "Al final de «Chippin' In», dile a Johnny que te salvó la vida, dale otra oportunidad y acepta llamar a Rogue. Si no empieza «Mi novio es un zombi», carga y repite la charla."
             },
             {
               "id": "BornToBeWild",
@@ -5281,7 +5281,7 @@
             {
               "id": "johnny:coche",
               "nombre": "Coche",
-              "nota": "También en «Chippin' In»: consigue la llave de Grayson y abre el contenedor. No todas las guías lo piden, pero cógelo."
+              "nota": "Se pierde. En «Chippin' In», deja vivo a Grayson: te da la llave del contenedor. No todas las guías lo piden, pero cógelo."
             },
             {
               "id": "johnny:camiseta",
@@ -5293,7 +5293,7 @@
         {
           "id": "finales",
           "nombre": "Los cuatro finales",
-          "texto": "Guarda en la azotea, antes de decidir a quién pides ayuda. Tras los créditos vuelves a antes de Embers y puedes elegir otro.",
+          "texto": "Guarda en el balcón, antes de hablar con Misty y decidir a quién pides ayuda. Tras los créditos vuelves a antes de Embers y puedes elegir otro.",
           "casillas": [
             {
               "id": "TheStar",
@@ -5303,7 +5303,7 @@
             {
               "id": "Temperance",
               "nombre": "Templanza",
-              "nota": "Igual que «La Estrella», pero en la última decisión cruza el puente."
+              "nota": "Igual que «La Estrella», pero en la última decisión cruza el puente. Si guardas tras el último jefe, no repites la misión."
             },
             {
               "id": "TheSun",
@@ -5579,6 +5579,10 @@
         {
           "nombre": "Solo Jugadores",
           "url": "https://www.solojugadores.com/cyberpunk-2077-finales/"
+        },
+        {
+          "nombre": "PowerPyx",
+          "url": "https://www.powerpyx.com/cyberpunk-2077-endings-guide-all-endings/"
         },
         {
           "nombre": "Gamer Guides",
