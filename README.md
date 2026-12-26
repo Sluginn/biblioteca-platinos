@@ -100,9 +100,10 @@ El último juego que has abierto sale el primero. Los demás, de más a menos ge
 
 ## Ruta al 100 %
 
-Un juego puede llevar en `ruta` una guía por pasos, con casillas para no repetir niveles. De momento la tienen los cinco juegos de Skylanders, Red Dead Redemption 2, Dying Light y Cyberpunk 2077.
+Un juego puede llevar en `ruta` una guía por pasos, con casillas para no repetir niveles. La tienen los once juegos.
 
-- `capitulos`: los niveles, con lo que hay que hacer en cada uno (`apuntes`, pares de título y texto) y, si hace falta, el tiempo de las 3 estrellas en contrarreloj (`tiempo`).
+- `capitulos`: los niveles, con lo que hay que hacer en cada uno (`apuntes`, pares de título y texto) y, si hace falta, el tiempo de las 3 estrellas en contrarreloj (`tiempo`). Un juego sin orden fijo, como Outer Wilds, no los lleva: solo salen sus listas.
+- `tramo`: cómo se llaman esos niveles si no son capítulos. Con `"misión"`, la web titula «Misión a misión».
 - `pasos`: con `"porCapitulo": true`, el paso tiene una casilla por capítulo y sale como columna de la tabla. Si es una lista, como `["2", "3"]`, solo la tienen esos capítulos. Los demás pasos llevan su lista de `casillas`.
 - En los juegos de Steam, una casilla con el `id` de un logro se marca sola al conseguirlo.
 - `figuras`, las que hacen falta en los Skylanders; `nota`, una aclaración sobre los nombres; y `sinNumeros`, para que la tabla no numere los capítulos.

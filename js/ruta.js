@@ -14,10 +14,10 @@ function pintarRuta(juego) {
   $("ruta-resumen").textContent = ruta.resumen;
   poner("figuras", (ruta.figuras ?? []).map((figura) => `
     <li>${miniatura(figura.imagen)}<span><strong>${escapar(figura.nombre)}</strong>${escapar(figura.para)}</span></li>`).join(""));
-  poner("vueltas", vueltas.map((paso) => `
-    <li${paso === actual ? ` aria-current="step"` : ""}><h4>${escapar(paso.nombre)}</h4>${cuentaDe(paso)}<p>${escapar(paso.texto)}</p></li>`).join(""));
-  poner("capitulos", tablaDeCapitulos(juego, vueltas, actual));
-  $("capitulos").style.setProperty("--columnas", vueltas.length);
+  // Outer Wilds se juega en cualquier orden: no tiene tramos, solo listas.
+  $("tramos").hidden = !ruta.capitulos;
+  if (ruta.capitulos) pintarTramos(juego, vueltas, actual);
+  $("titulo-extras").textContent = ruta.capitulos ? `Entre ${tramoDe(juego)} y ${tramoDe(juego)}` : "En el orden que quieras";
   poner("extras", extras.map((paso) => `
     <section>
       <h4>${escapar(paso.nombre)}</h4>${cuentaDe(paso)}<p>${escapar(paso.texto)}</p>
@@ -27,6 +27,18 @@ function pintarRuta(juego) {
     </section>`).join(""));
   poner("ruta-fuentes", `Ruta hecha con las guías de ${ruta.fuentes.map((fuente) =>
     `<a href="${enlace(fuente.url)}">${escapar(fuente.nombre)}</a>`).join("; ")}. ${escapar(ruta.nota)} Lo que marques aquí se marca solo en los objetivos.`);
+}
+
+// Los juegos sin capítulos dicen en "tramo" cómo se llaman los suyos: misión, etapa...
+const tramoDe = (juego) => juego.ruta.tramo ?? "capítulo";
+const mayuscula = (texto) => texto[0].toUpperCase() + texto.slice(1);
+
+function pintarTramos(juego, vueltas, actual) {
+  $("titulo-tramos").textContent = `${mayuscula(tramoDe(juego))} a ${tramoDe(juego)}`;
+  poner("vueltas", vueltas.map((paso) => `
+    <li${paso === actual ? ` aria-current="step"` : ""}><h4>${escapar(paso.nombre)}</h4>${cuentaDe(paso)}<p>${escapar(paso.texto)}</p></li>`).join(""));
+  poner("capitulos", tablaDeCapitulos(juego, vueltas, actual));
+  $("capitulos").style.setProperty("--columnas", vueltas.length);
 }
 
 const miniatura = (imagen) => `<img src="img/personajes/mini/${escapar(imagen)}.webp" alt="" width="56" height="56" loading="lazy">`;
@@ -75,6 +87,6 @@ function tablaDeCapitulos(juego, vueltas, actual) {
       </tr>`;
   }).join("");
   return `
-    <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Capítulo</th><th role="columnheader" scope="col" class="apuntes">Qué hacer</th>${columnas}</tr></thead>
+    <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">${mayuscula(escapar(tramoDe(juego)))}</th><th role="columnheader" scope="col" class="apuntes">Qué hacer</th>${columnas}</tr></thead>
     <tbody role="rowgroup">${filas}</tbody>`;
 }

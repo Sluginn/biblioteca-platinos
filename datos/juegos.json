@@ -4669,6 +4669,128 @@
       "url": "https://steamcommunity.com/stats/753640/achievements"
     },
     "avisos": [],
+    "ruta": {
+      "resumen": "Nada se pierde: puedes repetir cada bucle las veces que quieras y el registro de la nave se guarda. En este juego descubrir es lo divertido, así que esta ruta no destripa nada: los logros que cuentan algo están al final, sin explicar cómo se hacen.",
+      "pasos": [
+        {
+          "id": "bucle",
+          "nombre": "En cualquier bucle",
+          "texto": "Rápidos y sin salir apenas de tu planeta.",
+          "casillas": [
+            {
+              "id": "GONE_IN_60_SECONDS",
+              "nombre": "60 segundos",
+              "nota": "Nada más despertar."
+            },
+            {
+              "id": "CARCINOGENS",
+              "nombre": "Mmm, cancerígenos...",
+              "nota": "En cualquier hoguera. No hace falta que sean seguidos."
+            },
+            {
+              "id": "CUTTING_IT_CLOSE",
+              "nombre": "Propulsión improvisada",
+              "nota": "Fuera de la nave, gasta el propulsor y sigue acelerando."
+            },
+            {
+              "id": "WHATS_THIS_BUTTON",
+              "nombre": "Oye, ¿para qué sirve este botón?",
+              "nota": "En la cabina, levanta la tapa de la derecha. Déjalo para el final de un bucle: te quedas sin nave."
+            },
+            {
+              "id": "HEARTH_TO_MOON",
+              "nombre": "De la Lumbre a la Luna",
+              "nota": "Con el cohete de juguete de tu pueblo. Sube en vertical hacia el 1:18 del bucle y ten paciencia."
+            },
+            {
+              "id": "MICAS_WRATH",
+              "nombre": "La furia de Mica",
+              "nota": "El mismo cohete, estrellado contra el Sol."
+            }
+          ]
+        },
+        {
+          "id": "nave",
+          "nombre": "Con la nave",
+          "texto": "Mejor cuando ya vueles con soltura.",
+          "casillas": [
+            {
+              "id": "HARMONIC_CONVERGENCE",
+              "nombre": "Convergencia armónica",
+              "nota": "Aléjate y apunta con el señaloscopio hasta oírlos a todos."
+            },
+            {
+              "id": "RIGIDBODY",
+              "nombre": "Cuerpo rígido",
+              "nota": "Ponte en el camino del satélite que da vueltas a tu planeta y deja que choque contigo."
+            },
+            {
+              "id": "PCHOOOOOOO",
+              "nombre": "¡Fiuuuuuuuu!",
+              "nota": "Cuando encuentres un cañón que funcione, aparca la nave dentro y actívalo."
+            },
+            {
+              "id": "DIEHARD",
+              "nombre": "Duro de matar",
+              "nota": "Hazte daño y cúrate unas quince veces, y llega con vida al final del bucle."
+            },
+            {
+              "id": "YOU_TRIED",
+              "nombre": "Buen intento.",
+              "nota": "Al empezar el bucle, aléjate en línea recta. Acelera unos tres minutos y espera hasta el final."
+            }
+          ]
+        },
+        {
+          "id": "terminado",
+          "nombre": "Cuando lo hayas terminado",
+          "texto": "No busques cómo se hacen hasta acabar el juego: las guías lo destripan todo.",
+          "casillas": [
+            {
+              "id": "STUDIOUS",
+              "nombre": "Arqueología",
+              "nota": "Casi todo sale jugando. El propio registro avisa de los sitios donde te queda algo por ver."
+            },
+            {
+              "id": "MUSEUM",
+              "nombre": "¡Eso debería estar en un museo!",
+              "nota": "Hace falta un objeto que se encuentra explorando."
+            },
+            {
+              "id": "DEEP_IMPACT",
+              "nombre": "El ojo del abismo",
+              "nota": "Es cuestión de velocidad."
+            },
+            {
+              "id": "TERRIBLE_FATE",
+              "nombre": "Te encontraste con un destino terrible.",
+              "nota": "Hay dos formas de conseguirlo. Con una basta."
+            },
+            {
+              "id": "ALPHA_PILOT",
+              "nombre": "Piloto estrella",
+              "nota": "Pura puntería al volar. Cuenta con unos cuantos intentos."
+            },
+            {
+              "id": "BEGINNERS_LUCK",
+              "nombre": "Suerte de principiante",
+              "nota": "El último de todos: ya sabes el camino, ahora hazlo en un solo bucle. Empieza en un perfil nuevo para no perder tu registro."
+            }
+          ]
+        }
+      ],
+      "nota": "Ojo: las dos cuentan el juego entero, así que ábrelas solo cuando lo hayas terminado. Echoes of the Eye no cuenta para el 100 %.",
+      "fuentes": [
+        {
+          "nombre": "Mejoress",
+          "url": "https://www.mejoress.com/es/logros-outer-wilds/"
+        },
+        {
+          "nombre": "Outer Wilds Wiki",
+          "url": "https://outerwilds.fandom.com/wiki/Achievements"
+        }
+      ]
+    },
     "objetivos": [
       {
         "id": "TERRIBLE_FATE",
@@ -4895,6 +5017,376 @@
       "url": "https://steamcommunity.com/stats/1145360/achievements"
     },
     "avisos": [],
+    "ruta": {
+      "resumen": "Aquí no se pierde nada: todo se puede hacer en la misma partida, también después de la historia, y el Modo Dios no quita logros. Lo más lento son los recuerdos y las amistades, así que empieza a repartir néctar desde ya.",
+      "tramo": "etapa",
+      "pasos": [
+        {
+          "id": "historia",
+          "nombre": "Historia",
+          "corto": "Historia",
+          "porCapitulo": true,
+          "trofeos": true,
+          "apuntes": true,
+          "texto": "Avanza sola, huida a huida. Perder también cuenta: cada vez que vuelves, los personajes tienen algo nuevo que decir."
+        },
+        {
+          "id": "morada",
+          "nombre": "Al volver a la Morada",
+          "texto": "Da una vuelta por la casa después de cada huida y habla con todo el que tenga algo que decir.",
+          "casillas": [
+            {
+              "id": "AchCerberusPets",
+              "nombre": "Cachorro tricéfalo",
+              "nota": "Una caricia cada vez que vuelvas."
+            },
+            {
+              "id": "AchSkellyKills",
+              "nombre": "Aniquilador de Huesos",
+              "nota": "En el patio, mientras pruebas armas."
+            },
+            {
+              "id": "AchMeetChthonicGods",
+              "nombre": "Compañeros ctónicos",
+              "nota": "Son nueve y los vas conociendo al jugar."
+            },
+            {
+              "id": "AchManyBrokerTrades",
+              "nombre": "Comerciante a tiempo completo",
+              "nota": "Cambia algo en cada visita y saldrá sin darte cuenta."
+            },
+            {
+              "id": "AchAccessAdminChamber",
+              "nombre": "Vuelta al trabajo",
+              "nota": "Encarga «Privilegio Administrativo» al Contratista: 2 diamantes."
+            },
+            {
+              "id": "AchOrpheusSingsAgain",
+              "nombre": "Música para mis oídos",
+              "nota": "Líbralo de su castigo con el Contratista, dale un néctar y ve hablando con él."
+            },
+            {
+              "id": "AchMirrorAllUnlocked",
+              "nombre": "Espejo de Nicte",
+              "nota": "Un punto en cada talento, los rojos y los verdes. Pide unas 65 llaves."
+            },
+            {
+              "id": "AchManyQuests",
+              "nombre": "Tenía que pasar",
+              "nota": "Repasa la lista de profecías de vez en cuando y elige una."
+            },
+            {
+              "id": "AchManyCosmetics",
+              "nombre": "Reforma del hogar",
+              "nota": "Primero los encargos útiles. Los adornos baratos, al final."
+            }
+          ]
+        },
+        {
+          "id": "recuerdos",
+          "nombre": "Recuerdos y amistades",
+          "texto": "Un néctar a cada personaje en cuanto lo conozcas: te da su recuerdo.",
+          "casillas": [
+            {
+              "id": "AchFoundKeepsakes",
+              "nombre": "Un poco de todos",
+              "nota": "Son 25. El último llega tras diez huidas con éxito."
+            },
+            {
+              "id": "AchLeveledKeepsakes",
+              "nombre": "Amigos para siempre",
+              "nota": "El más largo: 75 salas con cada recuerdo. Cámbialo al empezar cada región, y no repitas uno que ya tengas al máximo."
+            },
+            {
+              "id": "AchForgedBond",
+              "nombre": "Fraternidad",
+              "nota": "Caronte es de los más fáciles."
+            },
+            {
+              "id": "AchFoundSummon",
+              "nombre": "Coleccionable insólito",
+              "nota": "Te lo da un amigo a cambio de ambrosía, cuando ya os lleváis bien."
+            },
+            {
+              "id": "AchFoundAllSummons",
+              "nombre": "Colección completa",
+              "nota": "Son seis: Megera, Tánatos, Sísifo, Dusa, Aquiles y Huesos."
+            }
+          ]
+        },
+        {
+          "id": "olimpo",
+          "nombre": "Los dioses del Olimpo",
+          "texto": "Ve cambiando de dios en cada huida, no te quedes siempre con los mismos.",
+          "casillas": [
+            {
+              "id": "AchGreaterCall",
+              "nombre": "Amigos en las altas esferas",
+              "nota": "Llena la barra entera antes de usarlo."
+            },
+            {
+              "id": "AchPickedManyBoons",
+              "nombre": "Bendecido por los Dioses",
+              "nota": "Cien distintas: elige la que no tengas aunque sea peor."
+            },
+            {
+              "id": "AchOlympiansCodex",
+              "nombre": "Docto",
+              "nota": "Acepta bendiciones de los nueve hasta completar su página."
+            },
+            {
+              "id": "AchGreaterCallSpurned",
+              "nombre": "Mala decisión",
+              "nota": "En un Juicio, con el Llamamiento de un dios ya lleno, elige la bendición del otro y úsalo contra el primero."
+            },
+            {
+              "id": "AchPurgedLegendBoon",
+              "nombre": "Gracias por nada",
+              "nota": "Véndela en un pozo de purga. Hazlo en una huida que ya des por perdida."
+            }
+          ]
+        },
+        {
+          "id": "huida",
+          "nombre": "En una sola huida",
+          "texto": "Elige uno antes de salir y juega para conseguirlo.",
+          "casillas": [
+            {
+              "id": "AchCrushedThanatos",
+              "nombre": "Mercader de la muerte",
+              "nota": "Aparece por sorpresa a competir contigo. Sácale 15 muertes; es más fácil en las primeras regiones."
+            },
+            {
+              "id": "AchWellShopItems",
+              "nombre": "Bien abastecido",
+              "nota": "Guarda monedas y compra lo más barato en cada pozo."
+            },
+            {
+              "id": "AchFishFromEachBiome",
+              "nombre": "Moradores del río",
+              "nota": "Compra antes la caña al Contratista. Los cinco no tienen que ser en la misma huida."
+            },
+            {
+              "id": "AchBeatCharon",
+              "nombre": "A Caronte lo que es de Caronte",
+              "nota": "En su tienda, si ves una bolsa de monedas en el suelo, cógela y véncelo."
+            },
+            {
+              "id": "AchBuffedPlume",
+              "nombre": "Velocidad de Hermes",
+              "nota": "Recuerdo de Hermes, al máximo y desde la primera sala. Sube al limpiar salas deprisa."
+            },
+            {
+              "id": "AchBuffedButterfly",
+              "nombre": "Espina de Tánatos",
+              "nota": "Recuerdo de Tánatos, al máximo y desde la primera sala. Sube con cada sala sin recibir daño: hacen falta unas 15."
+            },
+            {
+              "id": "AchMirrorUpgradeClears",
+              "nombre": "Reflejos oscuros",
+              "nota": "Dos huidas con éxito: una con todos los talentos rojos y otra con todos los verdes."
+            }
+          ]
+        },
+        {
+          "id": "armas",
+          "nombre": "Armas y aspectos",
+          "texto": "Usa siempre el arma que brilla en el patio: da más oscuridad.",
+          "casillas": [
+            {
+              "id": "AchUnlockedAllWeapons",
+              "nombre": "Coleccionista de armas",
+              "nota": "Gasta aquí tus primeras llaves."
+            },
+            {
+              "id": "AchMaxedAnyAspect",
+              "nombre": "Lazos de sangre",
+              "nota": "El primer aspecto de cualquier arma: solo cuesta 5 de sangre de titán."
+            },
+            {
+              "id": "AchWeaponClears",
+              "nombre": "Maestro de armas",
+              "nota": "Una huida con éxito con cada una de las seis."
+            },
+            {
+              "id": "AchPickedManyHammers",
+              "nombre": "Herramientas del arquitecto",
+              "nota": "Cincuenta distintos. Sale al ir cambiando de arma."
+            },
+            {
+              "id": "ActUnlockedAllAspects",
+              "nombre": "Armas infernales",
+              "nota": "Cada arma esconde uno. Lo descubre una frase de alguien: Aquiles, la lanza; Nicte, la espada; Artemisa, el arco; Caos, el escudo; Zeus, el rifle; Asterio, los puños."
+            },
+            {
+              "id": "AchClearRun4thAspect",
+              "nombre": "Arma del destino",
+              "nota": "Con cualquiera de esos seis aspectos escondidos."
+            }
+          ]
+        },
+        {
+          "id": "calor",
+          "nombre": "Subiendo el calor",
+          "texto": "El Pacto de Castigo se abre al completar una huida. Sube poco a poco: cada nivel vuelve a dar premios.",
+          "casillas": [
+            {
+              "id": "AchClearElysiumEM",
+              "nombre": "Campeón del Elíseo",
+              "nota": "Medidas extremas a nivel 3 y llegar al final del Elíseo."
+            },
+            {
+              "id": "AchEliteAttributeKills",
+              "nombre": "Ventajas recortadas",
+              "nota": "Pon el Paquete de ventajas y mata a enemigos con cada una."
+            },
+            {
+              "id": "AchPactUpgradesClears",
+              "nombre": "Condiciones infrahumanas",
+              "nota": "Las 15 condiciones, repartidas en varias huidas. Pon unas pocas distintas cada vez."
+            },
+            {
+              "id": "AchClearHeatGate",
+              "nombre": "Sin cebolla, por favor",
+              "nota": "Encarga las Puertas del Érebo al Contratista. Piden calor 5 en el Tártaro, 10 en los Asfódelos y 15 en el Elíseo: la del Tártaro es la fácil."
+            },
+            {
+              "id": "AchBronzeSkellyTrophy",
+              "nombre": "La fruslería inútil",
+              "nota": "Una huida con calor 8. Después, habla con Huesos."
+            },
+            {
+              "id": "AchSilverSkellyTrophy",
+              "nombre": "Últimas lamentaciones de Huesos",
+              "nota": "Una huida con calor 16. Hay un tercer premio, pero no tiene logro."
+            }
+          ]
+        },
+        {
+          "id": "historias",
+          "nombre": "Las historias de los demás",
+          "texto": "Avanzan con regalos y con paciencia: solo sale una parte cada vez que vuelves. Guarda diamantes.",
+          "casillas": [
+            {
+              "id": "AchAresKills",
+              "nombre": "Sed de sangre del Dios de la Guerra",
+              "nota": "Hazte amigo de Ares y mata 10.000 enemigos. Sale con las horas."
+            },
+            {
+              "id": "AchSingersReunion",
+              "nombre": "El músico y la musa",
+              "nota": "Cinco néctares a Orfeo y otros cinco a la cantante de los Asfódelos. Después, un encargo de 3 diamantes."
+            },
+            {
+              "id": "AchSisyphusLiberation",
+              "nombre": "Fin del tormento",
+              "nota": "Seis néctares a Sísifo y entrar en la Cámara administrativa. Después, un encargo de 4 diamantes."
+            },
+            {
+              "id": "AchMyrmidonReunion",
+              "nombre": "Separados por la muerte",
+              "nota": "Seis néctares a Aquiles y otros seis a su compañero del Elíseo. Después, un encargo de 5 diamantes."
+            },
+            {
+              "id": "AchNyxChaosReunion",
+              "nombre": "Noche y oscuridad",
+              "nota": "Seis néctares a Nicte y otros seis a Caos. Después, «Restauración del Sello» en la Cámara administrativa."
+            }
+          ]
+        }
+      ],
+      "capitulos": [
+        {
+          "id": "tartaro",
+          "nombre": "Tártaro",
+          "trofeo": "AchClearTartarus",
+          "apuntes": [
+            [
+              "Primeras llaves",
+              "Para desbloquear las armas. Después, los talentos del espejo."
+            ]
+          ]
+        },
+        {
+          "id": "asfodelos",
+          "nombre": "Asfódelos",
+          "trofeo": "AchClearAsphodel",
+          "apuntes": [
+            [
+              "Néctar",
+              "El primero, para cada personaje nuevo: te da su recuerdo."
+            ]
+          ]
+        },
+        {
+          "id": "eliseo",
+          "nombre": "Elíseo",
+          "trofeo": "AchClearElysium",
+          "apuntes": [
+            [
+              "Si se resiste",
+              "Activa el Modo Dios en las opciones: cada derrota te hace más resistente y no quita logros."
+            ]
+          ]
+        },
+        {
+          "id": "huida",
+          "nombre": "Primera huida con éxito",
+          "trofeo": "AchClearAnyRun",
+          "apuntes": [
+            [
+              "Al terminar",
+              "Se abre el Pacto de Castigo, con el calor."
+            ]
+          ]
+        },
+        {
+          "id": "diez",
+          "nombre": "Final de la historia",
+          "trofeo": "AchReachedEnding",
+          "apuntes": [
+            [
+              "Cuánto falta",
+              "Diez huidas con éxito."
+            ],
+            [
+              "Aprovecha",
+              "Hazlas con armas distintas y subiendo algo de calor."
+            ]
+          ]
+        },
+        {
+          "id": "epilogo",
+          "nombre": "Epílogo",
+          "trofeo": "AchReachedEpilogue",
+          "apuntes": [
+            [
+              "Después de los créditos",
+              "Sigue huyendo y hablando con todos hasta que salgan dos profecías nuevas de la historia."
+            ],
+            [
+              "Regala",
+              "Néctar y ambrosía a los olímpicos: según las guías, hace falta un vínculo con seis de los nueve."
+            ]
+          ]
+        }
+      ],
+      "nota": "No está claro cuántas llaves cuestan todas las armas: unas dicen 24 y otras 26.",
+      "fuentes": [
+        {
+          "nombre": "PowerPyx",
+          "url": "https://www.powerpyx.com/hades-trophy-guide-roadmap"
+        },
+        {
+          "nombre": "LaPS4",
+          "url": "https://www.laps4.com/comunidad/threads/trofeos-hades.444880/post-6495622"
+        },
+        {
+          "nombre": "Gameranx",
+          "url": "https://gameranx.com/features/id/209933/article/hades-how-to-reach-the-epilogue-one-for-the-ages-achievement-guide/"
+        }
+      ]
+    },
     "objetivos": [
       {
         "id": "AchClearTartarus",
@@ -5593,7 +6085,8 @@
           "nombre": "Gamer Guides",
           "url": "https://www.gamerguides.com/cyberpunk-2077/steam-achievements/roadmap"
         }
-      ]
+      ],
+      "tramo": "misión"
     },
     "objetivos": [
       {
@@ -6913,6 +7406,487 @@
         "texto": "2 logros piden jugar en cooperativo. «¡Eso es trabajo en equipo!» necesita tres jugadores."
       }
     ],
+    "ruta": {
+      "resumen": "Solo una cosa se pierde del todo, y está al principio: el periódico del prólogo, que no se puede repetir. Después, da todas las instalaciones a la misma facción y no repartas los inhibidores a medias. Lo demás se puede hacer al acabar la historia o en la partida de otro jugador. Bloody Ties no cuenta para el 100 %.",
+      "tramo": "misión",
+      "sinNumeros": true,
+      "pasos": [
+        {
+          "id": "historia",
+          "nombre": "Historia",
+          "corto": "Historia",
+          "porCapitulo": [
+            "peregrino",
+            "fuerzas",
+            "salida",
+            "hermano",
+            "emboscada",
+            "torre",
+            "oscuridad",
+            "hogar",
+            "retransmision",
+            "veronika",
+            "x13",
+            "final"
+          ],
+          "trofeos": true,
+          "apuntes": true,
+          "texto": "Los logros de la historia salen solos. Aquí tienes lo que hay que coger o decidir en cada misión, porque el juego no deja guardar a mano."
+        },
+        {
+          "id": "solos",
+          "nombre": "Salen solos",
+          "texto": "Con la historia, sin buscarlos.",
+          "casillas": [
+            {
+              "id": "ACH_27",
+              "nombre": "El primero nunca se olvida...",
+              "nota": "En el prólogo."
+            },
+            {
+              "id": "ACH_37",
+              "nombre": "Buenas noches y buena suerte",
+              "nota": "La primera vez que aguantes hasta el amanecer."
+            },
+            {
+              "id": "ACH_7",
+              "nombre": "¡Vete de mi casa!",
+              "nota": "En «Un lugar al que llamar hogar»."
+            },
+            {
+              "id": "ACH_10",
+              "nombre": "Socio conocido",
+              "nota": "Después de «Retransmisión»."
+            },
+            {
+              "id": "ACH_11",
+              "nombre": "Tontea con la muerte",
+              "nota": "En «Veronika»."
+            },
+            {
+              "id": "ACH_39",
+              "nombre": "Cazador nocturno",
+              "nota": "Como tarde, en «X13»."
+            },
+            {
+              "id": "ACH_13",
+              "nombre": "La familia es lo primero",
+              "nota": "En «X13»."
+            }
+          ]
+        },
+        {
+          "id": "decisiones",
+          "nombre": "Lo que se decide pronto",
+          "texto": "Si te equivocas, toca otra vuelta a la historia.",
+          "casillas": [
+            {
+              "id": "ACH_32",
+              "nombre": "Lameculos",
+              "nota": "Las siete instalaciones para la misma facción. Vale cualquiera de las dos."
+            },
+            {
+              "id": "ACH_15",
+              "nombre": "Servicios municipales",
+              "nota": "Son siete. Las que no asigne la historia, cuando quieras."
+            },
+            {
+              "id": "ACH_48",
+              "nombre": "Sano como una manzana",
+              "nota": "Pide 78 inhibidores. Sube esta entera antes de tocar la otra, o al revés."
+            },
+            {
+              "id": "ACH_49",
+              "nombre": "Corazón de hierro",
+              "nota": "Otros 78. En una partida solo hay 126, así que la segunda se termina en Nueva partida +."
+            }
+          ]
+        },
+        {
+          "id": "mapa",
+          "nombre": "El mapa",
+          "texto": "Nada de esto se pierde. Abre metros y molinos en cuanto llegues a una zona: ahorran viajes.",
+          "casillas": [
+            {
+              "id": "ACH_16",
+              "nombre": "Entrada del túnel",
+              "nota": "Cualquiera de las nueve."
+            },
+            {
+              "id": "ACH_19",
+              "nombre": "¡Billetes, por favor!",
+              "nota": "En cuanto tengas dos estaciones."
+            },
+            {
+              "id": "ACH_17",
+              "nombre": "Mapa del metro",
+              "nota": "Son 9."
+            },
+            {
+              "id": "ACH_20",
+              "nombre": "Don Quijote",
+              "nota": "Son 17. Algunos piden mucha resistencia."
+            },
+            {
+              "id": "ACH_26",
+              "nombre": "Martillo de la ley",
+              "nota": "Son 4."
+            },
+            {
+              "id": "ACH_23",
+              "nombre": "No ha sido tan difícil, ¿a que no?",
+              "nota": "La más cercana al Bazar, de noche."
+            },
+            {
+              "id": "ACH_24",
+              "nombre": "Apariciones",
+              "nota": "Son 12 y solo salen de noche."
+            },
+            {
+              "id": "ACH_21",
+              "nombre": "¿No sabes leer las señales?",
+              "nota": "Son 24, en 6 edificios. Entra de noche, que hay menos infectados."
+            },
+            {
+              "id": "ACH_22",
+              "nombre": "¿Has visto algo interesante?",
+              "nota": "Son 26, casi todas en azoteas altas."
+            },
+            {
+              "id": "ACH_53",
+              "nombre": "Un verdadero corredor nocturno",
+              "nota": "Son 10 y vale con el bronce."
+            }
+          ]
+        },
+        {
+          "id": "colecciones",
+          "nombre": "Colecciones y gente",
+          "texto": "Marca en un mapa lo que cojas: el juego no enseña dónde está lo que falta.",
+          "casillas": [
+            {
+              "id": "ACH_55",
+              "nombre": "Coleccionista",
+              "nota": "Son 117 recuerdos. Los que se te pasen, salvo el periódico, se cogen en la partida de otro. El mapa de Avery casi nunca sale en la propia."
+            },
+            {
+              "id": "ACH_56",
+              "nombre": "Audiófilo",
+              "nota": "Son 63 cintas. Las que se te pasen, en la partida de otro."
+            },
+            {
+              "id": "ACH_57",
+              "nombre": "Aficionado al arte callejero",
+              "nota": "Son 70 y siguen ahí al acabar."
+            },
+            {
+              "id": "ACH_34",
+              "nombre": "Un hombre con una misión",
+              "nota": "Empieza en la secundaria «Casamentero», a mitad de la historia. Son tres citas y tardan en salir: si no hay nadie, duerme un día. La última pide «Un valor sentimental»."
+            },
+            {
+              "id": "ACH_29",
+              "nombre": "Un amigo en apuros...",
+              "nota": "Para cada vez que veas a alguien en apuros por la calle."
+            }
+          ]
+        },
+        {
+          "id": "combate",
+          "nombre": "Combate",
+          "texto": "Saldrán con el tiempo. Estos trucos los adelantan.",
+          "casillas": [
+            {
+              "id": "ACH_38",
+              "nombre": "¡Intocable!",
+              "nota": "En las primeras zonas, con un arma mucho mejor que ellos."
+            },
+            {
+              "id": "ACH_50",
+              "nombre": "¡Vas al suelo!",
+              "nota": "Por la espalda y sin que te vean. Valen personas e infectados."
+            },
+            {
+              "id": "ACH_51",
+              "nombre": "No mires arriba",
+              "nota": "Con la habilidad de caer sobre ellos, que pide 180 de salud. También desde el parapente, cerca del suelo."
+            },
+            {
+              "id": "ACH_52",
+              "nombre": "Punta de lanza",
+              "nota": "Hay lanzas en los campamentos de bandidos. Úsalas con infectados: caen antes."
+            },
+            {
+              "id": "ACH_42",
+              "nombre": "Dolor de cabeza terminal",
+              "nota": "No hace falta matar: cuenta cada acierto."
+            },
+            {
+              "id": "ACH_40",
+              "nombre": "Muerte de lejos",
+              "nota": "El que escupe desde lejos. Con arco."
+            },
+            {
+              "id": "ACH_46",
+              "nombre": "Reflejos de puma",
+              "nota": "Diez seguidos sin fallar. Deja un solo enemigo y espera al último momento."
+            }
+          ]
+        },
+        {
+          "id": "sueltos",
+          "nombre": "Curiosos",
+          "texto": "Cada uno con su truco.",
+          "casillas": [
+            {
+              "id": "ACH_28",
+              "nombre": "Ah, ¡así es como funciona!",
+              "nota": "Pon un modificador a cualquier arma."
+            },
+            {
+              "id": "ACH_47",
+              "nombre": "Modificador",
+              "nota": "Vale el mismo amuleto cincuenta veces: ponlo y quítalo, no se gasta."
+            },
+            {
+              "id": "ACH_54",
+              "nombre": "¡¡Bing Bang Boom!!",
+              "nota": "En un callejón estrecho: corre por una pared, salta a la otra y sal con una patada al enemigo de abajo. Pide tres habilidades."
+            },
+            {
+              "id": "ACH_41",
+              "nombre": "Salón de bronceado",
+              "nota": "La linterna llega a mitad de la historia. Alúmbralo y remátalo de un golpe mientras."
+            },
+            {
+              "id": "ACH_43",
+              "nombre": "¡Lentorro!",
+              "nota": "De noche: sube la persecución a nivel 4 y métete en un refugio."
+            },
+            {
+              "id": "ACH_36",
+              "nombre": "Tras la Caída",
+              "nota": "Se suma solo, caída a caída."
+            }
+          ]
+        },
+        {
+          "id": "largos",
+          "nombre": "Los largos",
+          "texto": "Déjalos para el final: la mitad llegará sola.",
+          "casillas": [
+            {
+              "id": "ACH_30",
+              "nombre": "Maestro del parkour",
+              "nota": "Nivel 25. De noche se gana más experiencia."
+            },
+            {
+              "id": "ACH_31",
+              "nombre": "Maestro de combate",
+              "nota": "Nivel 25. De noche también."
+            },
+            {
+              "id": "ACH_35",
+              "nombre": "Ultramaratón",
+              "nota": "Unas 45 horas corriendo y sin contador que lo enseñe. Mira cuánto llevas al acabar todo lo demás."
+            },
+            {
+              "id": "ACH_33",
+              "nombre": "Quién quiere ser...",
+              "nota": "Vende todo lo que encuentres. Varios jugadores dicen que recomprar lo vendido y volver a venderlo también suma, sin perder dinero."
+            }
+          ]
+        },
+        {
+          "id": "cooperativo",
+          "nombre": "Con más gente",
+          "texto": "Puedes buscar partidas de otros desde el menú.",
+          "casillas": [
+            {
+              "id": "ACH_44",
+              "nombre": "Ser sociable",
+              "nota": "Basta con entrar en una."
+            },
+            {
+              "id": "ACH_45",
+              "nombre": "¡Eso es trabajo en equipo!",
+              "nota": "Tenéis que ser tres o más. Pide ayuda en el foro de Steam si no encuentras."
+            }
+          ]
+        }
+      ],
+      "capitulos": [
+        {
+          "id": "peregrino",
+          "nombre": "El camino del peregrino",
+          "trofeo": "ACH_1",
+          "apuntes": [
+            [
+              "Se pierde para siempre",
+              "El artículo de periódico. Está en el primer edificio: pasa el garaje y el pasillo, y gira a la izquierda hacia la cocina. En la mesa."
+            ],
+            [
+              "De paso",
+              "El libro del altar de la iglesia, al bajar por la tirolina. Si se te pasa, vuelve a salir en Villedor."
+            ],
+            [
+              "Si te falta",
+              "Sin el periódico no hay «Coleccionista», y habría que empezar otra partida."
+            ]
+          ]
+        },
+        {
+          "id": "fuerzas",
+          "nombre": "Recobrando fuerzas",
+          "trofeo": "ACH_2",
+          "apuntes": [
+            [
+              "Inhibidores",
+              "Elige salud o resistencia y súbela entera. Lo que sobre, a la otra."
+            ]
+          ]
+        },
+        {
+          "id": "salida",
+          "nombre": "La única salida",
+          "trofeo": "ACH_3",
+          "apuntes": [
+            [
+              "Al terminar",
+              "Ve a Quarry End y habla con el mensajero de los Carriers. Así empieza una cadena de secundarias con un recuerdo y una cinta, que se cierra en «En la oscuridad»."
+            ]
+          ]
+        },
+        {
+          "id": "hermano",
+          "nombre": "Un hermano desobediente",
+          "trofeo": "ACH_18",
+          "apuntes": [
+            [
+              "Se pierde",
+              "La secundaria «Mueves ficha», que te da Dodger en la barra del Bazar. Coge los tres informes de Pike de los contenedores militares."
+            ]
+          ]
+        },
+        {
+          "id": "emboscada",
+          "nombre": "La emboscada",
+          "trofeo": "ACH_25",
+          "apuntes": [
+            [
+              "Aprovecha",
+              "Limpia las secundarias del mapa antes de seguir: en la próxima misión eliges facción y se cancelan algunas."
+            ]
+          ]
+        },
+        {
+          "id": "torre",
+          "nombre": "Torre del agua",
+          "trofeo": "ACH_4",
+          "apuntes": [
+            [
+              "Decide",
+              "A quién le das la torre. A partir de aquí, todas las instalaciones a los mismos."
+            ]
+          ]
+        },
+        {
+          "id": "oscuridad",
+          "nombre": "En la oscuridad",
+          "trofeo": "ACH_5",
+          "apuntes": [
+            [
+              "Antes de empezar",
+              "Termina «Mueves ficha» y habla con el mensajero de Quarry End: las dos cosas se cierran aquí."
+            ]
+          ]
+        },
+        {
+          "id": "hogar",
+          "nombre": "Un lugar al que llamar hogar",
+          "trofeo": "ACH_6",
+          "apuntes": [
+            [
+              "Decide",
+              "La subestación eléctrica, a la misma facción."
+            ]
+          ]
+        },
+        {
+          "id": "retransmision",
+          "nombre": "Retransmisión",
+          "trofeo": "ACH_9",
+          "apuntes": [
+            [
+              "Se pierde",
+              "La chapa de Chris. La lleva un pacificador infectado, en el sótano, cuando vas a devolver la luz. Registra el cuerpo."
+            ]
+          ]
+        },
+        {
+          "id": "veronika",
+          "nombre": "Veronika",
+          "trofeo": "ACH_8",
+          "apuntes": [
+            [
+              "Tranquilo",
+              "Aquí no se pierde nada para los logros."
+            ]
+          ]
+        },
+        {
+          "id": "ahora",
+          "nombre": "Ahora o nunca",
+          "apuntes": [
+            [
+              "Se pierden",
+              "Tres cintas en el despacho de Waltz: una en la mesa de la derecha, otra junto a la cama y otra en la esquina del escritorio."
+            ]
+          ]
+        },
+        {
+          "id": "x13",
+          "nombre": "X13",
+          "trofeo": "ACH_12",
+          "apuntes": [
+            [
+              "Antes de empezar",
+              "Haz las secundarias que te queden y coge la cinta del refugio nocturno que hay junto a la torre de radio de North Loop: el edificio desaparece."
+            ]
+          ]
+        },
+        {
+          "id": "final",
+          "nombre": "El final",
+          "trofeo": "ACH_14",
+          "apuntes": [
+            [
+              "Da igual cuál",
+              "Valen todos. Después la ciudad sigue abierta para acabar lo que falte."
+            ]
+          ]
+        }
+      ],
+      "nota": "Los nombres de las misiones son los del español de España; los Carriers van en inglés porque las guías en español no los nombran. Este juego se marca a mano: el programa no puede leerlo.",
+      "fuentes": [
+        {
+          "nombre": "PowerPyx",
+          "url": "https://www.powerpyx.com/dying-light-2-trophy-guide-roadmap/"
+        },
+        {
+          "nombre": "PowerPyx, coleccionables",
+          "url": "https://www.powerpyx.com/dying-light-2-collectibles-guide-100-completion/"
+        },
+        {
+          "nombre": "Eliteguías",
+          "url": "https://www.eliteguias.com/guias/d/dl2/dying-light-2_misiones-secundarias.php"
+        },
+        {
+          "nombre": "Eliteguías, recuerdos",
+          "url": "https://www.eliteguias.com/guias/d/dl2/dying-light-2_recuerdos.php"
+        }
+      ]
+    },
     "objetivos": [
       {
         "id": "ACH_1",
