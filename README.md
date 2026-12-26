@@ -96,7 +96,7 @@ El último juego que has abierto sale el primero. Los demás, de más a menos ge
 
 ## Ruta al 100 %
 
-Un juego puede llevar en `ruta` una guía por pasos, con casillas para no repetir niveles. De momento la tienen los cinco juegos de Skylanders, Dying Light y Red Dead Redemption 2.
+Un juego puede llevar en `ruta` una guía por pasos, con casillas para no repetir niveles. De momento la tienen los cinco juegos de Skylanders, Red Dead Redemption 2, Dying Light y Cyberpunk 2077.
 
 - `capitulos`: los niveles, con lo que hay que hacer en cada uno (`apuntes`, pares de título y texto) y, si hace falta, el tiempo de las 3 estrellas en contrarreloj (`tiempo`).
 - `pasos`: con `"porCapitulo": true`, el paso tiene una casilla por capítulo y sale como columna de la tabla. Si es una lista, como `["2", "3"]`, solo la tienen esos capítulos. Los demás pasos llevan su lista de `casillas`.

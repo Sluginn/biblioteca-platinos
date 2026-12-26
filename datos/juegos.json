@@ -5209,6 +5209,383 @@
       "url": "https://steamcommunity.com/stats/1091500/achievements"
     },
     "avisos": [],
+    "ruta": {
+      "resumen": "Basta con una partida, y los cuatro finales salen sin empezar otra. Lo que se pierde son decisiones: «El Diablo», «Breathtaking» y las historias de los compañeros. Guarda a mano antes de cada misión principal. Phantom Liberty no cuenta para el 100 %.",
+      "pasos": [
+        {
+          "id": "historia",
+          "nombre": "Historia",
+          "corto": "Historia",
+          "porCapitulo": true,
+          "trofeos": true,
+          "apuntes": true,
+          "texto": "Los logros de la historia no se pierden. Aquí tienes qué hacer antes de cada misión clave."
+        },
+        {
+          "id": "companeros",
+          "nombre": "Los compañeros",
+          "texto": "Dan cinco logros y abren finales. Contesta siempre a sus llamadas y, si no llaman, deja pasar un día. Hazlos antes del final.",
+          "casillas": [
+            {
+              "id": "UnderPressure",
+              "nombre": "Judy contra Night City",
+              "nota": "Ayúdala siempre que te lo pida. En «Cruz de navajas», no aceptes el dinero de Maiko."
+            },
+            {
+              "id": "QueenOfTheHighway",
+              "nombre": "Dos en la carretera",
+              "nota": "Se abre con «Tengo un pasajero». En «El último vagón», no le cuentes su plan a Saúl."
+            },
+            {
+              "id": "FollowingTheRiver",
+              "nombre": "Proteger y servir",
+              "nota": "En «La caza», mira bien las tres neurodanzas antes de decir dónde buscar, y quédate cuando te inviten."
+            },
+            {
+              "id": "BushidoAndChill",
+              "nombre": "Bushido y mantita",
+              "nota": "Al final de «Chippin' In», en los campos petrolíferos, sé amable con Johnny. Luego, acaba «Mi novio es un zombi»."
+            },
+            {
+              "id": "BornToBeWild",
+              "nombre": "Quemando cromo",
+              "nota": "Se abre al acabar con Rogue. En «Enamorado de la moda juvenil», quédate a tomar el café; en «Escuela de calor», no lo dejes para otro día."
+            }
+          ]
+        },
+        {
+          "id": "objetos",
+          "nombre": "Las cosas de Johnny",
+          "texto": "Son para «Breathtaking». No vendas ni desmontes ninguna.",
+          "metas": {
+            "5": [
+              "NeverFadeAway"
+            ]
+          },
+          "casillas": [
+            {
+              "id": "johnny:pantalones",
+              "nombre": "Pantalones",
+              "nota": "Se pierden. Encargo «Psicofan», en El Glen, Heywood: cógelos de la maleta del dormitorio antes de terminarlo."
+            },
+            {
+              "id": "johnny:zapatos",
+              "nombre": "Zapatos",
+              "nota": "Encargo «Reliquia familiar», en Charter Hill, Westbrook. En la misma taquilla que el objetivo."
+            },
+            {
+              "id": "johnny:chippin",
+              "nombre": "Gafas, chaqueta y pistola",
+              "nota": "Te las dan en «Chippin' In»."
+            },
+            {
+              "id": "johnny:coche",
+              "nombre": "Coche",
+              "nota": "También en «Chippin' In»: consigue la llave de Grayson y abre el contenedor. No todas las guías lo piden, pero cógelo."
+            },
+            {
+              "id": "johnny:camiseta",
+              "nombre": "Camiseta",
+              "nota": "Sale sola con la historia."
+            }
+          ]
+        },
+        {
+          "id": "finales",
+          "nombre": "Los cuatro finales",
+          "texto": "Guarda en la azotea, antes de decidir a quién pides ayuda. Tras los créditos vuelves a antes de Embers y puedes elegir otro.",
+          "casillas": [
+            {
+              "id": "TheStar",
+              "nombre": "La Estrella",
+              "nota": "Con las misiones de Panam hechas, pídele ayuda a ella. En la última decisión, el pozo."
+            },
+            {
+              "id": "Temperance",
+              "nombre": "Templanza",
+              "nota": "Igual que «La Estrella», pero en la última decisión cruza el puente."
+            },
+            {
+              "id": "TheSun",
+              "nombre": "El Sol",
+              "nota": "Con las misiones de Rogue hechas, pídele ayuda a ella. En la última decisión, el puente."
+            },
+            {
+              "id": "TheDevil",
+              "nombre": "El Diablo",
+              "nota": "Pide ayuda a Hanako. Solo sale si ayudaste a Takemura en «Te visitará la muerte»."
+            }
+          ]
+        },
+        {
+          "id": "distritos",
+          "nombre": "Los siete distritos",
+          "texto": "Encargos y chanchullos del escáner. Si uno no salta, lee los fragmentos que tengas sin leer, mira en los límites del mapa y sube la reputación: algunos encargos salen tarde.",
+          "casillas": [
+            {
+              "id": "YipMan",
+              "nombre": "Elemental",
+              "nota": "Watson. Es donde empiezas."
+            },
+            {
+              "id": "LikeFatherLikeSon",
+              "nombre": "Malas calles",
+              "nota": "Heywood. Aquí está «Psicofan»: no te dejes los pantalones."
+            },
+            {
+              "id": "LittleTokyo",
+              "nombre": "Pequeña Tokio",
+              "nota": "Westbrook. Aquí está «Reliquia familiar»."
+            },
+            {
+              "id": "TradeUnion",
+              "nombre": "La jungla de asfalto",
+              "nota": "Santo Domingo."
+            },
+            {
+              "id": "Bladerunner",
+              "nombre": "Luces de la ciudad",
+              "nota": "Distrito Cero."
+            },
+            {
+              "id": "ThisIsPacifica",
+              "nombre": "Desde Pacífica con amor",
+              "nota": "Pacífica. Dogtown no cuenta."
+            },
+            {
+              "id": "NoMansLand",
+              "nombre": "Guerrero de la carretera",
+              "nota": "Las Badlands."
+            }
+          ]
+        },
+        {
+          "id": "ciudad",
+          "nombre": "Por la ciudad",
+          "texto": "Ve haciéndolo mientras limpias los distritos.",
+          "casillas": [
+            {
+              "id": "Roleplayer",
+              "nombre": "Método Stanislavski",
+              "nota": "Desde el primer día: elige las respuestas que llevan el icono de tu origen."
+            },
+            {
+              "id": "IAmMaxTac",
+              "nombre": "Soy la ley",
+              "nota": "Son 17 y te los encarga Regina."
+            },
+            {
+              "id": "Fortuneteller",
+              "nombre": "Loco errante",
+              "nota": "Son 20. Salen en el mapa como una carta azul y se escanean desde lejos."
+            },
+            {
+              "id": "GetMeThereScottie",
+              "nombre": "Viajero frecuente",
+              "nota": "Basta con pasar al lado de cada terminal."
+            },
+            {
+              "id": "YouKnowWhoIAm",
+              "nombre": "Leyenda del Afterlife",
+              "nota": "Reputación 50. Sale con los distritos."
+            },
+            {
+              "id": "Gearhead",
+              "nombre": "Motorexia",
+              "nota": "Reputación 50 y unos 1,8 millones. Déjalo para el final. Los que te regalan no cuentan."
+            }
+          ]
+        },
+        {
+          "id": "combate",
+          "nombre": "Combate",
+          "texto": "La dificultad da igual para los logros: ponlo en Fácil y guarda antes.",
+          "casillas": [
+            {
+              "id": "TrueSoldier",
+              "nombre": "Soldado universal",
+              "nota": "Sale solo."
+            },
+            {
+              "id": "TrueWarrior",
+              "nombre": "Guerrero universal",
+              "nota": "Valen las cuchillas y los brazos de gorila."
+            },
+            {
+              "id": "Denied",
+              "nombre": "Devolver al remitente",
+              "nota": "Deja vivo al que tira granadas y ve a por él."
+            },
+            {
+              "id": "Gunslinger",
+              "nombre": "Pistolero",
+              "nota": "Con revólver; las demás pistolas no valen. Quédate a cubierto para que te las lancen."
+            },
+            {
+              "id": "GunKata",
+              "nombre": "Arma marcial",
+              "nota": "Muy cerca y en unos tres segundos. Fácil en las partes en que llevas a Johnny."
+            },
+            {
+              "id": "TwoHeadsOneBullet",
+              "nombre": "Dos pájaros de un tiro",
+              "nota": "Busca a dos quietos, uno detrás del otro. Si fallas, carga."
+            }
+          ]
+        },
+        {
+          "id": "implantes",
+          "nombre": "Implantes y hackeos",
+          "texto": "Guarda antes de comprar algo caro: sacas el logro, cargas la partida y recuperas el dinero.",
+          "casillas": [
+            {
+              "id": "Cyberjunkie",
+              "nombre": "Carbono modificado",
+              "nota": "Uno en cada hueco, aunque sea barato."
+            },
+            {
+              "id": "MaxPain",
+              "nombre": "Mona Lisa acelerada",
+              "nota": "Con un Sandevistan. Lo vende el matasanos de Kabuki."
+            },
+            {
+              "id": "VForVendetta",
+              "nombre": "V de Vendetta",
+              "nota": "Ponte Segundo corazón, déjate matar por alguien débil y remátalo al levantarte."
+            },
+            {
+              "id": "ThatIsSoHardForTheKnees",
+              "nombre": "Aterrizaje forzoso",
+              "nota": "Con el Berserk de Zetatech, del matasanos de Northside. Salta desde un sitio alto con un arma contundente."
+            },
+            {
+              "id": "MasterRunner",
+              "nombre": "Criptonomicón",
+              "nota": "En un punto de acceso, carga tres en la misma secuencia."
+            },
+            {
+              "id": "NotTheMobile",
+              "nombre": "Neuromante",
+              "nota": "El hackeo lo vende el netrunner de Coastview, en Pacífica. Úsalo contra un grupo muy junto."
+            },
+            {
+              "id": "MustBeTheRats",
+              "nombre": "Luz de gas",
+              "nota": "Con radios, pantallas y máquinas expendedoras, sin que te vean."
+            },
+            {
+              "id": "Specialist",
+              "nombre": "Diez de diez",
+              "nota": "Es el nivel 60. Usa siempre el mismo estilo de juego."
+            },
+            {
+              "id": "HandyMan",
+              "nombre": "Creador maestro",
+              "nota": "Desmonta armas y chatarra y fabrica tres componentes de nivel 5. Mejor al final."
+            }
+          ]
+        }
+      ],
+      "capitulos": [
+        {
+          "id": "prologo",
+          "nombre": "Prólogo",
+          "trofeo": "TheFool",
+          "apuntes": [
+            [
+              "Desde ya",
+              "Usa las respuestas con el icono de tu origen: hacen falta diez."
+            ]
+          ]
+        },
+        {
+          "id": "atraco",
+          "nombre": "El atraco",
+          "trofeo": "TheLovers",
+          "apuntes": [
+            [
+              "Tranquilo",
+              "Aquí no se pierde nada. Al terminarla se abre toda la ciudad."
+            ]
+          ]
+        },
+        {
+          "id": "pasajero",
+          "nombre": "Tengo un pasajero",
+          "trofeo": "TheWheelOfFortune",
+          "apuntes": [
+            [
+              "Al terminar",
+              "Empiezan las misiones de Panam."
+            ]
+          ]
+        },
+        {
+          "id": "rockeros",
+          "nombre": "Los rockeros van al infierno",
+          "trofeo": "TheHermit",
+          "apuntes": [
+            [
+              "Mientras tanto",
+              "Te llamará Judy: es el principio de sus misiones."
+            ]
+          ]
+        },
+        {
+          "id": "muerte",
+          "nombre": "Te visitará la muerte",
+          "trofeo": "TheHightPriestess",
+          "apuntes": [
+            [
+              "Se pierde",
+              "Antes de salir del edificio, no sigas el marcador: sube a ayudar a Takemura. Sin eso no hay «El Diablo»."
+            ],
+            [
+              "Guarda antes",
+              "Si se te pasa, solo se arregla cargando una partida anterior a esta misión."
+            ]
+          ]
+        },
+        {
+          "id": "nocturno",
+          "nombre": "Nocturno Op. 55 Nº 1",
+          "trofeo": "TheWorld",
+          "apuntes": [
+            [
+              "Sin vuelta atrás",
+              "Al entrar en Embers. Guarda fuera, con las misiones de Panam y de Rogue terminadas."
+            ],
+            [
+              "Después",
+              "Tras los créditos vuelves a antes de Embers, con la ciudad abierta para acabar lo que falte."
+            ]
+          ]
+        }
+      ],
+      "nota": "Los nombres de las misiones son los del español de España.",
+      "fuentes": [
+        {
+          "nombre": "Vandal",
+          "url": "https://vandal.elespanol.com/guias/guia-cyberpunk-2077-trucos-consejos-y-secretos/curros-secundarios"
+        },
+        {
+          "nombre": "Eliteguías",
+          "url": "https://www.eliteguias.com/guias/c/cp77/cyberpunk-2077_objetos-johnny-silverhand.php"
+        },
+        {
+          "nombre": "la comunidad de Steam",
+          "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3329769616"
+        },
+        {
+          "nombre": "Solo Jugadores",
+          "url": "https://www.solojugadores.com/cyberpunk-2077-finales/"
+        },
+        {
+          "nombre": "Gamer Guides",
+          "url": "https://www.gamerguides.com/cyberpunk-2077/steam-achievements/roadmap"
+        }
+      ]
+    },
     "objetivos": [
       {
         "id": "TheFool",
