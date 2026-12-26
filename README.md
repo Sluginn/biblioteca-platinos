@@ -12,6 +12,7 @@ Web estática para seguir mi progreso hacia el platino o el 100 % de cada juego,
 | `css/estilos.css` | El diseño, con modo claro y oscuro |
 | `js/datos.js` | Carga los datos, calcula los porcentajes y guarda los cambios |
 | `js/pintar.js` | Convierte los datos en HTML |
+| `js/hoy.js` | Propone qué jugar hoy, según lo que llevas |
 | `js/ruta.js` | Pinta la ruta al 100 % de los juegos que la tienen |
 | `js/ranking.js` | Calcula y pinta el ranking de personajes |
 | `js/app.js` | El arranque y lo que pasa al pulsar cada cosa |
@@ -86,6 +87,12 @@ El aspecto de cada juego se pone en `juegos.json`. Todo es opcional:
 | `personaje` | El personaje que sale hasta que haya uno más usado. Solo los juegos que lo tienen salen en el ranking |
 
 Para que un juego de Steam se marque solo, pon su número en `steam` (está en la dirección de su tienda) y, como `id` de cada objetivo, el nombre interno del logro.
+
+## Qué jugar hoy
+
+De los juegos que tienes a medias, enseña tres propuestas. Si un juego tiene ruta, propone lo que toca en ella. Si no, el logro pendiente con más `rareza`: el porcentaje de jugadores que lo tiene en Steam, apuntado en `juegos.json` el 26 de diciembre de 2026. No propone los ocultos, los de DLC ni los que piden jugar con más gente.
+
+El último juego que has abierto sale el primero. Los demás, de más a menos gente que tiene ese logro.
 
 ## Ruta al 100 %
 

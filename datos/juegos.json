@@ -3450,7 +3450,8 @@
       {
         "id": "Achievement11",
         "nombre": "Echar una mano",
-        "descripcion": "Completa todas las misiones opcionales de honor del Modo Historia."
+        "descripcion": "Completa todas las misiones opcionales de honor del Modo Historia.",
+        "rareza": 9.5
       },
       {
         "id": "Achievement12",
@@ -3465,7 +3466,8 @@
       {
         "id": "Achievement14",
         "nombre": "Amistad con beneficios",
-        "descripcion": "Completa una actividad con un compañero en cada campamento."
+        "descripcion": "Completa una actividad con un compañero en cada campamento.",
+        "rareza": 16.2
       },
       {
         "id": "Achievement15",
@@ -3475,37 +3477,44 @@
       {
         "id": "Achievement16",
         "nombre": "Forzar y entrar",
-        "descripcion": "Recupera el botín de 4 casas."
+        "descripcion": "Recupera el botín de 4 casas.",
+        "rareza": 18.5
       },
       {
         "id": "Achievement17",
         "nombre": "Inteligencia artificial",
-        "descripcion": "Descubre el destino de Marko Dragic."
+        "descripcion": "Descubre el destino de Marko Dragic.",
+        "rareza": 5.6
       },
       {
         "id": "Achievement18",
         "nombre": "Robar a los ricos",
-        "descripcion": "Roba o saquea 250 $."
+        "descripcion": "Roba o saquea 250 $.",
+        "rareza": 34.6
       },
       {
         "id": "Achievement19",
         "nombre": "Dárselo a los pobres",
-        "descripcion": "Dona 250 $ a la caja de diezmo de la banda."
+        "descripcion": "Dona 250 $ a la caja de diezmo de la banda.",
+        "rareza": 43.0
       },
       {
         "id": "Achievement20",
         "nombre": "Apoquinar",
-        "descripcion": "Gasta 5000 $ en las tiendas."
+        "descripcion": "Gasta 5000 $ en las tiendas.",
+        "rareza": 14.1
       },
       {
         "id": "Achievement21",
         "nombre": "Personalidad extrema",
-        "descripcion": "Consigue el nivel de honor máximo o mínimo."
+        "descripcion": "Consigue el nivel de honor máximo o mínimo.",
+        "rareza": 19.9
       },
       {
         "id": "Achievement22",
         "nombre": "Forastero del Oeste",
-        "descripcion": "Completa 10 misiones de Forastero."
+        "descripcion": "Completa 10 misiones de Forastero.",
+        "rareza": 11.2
       },
       {
         "id": "Achievement23",
@@ -3515,7 +3524,8 @@
       {
         "id": "Achievement24",
         "nombre": "Objeto de coleccionista",
-        "descripcion": "Completa uno de los hilos argumentales de coleccionables."
+        "descripcion": "Completa uno de los hilos argumentales de coleccionables.",
+        "rareza": 5.8
       },
       {
         "id": "Achievement25",
@@ -3526,7 +3536,8 @@
       {
         "id": "Achievement26",
         "nombre": "Chico de los recados",
-        "descripcion": "Entrega 5 objetos solicitados por compañeros del campamento."
+        "descripcion": "Entrega 5 objetos solicitados por compañeros del campamento.",
+        "rareza": 8.4
       },
       {
         "id": "Achievement27",
@@ -3537,7 +3548,8 @@
       {
         "id": "Achievement28",
         "nombre": "Autosuficiente",
-        "descripcion": "Crea 30 objetos artesanales únicos en el Modo Historia."
+        "descripcion": "Crea 30 objetos artesanales únicos en el Modo Historia.",
+        "rareza": 13.3
       },
       {
         "id": "Achievement29",
@@ -3552,12 +3564,14 @@
       {
         "id": "Achievement31",
         "nombre": "¡Era ASÍ de grande!",
-        "descripcion": "Pesca un pez que pese al menos 16 libras (7,3 kg)."
+        "descripcion": "Pesca un pez que pese al menos 16 libras (7,3 kg).",
+        "rareza": 18.9
       },
       {
         "id": "Achievement32",
         "nombre": "Cargada y preparada",
-        "descripcion": "Mejora todos los componentes disponibles de un arma corta o un arma larga."
+        "descripcion": "Mejora todos los componentes disponibles de un arma corta o un arma larga.",
+        "rareza": 35.4
       },
       {
         "id": "Achievement33",
@@ -3567,25 +3581,29 @@
       {
         "id": "Achievement34",
         "nombre": "Caballo leal",
-        "descripcion": "Alcanza el máximo nivel de vínculo con un caballo."
+        "descripcion": "Alcanza el máximo nivel de vínculo con un caballo.",
+        "rareza": 50.8
       },
       {
         "id": "Achievement35",
         "nombre": "Fuga",
         "descripcion": "Red Dead Online: Completa la introducción.",
-        "online": true
+        "online": true,
+        "rareza": 32.1
       },
       {
         "id": "Achievement36",
         "nombre": "Experto en series",
         "descripcion": "Red Dead Online: Participa en una de las series.",
-        "online": true
+        "online": true,
+        "rareza": 6.5
       },
       {
         "id": "Achievement37",
         "nombre": "Mercenario",
         "descripcion": "Red Dead Online: Acepta 10 misiones del Modo Libre de personajes que encuentres por el mundo.",
-        "online": true
+        "online": true,
+        "rareza": 8.0
       },
       {
         "id": "Achievement38",
@@ -3597,7 +3615,8 @@
         "id": "Achievement39",
         "nombre": "Abróchate el cinturón",
         "descripcion": "Red Dead Online: Consigue 5 hebillas de oro en premios.",
-        "online": true
+        "online": true,
+        "rareza": 9.9
       },
       {
         "id": "Achievement40",
@@ -3609,13 +3628,15 @@
         "id": "Achievement41",
         "nombre": "Un puñado de caballos",
         "descripcion": "Red Dead Online: Consigue tener 5 caballos en propiedad al mismo tiempo.",
-        "online": true
+        "online": true,
+        "rareza": 10.2
       },
       {
         "id": "Achievement42",
         "nombre": "Ponte en marcha",
         "descripcion": "Red Dead Online: Llega al nivel 10.",
-        "online": true
+        "online": true,
+        "rareza": 14.4
       },
       {
         "id": "Achievement43",
@@ -3645,31 +3666,36 @@
         "id": "Achievement47",
         "nombre": "Entre amigos",
         "descripcion": "Red Dead Online: Forma una cuadrilla persistente.",
-        "online": true
+        "online": true,
+        "rareza": 5.3
       },
       {
         "id": "Achievement48",
         "nombre": "Maestro creador",
         "descripcion": "Red Dead Online: Crea 20 artículos (sin contar munición).",
-        "online": true
+        "online": true,
+        "rareza": 6.7
       },
       {
         "id": "Achievement49",
         "nombre": "Venta encarnizada",
         "descripcion": "Red Dead Online: Vende 20 artículos al carnicero.",
-        "online": true
+        "online": true,
+        "rareza": 9.5
       },
       {
         "id": "Achievement50",
         "nombre": "Recolección perfecta",
         "descripcion": "Red Dead Online: Recoge 25 hierbas.",
-        "online": true
+        "online": true,
+        "rareza": 8.0
       },
       {
         "id": "Achievement51",
         "nombre": "La unión hace la fuerza",
         "descripcion": "Red Dead Online: Completa una misión del Modo Libre en una cuadrilla con al menos 2 miembros.",
-        "online": true
+        "online": true,
+        "rareza": 12.8
       }
     ]
   },
@@ -3736,7 +3762,8 @@
       {
         "id": "HEARTH_TO_MOON",
         "nombre": "De la Lumbre a la Luna",
-        "descripcion": "Haz aterrizar el modelo de cohete en Rocaterra."
+        "descripcion": "Haz aterrizar el modelo de cohete en Rocaterra.",
+        "rareza": 8.2
       },
       {
         "id": "DEEP_IMPACT",
@@ -3747,7 +3774,8 @@
       {
         "id": "HARMONIC_CONVERGENCE",
         "nombre": "Convergencia armónica",
-        "descripcion": "Consigue todos los instrumentos de los viajeros en simultáneo con tu señaloscopio."
+        "descripcion": "Consigue todos los instrumentos de los viajeros en simultáneo con tu señaloscopio.",
+        "rareza": 30.1
       },
       {
         "id": "MUSEUM",
@@ -3758,17 +3786,20 @@
       {
         "id": "DIEHARD",
         "nombre": "Duro de matar",
-        "descripcion": "Completa un bucle temporal (con vida) tras haber sufrido (y curado) más de 1000 puntos de daño."
+        "descripcion": "Completa un bucle temporal (con vida) tras haber sufrido (y curado) más de 1000 puntos de daño.",
+        "rareza": 4.2
       },
       {
         "id": "PCHOOOOOOO",
         "nombre": "¡Fiuuuuuuuu!",
-        "descripcion": "Haz despegar tu nave con un cañón gravitatorio."
+        "descripcion": "Haz despegar tu nave con un cañón gravitatorio.",
+        "rareza": 17.2
       },
       {
         "id": "GONE_IN_60_SECONDS",
         "nombre": "60 segundos",
-        "descripcion": "Muere en menos de 60 s tras despertar."
+        "descripcion": "Muere en menos de 60 s tras despertar.",
+        "rareza": 34.7
       },
       {
         "id": "CARCINOGENS",
@@ -3779,7 +3810,8 @@
       {
         "id": "CUTTING_IT_CLOSE",
         "nombre": "Propulsión improvisada",
-        "descripcion": "Usa el oxígeno de tu traje de manera imprudente."
+        "descripcion": "Usa el oxígeno de tu traje de manera imprudente.",
+        "rareza": 33.3
       },
       {
         "id": "MICAS_WRATH",
@@ -3790,7 +3822,8 @@
       {
         "id": "STUDIOUS",
         "nombre": "Arqueología",
-        "descripcion": "Completa el registro de la nave."
+        "descripcion": "Completa el registro de la nave.",
+        "rareza": 3.9
       },
       {
         "id": "ACHIEVEMENT_1",
@@ -3919,247 +3952,296 @@
       {
         "id": "AchClearTartarus",
         "nombre": "Huida del Tártaro",
-        "descripcion": "Supera el Tártaro."
+        "descripcion": "Supera el Tártaro.",
+        "rareza": 81.8
       },
       {
         "id": "AchClearAsphodel",
         "nombre": "Huida de los Asfódelos",
-        "descripcion": "Supera los Asfódelos."
+        "descripcion": "Supera los Asfódelos.",
+        "rareza": 72.2
       },
       {
         "id": "AchClearElysium",
         "nombre": "Huida del Elíseo",
-        "descripcion": "Supera el Elíseo."
+        "descripcion": "Supera el Elíseo.",
+        "rareza": 58.7
       },
       {
         "id": "AchClearElysiumEM",
         "nombre": "Campeón del Elíseo",
-        "descripcion": "Supera el Elíseo con la condición «Medidas extremas»."
+        "descripcion": "Supera el Elíseo con la condición «Medidas extremas».",
+        "rareza": 13.3
       },
       {
         "id": "AchClearHeatGate",
         "nombre": "Sin cebolla, por favor",
-        "descripcion": "Supera una Puerta del Érebo sin tomar daño."
+        "descripcion": "Supera una Puerta del Érebo sin tomar daño.",
+        "rareza": 17.1
       },
       {
         "id": "AchClearAnyRun",
         "nombre": "¿No hay escapatoria?",
-        "descripcion": "Supera una tentativa de huida."
+        "descripcion": "Supera una tentativa de huida.",
+        "rareza": 46.6
       },
       {
         "id": "AchClearRun4thAspect",
         "nombre": "Arma del destino",
-        "descripcion": "Supera una tentativa de huida con un aspecto de arma oculto."
+        "descripcion": "Supera una tentativa de huida con un aspecto de arma oculto.",
+        "rareza": 18.9
       },
       {
         "id": "AchBeatCharon",
         "nombre": "A Caronte lo que es de Caronte",
-        "descripcion": "Consigue una carta de lealtad."
+        "descripcion": "Consigue una carta de lealtad.",
+        "rareza": 22.1
       },
       {
         "id": "AchBronzeSkellyTrophy",
         "nombre": "La fruslería inútil",
-        "descripcion": "Gana el primero de los premios de Huesos."
+        "descripcion": "Gana el primero de los premios de Huesos.",
+        "rareza": 12.3
       },
       {
         "id": "AchSilverSkellyTrophy",
         "nombre": "Últimas lamentaciones de Huesos",
-        "descripcion": "Gana el segundo de los premios de Huesos."
+        "descripcion": "Gana el segundo de los premios de Huesos.",
+        "rareza": 7.3
       },
       {
         "id": "AchFoundKeepsakes",
         "nombre": "Un poco de todos",
-        "descripcion": "Desbloquea todos los recuerdos estándar."
+        "descripcion": "Desbloquea todos los recuerdos estándar.",
+        "rareza": 17.4
       },
       {
         "id": "AchLeveledKeepsakes",
         "nombre": "Amigos para siempre",
-        "descripcion": "Consigue el nivel máximo de todos los recuerdos estándar."
+        "descripcion": "Consigue el nivel máximo de todos los recuerdos estándar.",
+        "rareza": 5.9
       },
       {
         "id": "AchFoundSummon",
         "nombre": "Coleccionable insólito",
-        "descripcion": "Equipa un compañero ctónico."
+        "descripcion": "Equipa un compañero ctónico.",
+        "rareza": 19.9
       },
       {
         "id": "AchFoundAllSummons",
         "nombre": "Colección completa",
-        "descripcion": "Consigue todos los compañeros ctónicos."
+        "descripcion": "Consigue todos los compañeros ctónicos.",
+        "rareza": 6.7
       },
       {
         "id": "AchMaxedAnyAspect",
         "nombre": "Lazos de sangre",
-        "descripcion": "Consigue el nivel máximo de cualquier aspecto de arma."
+        "descripcion": "Consigue el nivel máximo de cualquier aspecto de arma.",
+        "rareza": 31.6
       },
       {
         "id": "ActUnlockedAllAspects",
         "nombre": "Armas infernales",
-        "descripcion": "Desbloquea todos los aspectos de arma."
+        "descripcion": "Desbloquea todos los aspectos de arma.",
+        "rareza": 9.2
       },
       {
         "id": "AchPickedManyBoons",
         "nombre": "Bendecido por los Dioses",
-        "descripcion": "Elige 100 efectos de bendiciones de dioses olímpicos diferentes."
+        "descripcion": "Elige 100 efectos de bendiciones de dioses olímpicos diferentes.",
+        "rareza": 32.9
       },
       {
         "id": "AchPurgedLegendBoon",
         "nombre": "Gracias por nada",
-        "descripcion": "Purga una bendición legendaria."
+        "descripcion": "Purga una bendición legendaria.",
+        "rareza": 12.0
       },
       {
         "id": "AchPickedManyHammers",
         "nombre": "Herramientas del arquitecto",
-        "descripcion": "Elige 50 encantamientos del Martillo de Dédalo diferentes."
+        "descripcion": "Elige 50 encantamientos del Martillo de Dédalo diferentes.",
+        "rareza": 20.2
       },
       {
         "id": "AchUnlockedAllWeapons",
         "nombre": "Coleccionista de armas",
-        "descripcion": "Desbloquea todas las armas infernales."
+        "descripcion": "Desbloquea todas las armas infernales.",
+        "rareza": 62.2
       },
       {
         "id": "AchForgedBond",
         "nombre": "Fraternidad",
-        "descripcion": "Forja un vínculo con cualquier personaje."
+        "descripcion": "Forja un vínculo con cualquier personaje.",
+        "rareza": 26.2
       },
       {
         "id": "AchOlympiansCodex",
         "nombre": "Docto",
-        "descripcion": "Desbloquea por completo las entradas del Códice de los dioses del Olimpo."
+        "descripcion": "Desbloquea por completo las entradas del Códice de los dioses del Olimpo.",
+        "rareza": 15.6
       },
       {
         "id": "AchManyBrokerTrades",
         "nombre": "Comerciante a tiempo completo",
-        "descripcion": "Comercia 20 veces con el Cambista miserable."
+        "descripcion": "Comercia 20 veces con el Cambista miserable.",
+        "rareza": 34.8
       },
       {
         "id": "AchManyCosmetics",
         "nombre": "Reforma del hogar",
-        "descripcion": "Paga 50 trabajos del Contratista de la morada."
+        "descripcion": "Paga 50 trabajos del Contratista de la morada.",
+        "rareza": 23.7
       },
       {
         "id": "AchManyQuests",
         "nombre": "Tenía que pasar",
-        "descripcion": "Cumple 15 profecías."
+        "descripcion": "Cumple 15 profecías.",
+        "rareza": 22.0
       },
       {
         "id": "AchFishFromEachBiome",
         "nombre": "Moradores del río",
-        "descripcion": "Pesca un pez de cada región."
+        "descripcion": "Pesca un pez de cada región.",
+        "rareza": 25.1
       },
       {
         "id": "AchOrpheusSingsAgain",
         "nombre": "Música para mis oídos",
-        "descripcion": "Consigue que Orfeo cante de nuevo."
+        "descripcion": "Consigue que Orfeo cante de nuevo.",
+        "rareza": 31.4
       },
       {
         "id": "AchMirrorAllUnlocked",
         "nombre": "Espejo de Nicte",
-        "descripcion": "Consigue al menos un nivel en todos los talentos del Espejo de la Noche."
+        "descripcion": "Consigue al menos un nivel en todos los talentos del Espejo de la Noche.",
+        "rareza": 11.6
       },
       {
         "id": "AchNyxChaosReunion",
         "nombre": "Noche y oscuridad",
-        "descripcion": "Cumple la profecía «Noche y oscuridad»."
+        "descripcion": "Cumple la profecía «Noche y oscuridad».",
+        "rareza": 10.3
       },
       {
         "id": "AchMeetChthonicGods",
         "nombre": "Compañeros ctónicos",
-        "descripcion": "Cumple la profecía «Compañeros ctónicos»."
+        "descripcion": "Cumple la profecía «Compañeros ctónicos».",
+        "rareza": 55.9
       },
       {
         "id": "AchAresKills",
         "nombre": "Sed de sangre del Dios de la Guerra",
-        "descripcion": "Cumple la profecía «Sed de sangre del Dios de la Guerra»."
+        "descripcion": "Cumple la profecía «Sed de sangre del Dios de la Guerra».",
+        "rareza": 14.6
       },
       {
         "id": "AchSisyphusLiberation",
         "nombre": "Fin del tormento",
-        "descripcion": "Cumple la profecía «Fin del tormento»."
+        "descripcion": "Cumple la profecía «Fin del tormento».",
+        "rareza": 9.9
       },
       {
         "id": "AchSingersReunion",
         "nombre": "El músico y la musa",
-        "descripcion": "Cumple la profecía «El músico y la musa»."
+        "descripcion": "Cumple la profecía «El músico y la musa».",
+        "rareza": 13.3
       },
       {
         "id": "AchMyrmidonReunion",
         "nombre": "Separados por la muerte",
-        "descripcion": "Cumple la profecía «Separados por la muerte»."
+        "descripcion": "Cumple la profecía «Separados por la muerte».",
+        "rareza": 8.4
       },
       {
         "id": "AchMirrorUpgradeClears",
         "nombre": "Reflejos oscuros",
-        "descripcion": "Cumple la profecía «Reflejos oscuros»."
+        "descripcion": "Cumple la profecía «Reflejos oscuros».",
+        "rareza": 8.9
       },
       {
         "id": "AchPactUpgradesClears",
         "nombre": "Condiciones infrahumanas",
-        "descripcion": "Cumple la profecía «Condiciones infrahumanas»."
+        "descripcion": "Cumple la profecía «Condiciones infrahumanas».",
+        "rareza": 7.7
       },
       {
         "id": "AchWeaponClears",
         "nombre": "Maestro de armas",
-        "descripcion": "Cumple la profecía «Maestro de armas»."
+        "descripcion": "Cumple la profecía «Maestro de armas».",
+        "rareza": 19.5
       },
       {
         "id": "AchEliteAttributeKills",
         "nombre": "Ventajas recortadas",
-        "descripcion": "Cumple la profecía «Ventajas recortadas»."
+        "descripcion": "Cumple la profecía «Ventajas recortadas».",
+        "rareza": 11.9
       },
       {
         "id": "AchAccessAdminChamber",
         "nombre": "Vuelta al trabajo",
-        "descripcion": "Consigue acceso y entra a la Cámara administrativa."
+        "descripcion": "Consigue acceso y entra a la Cámara administrativa.",
+        "rareza": 34.3
       },
       {
         "id": "AchReachedEnding",
         "nombre": "El secreto familiar",
-        "descripcion": "Completa la misión principal de la historia."
+        "descripcion": "Completa la misión principal de la historia.",
+        "rareza": 23.3
       },
       {
         "id": "AchReachedEpilogue",
         "nombre": "Para la posteridad",
-        "descripcion": "Alcanza el epílogo de la historia."
+        "descripcion": "Alcanza el epílogo de la historia.",
+        "rareza": 8.4
       },
       {
         "id": "AchWellShopItems",
         "nombre": "Bien abastecido",
-        "descripcion": "Compra 9 objetos del «Pozo de Caronte» en una tentativa de huida."
+        "descripcion": "Compra 9 objetos del «Pozo de Caronte» en una tentativa de huida.",
+        "rareza": 39.6
       },
       {
         "id": "AchBuffedButterfly",
         "nombre": "Espina de Tánatos",
-        "descripcion": "Consigue una bonificación de daño del 30 % con la Mariposa Perforada."
+        "descripcion": "Consigue una bonificación de daño del 30 % con la Mariposa Perforada.",
+        "rareza": 7.3
       },
       {
         "id": "AchBuffedPlume",
         "nombre": "Velocidad de Hermes",
-        "descripcion": "Consigue un 20 % de probabilidad de esquivar con la Pluma Refulgente."
+        "descripcion": "Consigue un 20 % de probabilidad de esquivar con la Pluma Refulgente.",
+        "rareza": 12.9
       },
       {
         "id": "AchCrushedThanatos",
         "nombre": "Mercader de la muerte",
-        "descripcion": "Vence a Tánatos con 15 muertes o más."
+        "descripcion": "Vence a Tánatos con 15 muertes o más.",
+        "rareza": 42.6
       },
       {
         "id": "AchGreaterCall",
         "nombre": "Amigos en las altas esferas",
-        "descripcion": "Usa el Llamamiento Superior para invocar el favor de un dios del Olimpo."
+        "descripcion": "Usa el Llamamiento Superior para invocar el favor de un dios del Olimpo.",
+        "rareza": 62.1
       },
       {
         "id": "AchGreaterCallSpurned",
         "nombre": "Mala decisión",
-        "descripcion": "Usa un Llamamiento Superior de un dios del Olimpo para usarlo en su contra en un Juicio."
+        "descripcion": "Usa un Llamamiento Superior de un dios del Olimpo para usarlo en su contra en un Juicio.",
+        "rareza": 12.7
       },
       {
         "id": "AchSkellyKills",
         "nombre": "Aniquilador de Huesos",
-        "descripcion": "Aniquila a Huesos 15 veces."
+        "descripcion": "Aniquila a Huesos 15 veces.",
+        "rareza": 40.2
       },
       {
         "id": "AchCerberusPets",
         "nombre": "Cachorro tricéfalo",
-        "descripcion": "Acaricia a Cerbero 10 veces."
+        "descripcion": "Acaricia a Cerbero 10 veces.",
+        "rareza": 35.1
       }
     ]
   },
@@ -4219,7 +4301,8 @@
       {
         "id": "TheWorld",
         "nombre": "El Mundo",
-        "descripcion": "Completa el arco argumental principal."
+        "descripcion": "Completa el arco argumental principal.",
+        "rareza": 34.5
       },
       {
         "id": "TheDevil",
@@ -4278,17 +4361,20 @@
       {
         "id": "NeverFadeAway",
         "nombre": "«Breathtaking»",
-        "descripcion": "Reúne todos los objetos que una vez pertenecieron a Johnny Silverhand."
+        "descripcion": "Reúne todos los objetos que una vez pertenecieron a Johnny Silverhand.",
+        "rareza": 16.7
       },
       {
         "id": "YipMan",
         "nombre": "Elemental",
-        "descripcion": "Completa todos los encargos y chanchullos del escáner del NCPD en Watson."
+        "descripcion": "Completa todos los encargos y chanchullos del escáner del NCPD en Watson.",
+        "rareza": 8.6
       },
       {
         "id": "IAmMaxTac",
         "nombre": "Soy la ley",
-        "descripcion": "Completa todos los encuentros con ciberpsicópatas."
+        "descripcion": "Completa todos los encuentros con ciberpsicópatas.",
+        "rareza": 24.3
       },
       {
         "id": "ThisIsPacifica",
@@ -4308,47 +4394,56 @@
       {
         "id": "LikeFatherLikeSon",
         "nombre": "Malas calles",
-        "descripcion": "Completa todos los encargos y chanchullos del escáner del NCPD en Heywood."
+        "descripcion": "Completa todos los encargos y chanchullos del escáner del NCPD en Heywood.",
+        "rareza": 9.1
       },
       {
         "id": "TradeUnion",
         "nombre": "La jungla de asfalto",
-        "descripcion": "Completa todos los encargos y chanchullos del escáner del NCPD en Santo Domingo."
+        "descripcion": "Completa todos los encargos y chanchullos del escáner del NCPD en Santo Domingo.",
+        "rareza": 9.6
       },
       {
         "id": "Bladerunner",
         "nombre": "Luces de la ciudad",
-        "descripcion": "Completa todos los encargos y chanchullos del escáner del NCPD en el Distrito Cero."
+        "descripcion": "Completa todos los encargos y chanchullos del escáner del NCPD en el Distrito Cero.",
+        "rareza": 8.8
       },
       {
         "id": "Cyberjunkie",
         "nombre": "Carbono modificado",
-        "descripcion": "Instala al menos un implante en cada sistema y parte del cuerpo."
+        "descripcion": "Instala al menos un implante en cada sistema y parte del cuerpo.",
+        "rareza": 43.2
       },
       {
         "id": "GunKata",
         "nombre": "Arma marcial",
-        "descripcion": "Mata o incapacita a 3 enemigos seguidos con un revólver o una pistola en combate cuerpo a cuerpo."
+        "descripcion": "Mata o incapacita a 3 enemigos seguidos con un revólver o una pistola en combate cuerpo a cuerpo.",
+        "rareza": 38.1
       },
       {
         "id": "MasterRunner",
         "nombre": "Criptonomicón",
-        "descripcion": "Completa un Protocolo de invasión cargando tres daemons como mínimo."
+        "descripcion": "Completa un Protocolo de invasión cargando tres daemons como mínimo.",
+        "rareza": 42.9
       },
       {
         "id": "Specialist",
         "nombre": "Diez de diez",
-        "descripcion": "Consigue el nivel máximo de una habilidad cualquiera."
+        "descripcion": "Consigue el nivel máximo de una habilidad cualquiera.",
+        "rareza": 19.6
       },
       {
         "id": "Gunslinger",
         "nombre": "Pistolero",
-        "descripcion": "Dispara a una granada enemiga en el aire con un revólver."
+        "descripcion": "Dispara a una granada enemiga en el aire con un revólver.",
+        "rareza": 9.0
       },
       {
         "id": "TwoHeadsOneBullet",
         "nombre": "Dos pájaros de un tiro",
-        "descripcion": "Mata o incapacita a dos enemigos de un solo tiro con un fusil de francotirador."
+        "descripcion": "Mata o incapacita a dos enemigos de un solo tiro con un fusil de francotirador.",
+        "rareza": 26.8
       },
       {
         "id": "ThatIsSoHardForTheKnees",
@@ -4358,7 +4453,8 @@
       {
         "id": "Roleplayer",
         "nombre": "Método Stanislavski",
-        "descripcion": "Usa una opción de diálogo relacionada con el pasado de V diez veces."
+        "descripcion": "Usa una opción de diálogo relacionada con el pasado de V diez veces.",
+        "rareza": 50.6
       },
       {
         "id": "Gearhead",
@@ -4368,7 +4464,8 @@
       {
         "id": "HandyMan",
         "nombre": "Creador maestro",
-        "descripcion": "Crea tres objetos legendarios."
+        "descripcion": "Crea tres objetos legendarios.",
+        "rareza": 31.4
       },
       {
         "id": "NotTheMobile",
@@ -4378,37 +4475,44 @@
       {
         "id": "MaxPain",
         "nombre": "Mona Lisa acelerada",
-        "descripcion": "Mata o incapacita a 50 enemigos con el tiempo ralentizado."
+        "descripcion": "Mata o incapacita a 50 enemigos con el tiempo ralentizado.",
+        "rareza": 26.8
       },
       {
         "id": "MustBeTheRats",
         "nombre": "Luz de gas",
-        "descripcion": "Usa el hackeo rápido Distraer enemigos 30 veces sin llamar la atención."
+        "descripcion": "Usa el hackeo rápido Distraer enemigos 30 veces sin llamar la atención.",
+        "rareza": 11.7
       },
       {
         "id": "VForVendetta",
         "nombre": "V de Vendetta",
-        "descripcion": "Cuando revivas con Segundo corazón, mata o incapacita en menos de 5 s al enemigo que te mató."
+        "descripcion": "Cuando revivas con Segundo corazón, mata o incapacita en menos de 5 s al enemigo que te mató.",
+        "rareza": 16.3
       },
       {
         "id": "TrueSoldier",
         "nombre": "Soldado universal",
-        "descripcion": "Mata o incapacita a 300 enemigos con armas a distancia."
+        "descripcion": "Mata o incapacita a 300 enemigos con armas a distancia.",
+        "rareza": 46.8
       },
       {
         "id": "TrueWarrior",
         "nombre": "Guerrero universal",
-        "descripcion": "Mata o incapacita a 100 enemigos con armas cuerpo a cuerpo."
+        "descripcion": "Mata o incapacita a 100 enemigos con armas cuerpo a cuerpo.",
+        "rareza": 31.5
       },
       {
         "id": "Denied",
         "nombre": "Devolver al remitente",
-        "descripcion": "Mata o incapacita a un enemigo que te haya lanzado una granada."
+        "descripcion": "Mata o incapacita a un enemigo que te haya lanzado una granada.",
+        "rareza": 65.8
       },
       {
         "id": "Fortuneteller",
         "nombre": "Loco errante",
-        "descripcion": "Encuentra todos los murales del tarot para el curro Todo se transforma."
+        "descripcion": "Encuentra todos los murales del tarot para el curro Todo se transforma.",
+        "rareza": 20.7
       },
       {
         "id": "GetMeThereScottie",
@@ -4418,7 +4522,8 @@
       {
         "id": "YouKnowWhoIAm",
         "nombre": "Leyenda del Afterlife",
-        "descripcion": "Alcanza el nivel máximo de reputación."
+        "descripcion": "Alcanza el nivel máximo de reputación.",
+        "rareza": 41.6
       },
       {
         "id": "KingOfTheCups",
@@ -4466,13 +4571,15 @@
         "id": "AllThePresidentsMen",
         "nombre": "Todos los hombres de la presidenta",
         "descripcion": "Salva a la presidenta Myers.",
-        "dlc": "Phantom Liberty"
+        "dlc": "Phantom Liberty",
+        "rareza": 25.9
       },
       {
         "id": "DirtyWork",
         "nombre": "Curros cochambrosos",
         "descripcion": "Completa todos los encargos en Dogtown.",
-        "dlc": "Phantom Liberty"
+        "dlc": "Phantom Liberty",
+        "rareza": 9.7
       },
       {
         "id": "HydraIsDead",
@@ -4484,7 +4591,8 @@
         "id": "EasyComeEasyGo",
         "nombre": "Lo que fácil viene fácil se va",
         "descripcion": "Roba el camión médico de Arasaka o entrégale 10 vehículos al Capitán.",
-        "dlc": "Phantom Liberty"
+        "dlc": "Phantom Liberty",
+        "rareza": 11.6
       },
       {
         "id": "IHateSpider",
@@ -4597,12 +4705,14 @@
       {
         "id": "ACH_11",
         "nombre": "Recuperación de catástrofes",
-        "descripcion": "Obtén 15 PAS."
+        "descripcion": "Obtén 15 PAS.",
+        "rareza": 31.1
       },
       {
         "id": "ACH_12",
         "nombre": "Estamos todos juntos en esto",
-        "descripcion": "Salva a 15 supervivientes de los zombis."
+        "descripcion": "Salva a 15 supervivientes de los zombis.",
+        "rareza": 23.0
       },
       {
         "id": "ACH_13",
@@ -4634,7 +4744,8 @@
       {
         "id": "ACH_18",
         "nombre": "Sociedad mercantil",
-        "descripcion": "Vende objetos por valor de 10 000 dólares."
+        "descripcion": "Vende objetos por valor de 10 000 dólares.",
+        "rareza": 48.6
       },
       {
         "id": "ACH_19",
@@ -4644,32 +4755,38 @@
       {
         "id": "ACH_20",
         "nombre": "A salvo",
-        "descripcion": "Captura todas las zonas seguras."
+        "descripcion": "Captura todas las zonas seguras.",
+        "rareza": 18.7
       },
       {
         "id": "ACH_21",
         "nombre": "Filípides",
-        "descripcion": "Corre (muévete o esprinta) al menos 42 195 m."
+        "descripcion": "Corre (muévete o esprinta) al menos 42 195 m.",
+        "rareza": 51.1
       },
       {
         "id": "ACH_22",
         "nombre": "Monte Everest",
-        "descripcion": "Escala, al menos, 8848 m sobre diversos objetos."
+        "descripcion": "Escala, al menos, 8848 m sobre diversos objetos.",
+        "rareza": 28.7
       },
       {
         "id": "ACH_23",
         "nombre": "¿De veras es necesario?",
-        "descripcion": "Mata a tu primer infectado."
+        "descripcion": "Mata a tu primer infectado.",
+        "rareza": 93.8
       },
       {
         "id": "ACH_24",
         "nombre": "¡Todos a bailar!",
-        "descripcion": "Electrocuta a 5 monstruos a la vez."
+        "descripcion": "Electrocuta a 5 monstruos a la vez.",
+        "rareza": 23.5
       },
       {
         "id": "ACH_25",
         "nombre": "Intocable",
-        "descripcion": "Mata a 20 enemigos seguidos sin sufrir daños."
+        "descripcion": "Mata a 20 enemigos seguidos sin sufrir daños.",
+        "rareza": 53.5
       },
       {
         "id": "ACH_26",
@@ -4679,27 +4796,32 @@
       {
         "id": "ACH_27",
         "nombre": "Boquiabierto",
-        "descripcion": "Mata a un colérico."
+        "descripcion": "Mata a un colérico.",
+        "rareza": 54.4
       },
       {
         "id": "ACH_28",
         "nombre": "Cierra el pico",
-        "descripcion": "Haz callar a un aullador."
+        "descripcion": "Haz callar a un aullador.",
+        "rareza": 40.8
       },
       {
         "id": "ACH_29",
         "nombre": "Barbacoa",
-        "descripcion": "Ensarta a los zombis en llamas."
+        "descripcion": "Ensarta a los zombis en llamas.",
+        "rareza": 21.2
       },
       {
         "id": "ACH_30",
         "nombre": "Balón prisionero",
-        "descripcion": "Mata a 50 enemigos con armas arrojadizas."
+        "descripcion": "Mata a 50 enemigos con armas arrojadizas.",
+        "rareza": 21.6
       },
       {
         "id": "ACH_31",
         "nombre": "Club de tiro de Harran",
-        "descripcion": "Mata a 50 enemigos con armas de fuego."
+        "descripcion": "Mata a 50 enemigos con armas de fuego.",
+        "rareza": 51.2
       },
       {
         "id": "ACH_32",
@@ -4724,7 +4846,8 @@
       {
         "id": "ACH_36",
         "nombre": "Fiesta de graduación",
-        "descripcion": "Sobrevive a una persecución nocturna de nivel 2 o superior."
+        "descripcion": "Sobrevive a una persecución nocturna de nivel 2 o superior.",
+        "rareza": 60.5
       },
       {
         "id": "ACH_37",
@@ -4734,37 +4857,44 @@
       {
         "id": "ACH_38",
         "nombre": "Pequeño artesano",
-        "descripcion": "Crea tu primer objeto."
+        "descripcion": "Crea tu primer objeto.",
+        "rareza": 92.3
       },
       {
         "id": "ACH_39",
         "nombre": "Maestro artesano",
-        "descripcion": "Usa diseños al menos 100 veces."
+        "descripcion": "Usa diseños al menos 100 veces.",
+        "rareza": 28.7
       },
       {
         "id": "ACH_40",
         "nombre": "Ábrete, Sésamo",
-        "descripcion": "Abre 10 cerraduras."
+        "descripcion": "Abre 10 cerraduras.",
+        "rareza": 58.2
       },
       {
         "id": "ACH_41",
         "nombre": "Todo el mundo conoce a Kyle",
-        "descripcion": "Alcanza el nivel 12."
+        "descripcion": "Alcanza el nivel 12.",
+        "rareza": 45.5
       },
       {
         "id": "ACH_42",
         "nombre": "La leyenda de Harran",
-        "descripcion": "Alcanza el nivel 18."
+        "descripcion": "Alcanza el nivel 18.",
+        "rareza": 30.9
       },
       {
         "id": "ACH_43",
         "nombre": "Ágil",
-        "descripcion": "Alcanza el nivel profesional 10 de Agilidad."
+        "descripcion": "Alcanza el nivel profesional 10 de Agilidad.",
+        "rareza": 47.0
       },
       {
         "id": "ACH_44",
         "nombre": "Fuerte",
-        "descripcion": "Alcanza el nivel profesional 10 de Potencia."
+        "descripcion": "Alcanza el nivel profesional 10 de Potencia.",
+        "rareza": 52.7
       },
       {
         "id": "ACH_45",
@@ -4775,7 +4905,8 @@
         "id": "ACH_46",
         "nombre": "Yo te cubro",
         "descripcion": "Termina 1 misión en una partida cooperativa.",
-        "online": true
+        "online": true,
+        "rareza": 52.1
       },
       {
         "id": "ACH_47",
@@ -4814,7 +4945,8 @@
         "id": "ACH_53",
         "nombre": "Perlas en el barro",
         "descripcion": "Abre 5 cofres del SAI en zonas de cuarentena.",
-        "dlc": "Parkour Fever"
+        "dlc": "Parkour Fever",
+        "rareza": 18.8
       },
       {
         "id": "ACH_54",
@@ -4851,7 +4983,8 @@
         "id": "ACH_59",
         "nombre": "¿Te da miedo mojarte?",
         "descripcion": "Ve al campo.",
-        "dlc": "The Following"
+        "dlc": "The Following",
+        "rareza": 24.0
       },
       {
         "id": "ACH_60",
@@ -4887,7 +5020,8 @@
         "id": "ACH_65",
         "nombre": "Sentí tu presencia",
         "descripcion": "Observa la reunión de los Seguidores.",
-        "dlc": "The Following"
+        "dlc": "The Following",
+        "rareza": 17.4
       },
       {
         "id": "ACH_66",
@@ -5002,22 +5136,26 @@
       {
         "id": "ACH_1",
         "nombre": "En lo desconocido",
-        "descripcion": "Llega a Villedor."
+        "descripcion": "Llega a Villedor.",
+        "rareza": 90.4
       },
       {
         "id": "ACH_2",
         "nombre": "Primer disparo",
-        "descripcion": "Utiliza un inhibidor por primera vez."
+        "descripcion": "Utiliza un inhibidor por primera vez.",
+        "rareza": 90.5
       },
       {
         "id": "ACH_3",
         "nombre": "¡Herzlich Wilkommen!",
-        "descripcion": "Entra al Bazar."
+        "descripcion": "Entra al Bazar.",
+        "rareza": 80.5
       },
       {
         "id": "ACH_4",
         "nombre": "Bajo presión",
-        "descripcion": "Activa el primer depósito de agua."
+        "descripcion": "Activa el primer depósito de agua.",
+        "rareza": 60.4
       },
       {
         "id": "ACH_5",
@@ -5028,7 +5166,8 @@
       {
         "id": "ACH_6",
         "nombre": "Luz en la oscuridad",
-        "descripcion": "Activa una subestación eléctrica por primera vez."
+        "descripcion": "Activa una subestación eléctrica por primera vez.",
+        "rareza": 54.9
       },
       {
         "id": "ACH_7",
@@ -5075,7 +5214,8 @@
       {
         "id": "ACH_14",
         "nombre": "Tu mundo, tus reglas",
-        "descripcion": "Termina el juego con cualquier final."
+        "descripcion": "Termina el juego con cualquier final.",
+        "rareza": 32.9
       },
       {
         "id": "ACH_15",
@@ -5085,7 +5225,8 @@
       {
         "id": "ACH_16",
         "nombre": "Entrada del túnel",
-        "descripcion": "Activa una estación de metro por primera vez."
+        "descripcion": "Activa una estación de metro por primera vez.",
+        "rareza": 40.6
       },
       {
         "id": "ACH_17",
@@ -5095,12 +5236,14 @@
       {
         "id": "ACH_18",
         "nombre": "Sancho Panza",
-        "descripcion": "Activa un molino por primera vez."
+        "descripcion": "Activa un molino por primera vez.",
+        "rareza": 74.2
       },
       {
         "id": "ACH_19",
         "nombre": "¡Billetes, por favor!",
-        "descripcion": "Utiliza una estación de metro para hacer un viaje rápido."
+        "descripcion": "Utiliza una estación de metro para hacer un viaje rápido.",
+        "rareza": 21.8
       },
       {
         "id": "ACH_20",
@@ -5120,7 +5263,8 @@
       {
         "id": "ACH_23",
         "nombre": "No ha sido tan difícil, ¿a que no?",
-        "descripcion": "Derrota a tu primera anomalía del SAI."
+        "descripcion": "Derrota a tu primera anomalía del SAI.",
+        "rareza": 53.6
       },
       {
         "id": "ACH_24",
@@ -5130,7 +5274,8 @@
       {
         "id": "ACH_25",
         "nombre": "Quema de bandera",
-        "descripcion": "Despeja un campamento de bandidos por primera vez."
+        "descripcion": "Despeja un campamento de bandidos por primera vez.",
+        "rareza": 62.2
       },
       {
         "id": "ACH_26",
@@ -5140,12 +5285,14 @@
       {
         "id": "ACH_27",
         "nombre": "El primero nunca se olvida...",
-        "descripcion": "Crea tu primer objeto."
+        "descripcion": "Crea tu primer objeto.",
+        "rareza": 94.3
       },
       {
         "id": "ACH_28",
         "nombre": "Ah, ¡así es como funciona!",
-        "descripcion": "Modifica tu arma por primera vez."
+        "descripcion": "Modifica tu arma por primera vez.",
+        "rareza": 63.1
       },
       {
         "id": "ACH_29",
@@ -5155,12 +5302,14 @@
       {
         "id": "ACH_30",
         "nombre": "Maestro del parkour",
-        "descripcion": "Consigue la máxima destreza de parkour."
+        "descripcion": "Consigue la máxima destreza de parkour.",
+        "rareza": 17.6
       },
       {
         "id": "ACH_31",
         "nombre": "Maestro de combate",
-        "descripcion": "Consigue la máxima destreza de combate."
+        "descripcion": "Consigue la máxima destreza de combate.",
+        "rareza": 19.7
       },
       {
         "id": "ACH_32",
@@ -5185,27 +5334,32 @@
       {
         "id": "ACH_36",
         "nombre": "Tras la Caída",
-        "descripcion": "Cae de una altura combinada de por lo menos 10 994 metros."
+        "descripcion": "Cae de una altura combinada de por lo menos 10 994 metros.",
+        "rareza": 43.0
       },
       {
         "id": "ACH_37",
         "nombre": "Buenas noches y buena suerte",
-        "descripcion": "Sobrevive a tu primera noche."
+        "descripcion": "Sobrevive a tu primera noche.",
+        "rareza": 78.4
       },
       {
         "id": "ACH_38",
         "nombre": "¡Intocable!",
-        "descripcion": "Mata a 20 enemigos seguidos con armas cuerpo a cuerpo sin sufrir daños."
+        "descripcion": "Mata a 20 enemigos seguidos con armas cuerpo a cuerpo sin sufrir daños.",
+        "rareza": 45.5
       },
       {
         "id": "ACH_39",
         "nombre": "Cazador nocturno",
-        "descripcion": "Mata a un colérico."
+        "descripcion": "Mata a un colérico.",
+        "rareza": 54.9
       },
       {
         "id": "ACH_40",
         "nombre": "Muerte de lejos",
-        "descripcion": "Mata a un escupidor con un arma a distancia."
+        "descripcion": "Mata a un escupidor con un arma a distancia.",
+        "rareza": 32.6
       },
       {
         "id": "ACH_41",
@@ -5215,18 +5369,21 @@
       {
         "id": "ACH_42",
         "nombre": "Dolor de cabeza terminal",
-        "descripcion": "Realiza 50 disparos a la cabeza con un arma a distancia."
+        "descripcion": "Realiza 50 disparos a la cabeza con un arma a distancia.",
+        "rareza": 34.6
       },
       {
         "id": "ACH_43",
         "nombre": "¡Lentorro!",
-        "descripcion": "Escapa del nivel máximo de persecución."
+        "descripcion": "Escapa del nivel máximo de persecución.",
+        "rareza": 34.7
       },
       {
         "id": "ACH_44",
         "nombre": "Ser sociable",
         "descripcion": "Únete a una sesión cooperativa.",
-        "online": true
+        "online": true,
+        "rareza": 59.2
       },
       {
         "id": "ACH_45",
@@ -5257,7 +5414,8 @@
       {
         "id": "ACH_50",
         "nombre": "¡Vas al suelo!",
-        "descripcion": "Realiza 50 eliminaciones."
+        "descripcion": "Realiza 50 eliminaciones.",
+        "rareza": 32.3
       },
       {
         "id": "ACH_51",
@@ -5298,13 +5456,15 @@
         "id": "ACH_58",
         "nombre": "Némesis",
         "descripcion": "Tópate con Skullface.",
-        "dlc": "Bloody Ties"
+        "dlc": "Bloody Ties",
+        "rareza": 27.7
       },
       {
         "id": "ACH_59",
         "nombre": "Accediendo al espectáculo",
         "descripcion": "Llega a Carnage Hall.",
-        "dlc": "Bloody Ties"
+        "dlc": "Bloody Ties",
+        "rareza": 15.4
       },
       {
         "id": "ACH_60",

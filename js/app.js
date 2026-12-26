@@ -70,12 +70,17 @@ function prepararEventos() {
   $("controles").addEventListener("input", repintar);
   $("estanteria").addEventListener("click", ({ target }) => {
     if (target.closest("#abrir-anadir")) $("dialogo-anadir").showModal();
-    else if (target.closest("a") && $("juego").getBoundingClientRect().top < -80) $("juego").scrollIntoView();
   });
-  $("estanteria").addEventListener("pointerover", ({ target }) => {
-    const juego = todosLosJuegos().find((otro) => otro.id === target.closest("a")?.dataset.id);
-    if (juego) precargar(juego);
-  });
+  // Las carátulas, en la estantería y en «Qué jugar hoy», llevan a su juego
+  for (const id of ["estanteria", "hoy"]) {
+    $(id).addEventListener("click", ({ target }) => {
+      if (target.closest("a") && $("juego").getBoundingClientRect().top < -80) $("juego").scrollIntoView();
+    });
+    $(id).addEventListener("pointerover", ({ target }) => {
+      const juego = todosLosJuegos().find((otro) => otro.id === target.closest("a")?.dataset.id);
+      if (juego) precargar(juego);
+    });
+  }
 
   // Objetivos y casillas de la ruta
   $("ver").addEventListener("change", repintar);

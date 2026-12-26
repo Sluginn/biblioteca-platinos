@@ -54,6 +54,7 @@ function pintar() {
   pintarPestanas(juego);
   pintarJuego(juego);
   pintarEstanteria(juego, deLaSaga);
+  pintarHoy();
   pintarRuta(juego);
   pintarLista(juego);
 

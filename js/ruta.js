@@ -5,8 +5,7 @@ function pintarRuta(juego) {
   $("ruta").hidden = !ruta;
   if (!ruta) return;
 
-  const ids = conseguidos(juego);
-  const pasos = ruta.pasos.map((paso) => ({ ...paso, ...calcularPaso(juego, paso, ids) }));
+  const pasos = pasosDe(juego);
   const vueltas = pasos.filter((paso) => paso.porCapitulo);
   const extras = pasos.filter((paso) => !paso.porCapitulo);
   const actual = pasos.find((paso) => !paso.completo);
@@ -49,7 +48,7 @@ const apuntesDe = (capitulo) => (capitulo.apuntes ?? [])
 // La primera casilla sin marcar del primer paso sin completar.
 function ahoraToca(ruta, paso) {
   if (!paso) return `<p><strong>Ruta completada</strong></p>`;
-  const casilla = paso.casillas.find((otra) => !paso.hechas.has(otra.id));
+  const casilla = primeraPendiente(paso);
   const tiempo = paso.conTiempo ? ` Baja de ${casilla.tiempo} para las 3 estrellas.` : "";
   return `${miniatura(paso.apuntes && casilla.figura || ruta.figuras[0].imagen)}
     <p>Ahora toca<strong>${escapar(casilla.nombre)}</strong>${escapar(paso.nombre)}.${tiempo}${paso.apuntes ? apuntesDe(casilla) : ""}</p>`;

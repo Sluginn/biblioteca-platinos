@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="css/estilos.css">
 <script defer src="js/datos.js"></script>
 <script defer src="js/pintar.js"></script>
+<script defer src="js/hoy.js"></script>
 <script defer src="js/ruta.js"></script>
 <script defer src="js/ranking.js"></script>
 <script defer src="js/app.js"></script>
@@ -70,6 +71,13 @@
       </div>
       <ul id="estanteria"></ul>
     </div>
+  </section>
+
+  <!-- Solo sale si hay juegos a medias -->
+  <section class="ancho" id="hoy" aria-labelledby="titulo-hoy" hidden>
+    <h2 id="titulo-hoy">Qué jugar hoy</h2>
+    <p>Lo más asequible de los juegos que tienes a medias. En los de Steam, el logro que más gente ha conseguido de los que te faltan.</p>
+    <ul id="propuestas"></ul>
   </section>
 
   <!-- Solo sale en los juegos que tienen ruta -->

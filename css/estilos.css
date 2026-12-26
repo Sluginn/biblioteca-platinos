@@ -135,7 +135,7 @@ h1 .copa { color: var(--amarillo); }
 /* ---------- Biblioteca: las cajas de los juegos ---------- */
 #biblioteca { grid-area: biblioteca; margin-top: 28px; }
 #controles { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 12px; margin-bottom: 20px; }
-#estanteria { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 20px 16px; }
+#estanteria { display: grid; grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)); gap: 20px 16px; }
 #estanteria a { display: block; text-decoration: none; }
 #estanteria b { display: block; margin: 10px 0 4px; font: 400 20px/1 var(--titulos); }
 .nada { grid-column: 1 / -1; font-weight: 700; }
@@ -153,6 +153,17 @@ h1 .copa { color: var(--amarillo); }
 #estanteria a[aria-current="true"] .caja { outline: 4px solid var(--amarillo); outline-offset: 2px; transform: translateY(-6px); }
 #abrir-anadir { width: 100%; aspect-ratio: 5 / 7; border-style: dashed; font-size: 15px; line-height: 1.2; }
 #abrir-anadir span { display: block; font: 400 40px/1 var(--titulos); }
+
+/* ---------- Qué jugar hoy ---------- */
+#hoy { padding-block: 0 40px; }
+#hoy h2 { font-size: clamp(22px, 2.4vw, 28px); }
+#hoy > p { max-width: 75ch; margin-top: 4px; color: var(--hielo); }
+#propuestas { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-top: 16px; }
+#propuestas a { display: flex; align-items: center; gap: 16px; height: 100%; padding: 14px; border-radius: 12px; background: rgb(0 10 35 / .45); text-decoration: none; font-size: 15px; line-height: 1.35; transition: background .16s; }
+#propuestas a:hover { background: rgb(0 10 35 / .75); }
+#propuestas img { flex: none; width: 72px; height: auto; aspect-ratio: 5 / 7; object-fit: cover; border-radius: 4px; }
+#propuestas strong { display: block; margin-block: 2px; font: 400 20px/1.15 var(--titulos); }
+#propuestas em { display: block; margin-top: 4px; font-style: normal; font-weight: 700; color: var(--amarillo); }
 
 /* ---------- Hojas: la ruta y los objetivos ---------- */
 .hoja { background: var(--hoja); color: var(--tinta); padding-block: clamp(28px, 4vw, 52px); }

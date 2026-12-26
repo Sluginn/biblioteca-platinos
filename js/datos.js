@@ -125,6 +125,13 @@ function calcularPaso(juego, paso, ids) {
   return { casillas, hechas, necesarias: Number(necesarias), completo: conseguido || hechas.size >= necesarias };
 }
 
+function pasosDe(juego) {
+  const ids = conseguidos(juego);
+  return juego.ruta.pasos.map((paso) => ({ ...paso, ...calcularPaso(juego, paso, ids) }));
+}
+
+const primeraPendiente = (paso) => paso.casillas.find((casilla) => !paso.hechas.has(casilla.id));
+
 // ---------- Porcentajes ----------
 
 // Se redondea hacia abajo para no enseñar 100 % si falta algo.
