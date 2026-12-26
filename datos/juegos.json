@@ -2753,6 +2753,305 @@
       "00050000101fb100",
       "00050000101f4d00"
     ],
+    "ruta": {
+      "resumen": "Es un platino fácil, un 3 sobre 10 según la guía: basta una vuelta en Fácil, y nada se puede perder. En Cemu, activa antes el paquete gráfico «Signature Patch», o los Senseis no funcionarán.",
+      "figuras": [
+        {
+          "imagen": "601",
+          "nombre": "King Pen",
+          "para": "Sensei de Agua, del pack de inicio."
+        },
+        {
+          "imagen": "613",
+          "nombre": "Golden Queen",
+          "para": "Sensei de Tierra, del pack de inicio."
+        },
+        {
+          "imagen": "625",
+          "nombre": "Ro-Bow",
+          "para": "Sensei arquero: para el gong sin daño y las 25 rocas."
+        },
+        {
+          "imagen": "608",
+          "nombre": "Ember",
+          "para": "Sensei de Fuego. Cada reino elemental pide un Sensei de su elemento."
+        }
+      ],
+      "pasos": [
+        {
+          "id": "historia",
+          "nombre": "Historia en Fácil",
+          "corto": "Historia",
+          "porCapitulo": true,
+          "historia": true,
+          "apuntes": true,
+          "texto": "Ningún trofeo pide más dificultad, y en Fácil las radios trol tienen más margen.",
+          "metas": {
+            "10": [
+              "savior-of-skylands-vi"
+            ]
+          }
+        },
+        {
+          "id": "trofeos",
+          "nombre": "El trofeo del nivel",
+          "corto": "Trofeo",
+          "porCapitulo": true,
+          "trofeos": true,
+          "apuntes": true,
+          "texto": "Cada nivel tiene uno y sale en esa misma vuelta. Si se te escapa, repite solo ese nivel."
+        },
+        {
+          "id": "estrellas",
+          "nombre": "Las tres estrellas",
+          "corto": "Estrellas",
+          "porCapitulo": true,
+          "texto": "Cada nivel da tres por sus objetivos, que se ven en el menú de pausa. Hacen falta 20: con siete niveles completos te sobra una.",
+          "metas": {
+            "1": [
+              "star-voyager"
+            ],
+            "7": [
+              "whoa-that-s-high"
+            ]
+          }
+        },
+        {
+          "id": "camino",
+          "nombre": "Por el camino",
+          "texto": "Hazlos según te los encuentres. Si al acabar te falta alguno, repite el nivel.",
+          "casillas": [
+            {
+              "id": "just-getting-started",
+              "nombre": "Just Getting Started",
+              "nota": "La primera puerta elemental que abras con un Sensei de ese elemento."
+            },
+            {
+              "id": "sky-chi-for-ye",
+              "nombre": "Sky-Chi for Ye",
+              "nota": "El primer santuario que abras. Pide un Sensei de su mismo estilo de combate."
+            },
+            {
+              "id": "gong-bonger",
+              "nombre": "Gong Bonger",
+              "nota": "Tres gongs. Solo los Senseis pueden tocarlos."
+            },
+            {
+              "id": "k-troll-king",
+              "nombre": "K-TROLL King",
+              "nota": "Para la aguja en la zona amarilla tres veces seguidas."
+            },
+            {
+              "id": "lock-yes",
+              "nombre": "Lock YES!",
+              "nota": "No hace falta coger las tres gemas, pero con ellas te dan un cofre."
+            },
+            {
+              "id": "imagine-all-that-imaginite",
+              "nombre": "Imagine All That Imaginite!",
+              "nota": "Salen de combates, estrellas, cerraduras, radios, gongs, cartas y jefes."
+            }
+          ]
+        },
+        {
+          "id": "mapa",
+          "nombre": "En el mapa y la Academia",
+          "texto": "Para los tres últimos, busca los sitios a los que puedes entrar desde el mapa.",
+          "casillas": [
+            {
+              "id": "self-reflection",
+              "nombre": "Self Reflection",
+              "nota": "Hazte la foto dentro de la Sala de los Selfis y ponla en un marco. A veces no sale con fotos hechas en otro sitio."
+            },
+            {
+              "id": "secret-spelunker",
+              "nombre": "Secret Spelunker",
+              "nota": "Sigue al conejo por el mapa hasta que cave y tírate por el agujero."
+            },
+            {
+              "id": "clash-titan",
+              "nombre": "Clash Titan",
+              "nota": "Diez partidas de cartas en la cabaña del mapa."
+            },
+            {
+              "id": "great-gladiator",
+              "nombre": "Great Gladiator",
+              "nota": "Tres aventuras en Battlefield Blitz, Battleship u Operation: More War."
+            },
+            {
+              "id": "local-liberator",
+              "nombre": "Local Liberator",
+              "nota": "Tres en Calamity City o Trouble Town."
+            },
+            {
+              "id": "no-madness-for-you",
+              "nombre": "No Madness For You!",
+              "nota": "Tres en Mausoleum of Madness o Danger Dungeon."
+            }
+          ]
+        },
+        {
+          "id": "equipo",
+          "nombre": "Nivel y equipo",
+          "texto": "El equipo sale al azar de los cofres de Imaginite: sigue abriéndolos aunque ya tengas los 50.",
+          "casillas": [
+            {
+              "id": "black-belt",
+              "nombre": "Black Belt",
+              "nota": "Se marca solo con el programa abierto. Juega siempre con el mismo Sensei."
+            },
+            {
+              "id": "ooh-rare",
+              "nombre": "Ooh – rare!",
+              "nota": "Tu Imaginator tiene que ser de nivel 2 o más."
+            },
+            {
+              "id": "really-is-epic",
+              "nombre": "Really is Epic",
+              "nota": "Pide nivel 4."
+            },
+            {
+              "id": "not-a-myth-anymore",
+              "nombre": "Not a Myth Anymore!",
+              "nota": "Pide nivel 6."
+            },
+            {
+              "id": "fear-the-gear",
+              "nombre": "Fear the Gear!",
+              "nota": "Arma, casco, hombreras, brazos, piernas y mochila definitivos."
+            }
+          ]
+        }
+      ],
+      "capitulos": [
+        {
+          "id": "cradle-of-creation",
+          "nombre": "Cradle of Creation",
+          "objetivo": "off-and-running",
+          "trofeo": "what-no-damage",
+          "apuntes": [
+            [
+              "What? No Damage",
+              "Completa el desafío del gong, a la derecha, bajo la flecha, sin que te toquen. Ve con ataque a distancia y la barra de Sky-Chi llena; si no sale, vuelve con más nivel."
+            ]
+          ]
+        },
+        {
+          "id": "mushroom-river",
+          "nombre": "Mushroom River",
+          "objetivo": "two-down",
+          "trofeo": "i-ll-take-the-next-one",
+          "apuntes": [
+            [
+              "I'll Take the Next One",
+              "En el segundo tramo de balsas, cuando Eruptor se suba a la tuya, tírate al agua y coge otra. Sale cuando él llega a la orilla y tú sigues flotando."
+            ]
+          ]
+        },
+        {
+          "id": "scholarville",
+          "nombre": "Scholarville",
+          "objetivo": "road-scholar",
+          "trofeo": "demolitionist",
+          "apuntes": [
+            [
+              "Demolitionist",
+              "Golpea 15 cajas y barriles explosivos y espera a que revienten. Hay más del triple."
+            ]
+          ]
+        },
+        {
+          "id": "shellmont-shores",
+          "nombre": "Shellmont Shores",
+          "objetivo": "storm-stopper",
+          "trofeo": "banananas",
+          "apuntes": [
+            [
+              "Banananas",
+              "Cinco racimos: abajo a la derecha del primer círculo giratorio; justo después de él; a la izquierda del muro que vuelas con una bomba; a la izquierda, tras varios círculos más; y pasados los edificios que vuelan."
+            ]
+          ]
+        },
+        {
+          "id": "sky-fortress",
+          "nombre": "Sky Fortress",
+          "objetivo": "battleship-borrower",
+          "trofeo": "wrecking-baller",
+          "apuntes": [
+            [
+              "Wrecking Baller",
+              "Con la bola de demolición, rompe todas las cajas en 30 segundos. Ve de derecha a izquierda, despacio; las que caen al vacío también cuentan. Si fallas, deja que se acabe el tiempo y repites."
+            ]
+          ]
+        },
+        {
+          "id": "fizzland",
+          "nombre": "Fizzland",
+          "objetivo": "fizz-fixer",
+          "trofeo": "fizzy-landscaping",
+          "apuntes": [
+            [
+              "Fizzy Landscaping",
+              "Quita 9 árboles con las botellas gigantes: dos al empezar, a la derecha; tres tras unas plataformas; uno después de coger los glóbulos azul y rojo, y tres unos metros más allá."
+            ]
+          ]
+        },
+        {
+          "id": "golden-arcade",
+          "nombre": "Golden Arcade",
+          "objetivo": "hardcore-gamer",
+          "trofeo": "king-of-cake",
+          "apuntes": [
+            [
+              "King of Cake",
+              "Pasa de 4.000 puntos en el juego de los dulces. Los globos valen más que los caramelos."
+            ]
+          ]
+        },
+        {
+          "id": "dragon-temple",
+          "nombre": "Dragon Temple",
+          "objetivo": "brainwash-buster",
+          "trofeo": "the-ultimate-tourist",
+          "apuntes": [
+            [
+              "The Ultimate Tourist",
+              "Tras el jefe, baja con las alas y párate en todas las islas, también en las pequeñas. Abajo, usa los cañones y el puente de madera."
+            ]
+          ]
+        },
+        {
+          "id": "abandoned-amusement-park",
+          "nombre": "Abandoned Amusement Park",
+          "objetivo": "cake-maker",
+          "trofeo": "no-hill-too-steep",
+          "apuntes": [
+            [
+              "No Hill Too Steep",
+              "En la zona de invierno hay dos sitios donde caen rocas sin parar. Rompe 25 con alguien que ataque de lejos."
+            ]
+          ]
+        },
+        {
+          "id": "the-lair-of-kaos",
+          "nombre": "The Lair of Kaos",
+          "objetivo": "foiled-again",
+          "trofeo": "big-winner",
+          "apuntes": [
+            [
+              "Big Winner",
+              "Tras el ascensor llegas a un pasillo donde los enemigos no se acaban. Quédate venciéndolos hasta que el marcador reviente en 9.999, siempre por delante de Kaos."
+            ]
+          ]
+        }
+      ],
+      "fuentes": [
+        {
+          "nombre": "PSTHC",
+          "url": "https://www.psthc.fr/unjeu/skylanders-imaginators-ps3/guide-trophees.htm"
+        }
+      ]
+    },
     "objetivos": [
       {
         "id": "prolander",
