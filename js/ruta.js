@@ -12,7 +12,7 @@ function pintarRuta(juego) {
 
   poner("ahora", ahoraToca(ruta, actual));
   $("ruta-resumen").textContent = ruta.resumen;
-  poner("figuras", ruta.figuras.map((figura) => `
+  poner("figuras", (ruta.figuras ?? []).map((figura) => `
     <li>${miniatura(figura.imagen)}<span><strong>${escapar(figura.nombre)}</strong>${escapar(figura.para)}</span></li>`).join(""));
   poner("vueltas", vueltas.map((paso) => `
     <li${paso === actual ? ` aria-current="step"` : ""}><h4>${escapar(paso.nombre)}</h4>${cuentaDe(paso)}<p>${escapar(paso.texto)}</p></li>`).join(""));
@@ -26,7 +26,7 @@ function pintarRuta(juego) {
       </ul>
     </section>`).join(""));
   poner("ruta-fuentes", `Ruta hecha con las guías de ${ruta.fuentes.map((fuente) =>
-    `<a href="${enlace(fuente.url)}">${escapar(fuente.nombre)}</a>`).join("; ")}. Los nombres de las zonas están en inglés. Lo que marques aquí se marca solo en los objetivos.`);
+    `<a href="${enlace(fuente.url)}">${escapar(fuente.nombre)}</a>`).join("; ")}. ${escapar(ruta.nota)} Lo que marques aquí se marca solo en los objetivos.`);
 }
 
 const miniatura = (imagen) => `<img src="img/personajes/mini/${escapar(imagen)}.webp" alt="" width="56" height="56" loading="lazy">`;
@@ -50,7 +50,8 @@ function ahoraToca(ruta, paso) {
   if (!paso) return `<p><strong>Ruta completada</strong></p>`;
   const casilla = primeraPendiente(paso);
   const tiempo = paso.conTiempo ? ` Baja de ${casilla.tiempo} para las 3 estrellas.` : "";
-  return `${miniatura(paso.apuntes && casilla.figura || ruta.figuras[0].imagen)}
+  const figura = paso.apuntes && casilla.figura || ruta.figuras?.[0].imagen;
+  return `${figura ? miniatura(figura) : ""}
     <p>Ahora toca<strong>${escapar(casilla.nombre)}</strong>${escapar(paso.nombre)}.${tiempo}${paso.apuntes ? apuntesDe(casilla) : ""}</p>`;
 }
 
@@ -60,12 +61,16 @@ function tablaDeCapitulos(juego, vueltas, actual) {
   const columnas = vueltas.map((paso) => `
     <th role="columnheader" scope="col"${paso === actual ? ` aria-current="step"` : ""}>${escapar(paso.corto)}</th>`).join("");
   const filas = juego.ruta.capitulos.map((capitulo, i) => {
-    const celdas = vueltas.map((paso) => `
-      <td role="cell"><label>${casillaDe(juego, paso, paso.casillas[i], `${capitulo.nombre}, ${paso.nombre}`)}${paso.conTiempo ? escapar(capitulo.tiempo) : ""}</label></td>`).join("");
+    const celdas = vueltas.map((paso) => {
+      const casilla = paso.casillas.find((otra) => otra.capitulo === capitulo.id);
+      if (!casilla) return `<td role="cell"></td>`;
+      return `
+      <td role="cell"><label>${casillaDe(juego, paso, casilla, `${capitulo.nombre}, ${paso.nombre}`)}${paso.conTiempo ? escapar(capitulo.tiempo) : ""}</label></td>`;
+    }).join("");
     const apuntes = capitulo.apuntes ? `<div>${capitulo.figura ? miniatura(capitulo.figura) : ""}<p>${apuntesDe(capitulo)}</p></div>` : "";
     return `
       <tr role="row">
-        <th role="rowheader" scope="row"><div><i>${i + 1}</i><span>${escapar(capitulo.nombre)}${capitulo.jefe ? " <small>Jefe</small>" : ""}</span></div></th>
+        <th role="rowheader" scope="row"><div>${juego.ruta.sinNumeros ? "" : `<i>${i + 1}</i>`}<span>${escapar(capitulo.nombre)}${capitulo.jefe ? " <small>Jefe</small>" : ""}</span></div></th>
         <td role="cell" class="apuntes">${apuntes}</td>${celdas}
       </tr>`;
   }).join("");

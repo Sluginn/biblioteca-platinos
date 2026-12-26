@@ -94,12 +94,14 @@ function conseguidos(juego) {
 
 // ---------- Ruta ----------
 // Algunos juegos tienen una guía por pasos ("ruta"). Cada paso tiene casillas: las suyas o, con "porCapitulo",
-// una por capítulo. Se guardan en progreso.json igual que los objetivos.
+// una por capítulo (si es una lista, solo en esos). Se guardan en progreso.json igual que los objetivos.
 
 function casillasDe(juego, paso) {
   if (!paso.porCapitulo) return paso.casillas;
-  return juego.ruta.capitulos.map((capitulo) => ({
+  const capitulos = juego.ruta.capitulos.filter(({ id }) => paso.porCapitulo === true || paso.porCapitulo.includes(id));
+  return capitulos.map((capitulo) => ({
     ...capitulo,
+    capitulo: capitulo.id,
     // Si el paso es conseguir el trofeo propio de cada capítulo, la casilla es ese objetivo.
     id: paso.trofeos ? capitulo.trofeo : `${paso.id}:${capitulo.id}`,
   }));

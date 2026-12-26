@@ -515,7 +515,8 @@
           "nombre": "Skylanders Wiki",
           "url": "https://skylanderswiki.com/wiki/Time_of_the_Giants"
         }
-      ]
+      ],
+      "nota": "Los nombres de las zonas están en inglés."
     },
     "objetivos": [
       {
@@ -1250,7 +1251,8 @@
           "nombre": "TrueAchievements",
           "url": "https://www.trueachievements.com/game/Skylanders-SWAP-Force/reviews"
         }
-      ]
+      ],
+      "nota": "Los nombres de las zonas están en inglés."
     },
     "objetivos": [
       {
@@ -1798,7 +1800,7 @@
           "corto": "Pesadilla",
           "porCapitulo": true,
           "historia": true,
-          "texto": "Se abre al terminar la historia. Déjala para el final, con las figuras al máximo. No he podido confirmar si vale cambiar la dificultad en tu partida o si pide una nueva.",
+          "texto": "Se abre al terminar la historia. Déjala para el final, con las figuras al máximo. Pide una partida nueva, según el foro de DarkSpyro.",
           "metas": {
             "18": [
               "dream-a-little-nightmare"
@@ -2033,7 +2035,8 @@
           "nombre": "MetaGame",
           "url": "https://metagame.guide/skylanders-trap-team-ps4/trophy-guide"
         }
-      ]
+      ],
+      "nota": "Los nombres de las zonas están en inglés."
     },
     "objetivos": [
       {
@@ -2839,7 +2842,8 @@
           "nombre": "Prima Games",
           "url": "https://primagames.com/eguides/skylanders-superchargers-eguide"
         }
-      ]
+      ],
+      "nota": "Los nombres de las zonas están en inglés."
     },
     "objetivos": [
       {
@@ -3479,7 +3483,8 @@
           "nombre": "PSTHC",
           "url": "https://www.psthc.fr/unjeu/skylanders-imaginators-ps3/guide-trophees.htm"
         }
-      ]
+      ],
+      "nota": "Los nombres de las zonas están en inglés."
     },
     "objetivos": [
       {
@@ -3815,12 +3820,514 @@
         "texto": "17 de los 51 logros son de Red Dead Online. Cuentan para el 100 % y necesitan conexión."
       }
     ],
+    "ruta": {
+      "resumen": "El modo historia sale en una sola partida, pero hay cinco logros que puedes perder: «Echar una mano», «Amistad con beneficios», «Dárselo a los pobres», «Chico de los recados» y, según a quién leas, «Forzar y entrar». Casi todo se cierra al acabar el capítulo 4. Guarda una partida aparte antes de la última misión de cada capítulo.",
+      "pasos": [
+        {
+          "id": "historia",
+          "nombre": "Historia",
+          "corto": "Historia",
+          "porCapitulo": true,
+          "trofeos": true,
+          "apuntes": true,
+          "texto": "Se marca sola con Steam. Antes de cerrar un capítulo, comprueba que has hecho lo que dice su fila."
+        },
+        {
+          "id": "honor",
+          "nombre": "Misiones de honor",
+          "corto": "Honor",
+          "porCapitulo": [
+            "2",
+            "3",
+            "4",
+            "6"
+          ],
+          "metas": {
+            "4": [
+              "Achievement11"
+            ]
+          },
+          "texto": "Son para «Echar una mano» y hay que hacerlas todas. Si no salta, hay quien lo consiguió en el epílogo, repitiendo «Arreglos caseros para principiantes» desde el menú."
+        },
+        {
+          "id": "amistad",
+          "nombre": "Una actividad por campamento",
+          "corto": "Amistad",
+          "porCapitulo": [
+            "2",
+            "3",
+            "4"
+          ],
+          "metas": {
+            "3": [
+              "Achievement14"
+            ]
+          },
+          "texto": "Son para «Amistad con beneficios». Salen al hablar con ellos, a ciertas horas. Si no hay nadie disponible, duerme y prueba al día siguiente."
+        },
+        {
+          "id": "encargos",
+          "nombre": "Cinco encargos del campamento",
+          "texto": "Son para «Chico de los recados»: cinco antes de acabar el capítulo 4. Tienen que pedírtelo ellos, así que date una vuelta por el campamento. Estos son los más fáciles.",
+          "metas": {
+            "5": [
+              "Achievement26"
+            ]
+          },
+          "casillas": [
+            {
+              "id": "encargo:bill",
+              "nombre": "Bill",
+              "nota": "Gomina. En cualquier tienda."
+            },
+            {
+              "id": "encargo:sean",
+              "nombre": "Sean",
+              "nota": "Bourbon de Kentucky. En cualquier tienda. Capítulos 2 y 3."
+            },
+            {
+              "id": "encargo:susan",
+              "nombre": "Susan",
+              "nota": "Dos oréganos. Crece por todo el mapa."
+            },
+            {
+              "id": "encargo:pearson",
+              "nombre": "Pearson",
+              "nota": "Un conejo sin despellejar."
+            },
+            {
+              "id": "encargo:charles",
+              "nombre": "Charles",
+              "nota": "Licor. Lo venden los peristas."
+            },
+            {
+              "id": "encargo:lenny",
+              "nombre": "Lenny",
+              "nota": "Un reloj de bolsillo, en la cabaña de Vetter's Echo, al oeste de la estación Wallace. Cuidado con el oso."
+            },
+            {
+              "id": "encargo:dutch",
+              "nombre": "Dutch",
+              "nota": "Una pipa, en la misma cabaña que el reloj."
+            },
+            {
+              "id": "encargo:hosea",
+              "nombre": "Hosea",
+              "nota": "Dos ginsengs americanos. Capítulo 3."
+            },
+            {
+              "id": "encargo:kieran",
+              "nombre": "Kieran",
+              "nota": "Dos raíces de bardana. Capítulo 3."
+            }
+          ]
+        },
+        {
+          "id": "casas",
+          "nombre": "Cuatro casas con botín",
+          "texto": "Son para «Forzar y entrar». Guarda antes de cada una y no te vayas sin el alijo escondido, que es lo que cuenta. Mejor en los capítulos 2 y 3.",
+          "metas": {
+            "4": [
+              "Achievement16"
+            ]
+          },
+          "casillas": [
+            {
+              "id": "casa:porter",
+              "nombre": "Chez Porter",
+              "nota": "Al norte de Valentine. Ve con Javier en el capítulo 2 y te vale también como actividad. El alijo está arriba, en el granero."
+            },
+            {
+              "id": "casa:lonnie",
+              "nombre": "Choza de Lonnie",
+              "nota": "Al sur de la estación Emerald. Deja a uno vivo y amenázalo: te dirá dónde está."
+            },
+            {
+              "id": "casa:watson",
+              "nombre": "Cabaña de Watson",
+              "nota": "Al noroeste de la estación Wallace. Baja al sótano y coge la escopeta."
+            },
+            {
+              "id": "casa:aberdeen",
+              "nombre": "Granja de cerdos Aberdeen",
+              "nota": "Al sureste del rancho Emerald. Acepta la invitación. El dinero está detrás del cuadro."
+            },
+            {
+              "id": "casa:vanhorn",
+              "nombre": "Mansión Van Horn",
+              "nota": "Al sur de Van Horn, de noche. Si no hay nadie, vuelve otro día."
+            },
+            {
+              "id": "casa:catfish",
+              "nombre": "Catfish Jacksons",
+              "nota": "Al sur de la mansión Braithwaite. Solo después de Prestar dinero y otros pecados V. Amenaza al hijo."
+            },
+            {
+              "id": "casa:willard",
+              "nombre": "Willard's Rest",
+              "nota": "En la esquina noreste. Desde el capítulo 6."
+            }
+          ]
+        },
+        {
+          "id": "marcha",
+          "nombre": "Sobre la marcha",
+          "texto": "El primero se pierde; los demás, no.",
+          "casillas": [
+            {
+              "id": "Achievement19",
+              "nombre": "Dárselo a los pobres",
+              "nota": "Antes de acabar el capítulo 4, que después no hay caja. Puedes darlos poco a poco."
+            },
+            {
+              "id": "Achievement18",
+              "nombre": "Robar a los ricos",
+              "nota": "Registra todos los cuerpos. Lo que ganas vendiendo no cuenta."
+            },
+            {
+              "id": "Achievement34",
+              "nombre": "Caballo leal",
+              "nota": "Quédate siempre el mismo caballo. Dale de comer, cepíllalo y acarícialo."
+            },
+            {
+              "id": "Achievement32",
+              "nombre": "Cargada y preparada",
+              "nota": "Elige un revólver barato y cámbiale todas las piezas en el armero."
+            },
+            {
+              "id": "Achievement31",
+              "nombre": "¡Era ASÍ de grande!",
+              "nota": "Sale solo si vas a por los peces legendarios."
+            },
+            {
+              "id": "Achievement15",
+              "nombre": "El juego está servido",
+              "nota": "Póker, blackjack, dominó y el juego del cuchillo. No hace falta ganar."
+            },
+            {
+              "id": "Achievement28",
+              "nombre": "Autosuficiente",
+              "nota": "Treinta recetas distintas. Más fácil al final, cuando las tienes casi todas."
+            },
+            {
+              "id": "Achievement17",
+              "nombre": "Inteligencia artificial",
+              "nota": "En Saint Denis, desde el capítulo 4. Empieza de día y sigue de noche."
+            },
+            {
+              "id": "Achievement22",
+              "nombre": "Forastero del Oeste",
+              "nota": "Diez cadenas enteras. Las de una sola misión no cuentan."
+            },
+            {
+              "id": "Achievement13",
+              "nombre": "Fiebre del oro",
+              "nota": "Son 70 de 104. Intenta sacarlas la primera vez: al repetir una misión no llevas tus tónicos ni tus armas."
+            }
+          ]
+        },
+        {
+          "id": "animales",
+          "nombre": "Animales",
+          "texto": "Es lo más largo. Ve haciéndolo desde el principio.",
+          "casillas": [
+            {
+              "id": "Achievement30",
+              "nombre": "Zoólogo",
+              "nota": "Con prismáticos, cada especie y sus variantes. Los legendarios no cuentan."
+            },
+            {
+              "id": "Achievement29",
+              "nombre": "A flor de piel",
+              "nota": "Solo los que se despellejan. Hazlo a la vez que «Zoólogo»."
+            },
+            {
+              "id": "Achievement33",
+              "nombre": "Osado",
+              "nota": "Deja que te ataquen y mátalos. Salen a menudo entre la estación Wallace y la cabaña de Watson."
+            }
+          ]
+        },
+        {
+          "id": "final",
+          "nombre": "Para el final",
+          "texto": "Con la historia terminada, sin riesgo de perder nada.",
+          "casillas": [
+            {
+              "id": "Achievement21",
+              "nombre": "Personalidad extrema",
+              "nota": "Se puede desde el final del capítulo 5. Si vas a por el mínimo, espera a terminar: con poco honor pierdes misiones."
+            },
+            {
+              "id": "Achievement23",
+              "nombre": "Recompensado",
+              "nota": "Guarda aparte. Consigue 250 $ de recompensa en los cinco estados a la vez y duerme tres días."
+            },
+            {
+              "id": "Achievement20",
+              "nombre": "Apoquinar",
+              "nota": "Guarda, gasta el dinero y, cuando salte el logro, carga la partida: lo recuperas."
+            },
+            {
+              "id": "Achievement24",
+              "nombre": "Objeto de coleccionista",
+              "nota": "El más corto son las diez tallas de roca."
+            },
+            {
+              "id": "Achievement25",
+              "nombre": "Presentar tus respetos",
+              "nota": "Solo sale al terminar. Busca la guía entonces, que destripa la historia."
+            },
+            {
+              "id": "Achievement27",
+              "nombre": "¡He dicho que es arte!",
+              "nota": "Empieza con las cinco peticiones de caza y termina después de la historia."
+            },
+            {
+              "id": "Achievement12",
+              "nombre": "El mejor del Oeste",
+              "nota": "Pide menos de lo que parece: 50 animales de 178, los nueve desafíos, diez Forasteros… La lista está en Progreso."
+            }
+          ]
+        },
+        {
+          "id": "online",
+          "nombre": "Red Dead Online",
+          "texto": "En diciembre de 2026 los servidores siguen abiertos, con poca gente. No depende de la historia, así que puedes hacerlo cuando quieras.",
+          "casillas": [
+            {
+              "id": "Achievement35",
+              "nombre": "Fuga",
+              "nota": "Completa la introducción."
+            },
+            {
+              "id": "Achievement36",
+              "nombre": "Experto en series",
+              "nota": "Juega una partida de cualquier serie."
+            },
+            {
+              "id": "Achievement37",
+              "nombre": "Mercenario",
+              "nota": "Diez misiones de los personajes del mapa."
+            },
+            {
+              "id": "Achievement51",
+              "nombre": "La unión hace la fuerza",
+              "nota": "Una de esas misiones, con otra persona en tu cuadrilla."
+            },
+            {
+              "id": "Achievement38",
+              "nombre": "Memorable",
+              "nota": "Cinco eventos del Modo Libre."
+            },
+            {
+              "id": "Achievement47",
+              "nombre": "Entre amigos",
+              "nota": "Crear una cuadrilla persistente cuesta 200 $."
+            },
+            {
+              "id": "Achievement44",
+              "nombre": "Todo vale",
+              "nota": "Fastidia una misión del Modo Libre de otra cuadrilla."
+            },
+            {
+              "id": "Achievement40",
+              "nombre": "El mejor",
+              "nota": "MVP tres veces, con cuatro jugadores o más. Mejor si quedas con alguien."
+            },
+            {
+              "id": "Achievement50",
+              "nombre": "Recolección perfecta",
+              "nota": "Recoge 25 hierbas."
+            },
+            {
+              "id": "Achievement49",
+              "nombre": "Venta encarnizada",
+              "nota": "Véndele 20 cosas al carnicero."
+            },
+            {
+              "id": "Achievement46",
+              "nombre": "Sin regulación",
+              "nota": "Fabrica 25 de munición."
+            },
+            {
+              "id": "Achievement48",
+              "nombre": "Maestro creador",
+              "nota": "Fabrica 20 cosas que no sean munición."
+            },
+            {
+              "id": "Achievement45",
+              "nombre": "Como en casa",
+              "nota": "Cinco mejoras del campamento."
+            },
+            {
+              "id": "Achievement41",
+              "nombre": "Un puñado de caballos",
+              "nota": "Cinco caballos a la vez."
+            },
+            {
+              "id": "Achievement39",
+              "nombre": "Abróchate el cinturón",
+              "nota": "Cinco hebillas de oro."
+            },
+            {
+              "id": "Achievement42",
+              "nombre": "Ponte en marcha",
+              "nota": "Llega al nivel 10."
+            },
+            {
+              "id": "Achievement43",
+              "nombre": "Infame",
+              "nota": "Llega al nivel 50. Es el más largo."
+            }
+          ]
+        }
+      ],
+      "capitulos": [
+        {
+          "id": "1",
+          "nombre": "Capítulo 1",
+          "trofeo": "Achievement1",
+          "apuntes": [
+            [
+              "Tranquilo",
+              "Aquí no se pierde ningún logro."
+            ]
+          ]
+        },
+        {
+          "id": "2",
+          "nombre": "Capítulo 2",
+          "trofeo": "Achievement3",
+          "apuntes": [
+            [
+              "Honor",
+              "Prestar dinero y otros pecados I a III, cobrando las tres deudas del mapa; Amor único y verdadero I a III, y Aceite de serpiente bueno y auténtico."
+            ],
+            [
+              "Amistad",
+              "Caza con Charles, robo con Javier o juego del cuchillo con Lenny."
+            ],
+            [
+              "Termina con",
+              "Una amabilidad inusitada."
+            ]
+          ]
+        },
+        {
+          "id": "3",
+          "nombre": "Capítulo 3",
+          "trofeo": "Achievement4",
+          "apuntes": [
+            [
+              "Honor",
+              "El camino del amor verdadero I a III, con Beau Gray en Rhodes, y Prestar dinero y otros pecados IV."
+            ],
+            [
+              "Amistad",
+              "Pesca con Javier o Kieran, o diligencia con Sean o Bill."
+            ],
+            [
+              "Termina con",
+              "Disputas familiares pasadas y presentes."
+            ]
+          ]
+        },
+        {
+          "id": "4",
+          "nombre": "Capítulo 4",
+          "trofeo": "Achievement5",
+          "apuntes": [
+            [
+              "Honor",
+              "Ayuda a un hermano, Todos somos hermanos, La paternidad y otros sueños I y II, y Prestar dinero y otros pecados V. No robes antes en Catfish Jacksons, o puedes perder esta última."
+            ],
+            [
+              "Amistad",
+              "Caza con Pearson, ganado con Uncle, o diligencia con Lenny o Micah."
+            ],
+            [
+              "Último aviso",
+              "La caja de donaciones y los encargos del campamento."
+            ],
+            [
+              "Termina con",
+              "Los bancos: el viejo arte americano."
+            ]
+          ]
+        },
+        {
+          "id": "5",
+          "nombre": "Capítulo 5",
+          "trofeo": "Achievement6",
+          "apuntes": [
+            [
+              "Tranquilo",
+              "Los animales que solo salen aquí no hacen falta para ningún logro."
+            ]
+          ]
+        },
+        {
+          "id": "6",
+          "nombre": "Capítulo 6",
+          "trofeo": "Achievement8",
+          "apuntes": [
+            [
+              "Honor",
+              "Con nivel 4 o más: No busques redención I y II, De hombres y ángeles, El camino del amor verdadero IV y V, Arqueología para principiantes, Honor entre ladrones, Prestar dinero y otros pecados VI y VII, y Sadie Adler, viuda I y II."
+            ],
+            [
+              "Con prisa",
+              "De hombres y ángeles, antes de El bello arte de la conversación. Las demás, antes de Mi último hijo."
+            ],
+            [
+              "Termina con",
+              "Nuestra mejor versión y la siguiente. Guarda antes."
+            ]
+          ]
+        },
+        {
+          "id": "epilogo",
+          "nombre": "Epílogo",
+          "trofeo": "Achievement10",
+          "apuntes": [
+            [
+              "Tranquilo",
+              "Ya no se pierde ningún logro."
+            ]
+          ]
+        }
+      ],
+      "nota": "Los nombres de las misiones son los del español de España.",
+      "sinNumeros": true,
+      "fuentes": [
+        {
+          "nombre": "PowerPyx",
+          "url": "https://www.powerpyx.com/red-dead-redemption-2-trophy-guide/"
+        },
+        {
+          "nombre": "Solo Jugadores",
+          "url": "https://www.solojugadores.com/rdr2-misiones-perdibles/"
+        },
+        {
+          "nombre": "Eliteguías",
+          "url": "https://www.eliteguias.com/guias/r/rdr2/red-dead-redemption-2_solicitudes-objetos.php"
+        },
+        {
+          "nombre": "la comunidad de Steam",
+          "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3269308782"
+        }
+      ]
+    },
     "objetivos": [
       {
         "id": "Achievement1",
         "nombre": "De vuelta al barro",
         "descripcion": "Completa el capítulo 1.",
-        "oculto": true
+        "oculto": true,
+        "incluye": [
+          "Achievement2"
+        ]
       },
       {
         "id": "Achievement2",
@@ -3862,7 +4369,10 @@
         "id": "Achievement8",
         "nombre": "Redención",
         "descripcion": "Completa «Red Dead Redemption».",
-        "oculto": true
+        "oculto": true,
+        "incluye": [
+          "Achievement7"
+        ]
       },
       {
         "id": "Achievement9",
@@ -3874,7 +4384,10 @@
         "id": "Achievement10",
         "nombre": "Verano eterno",
         "descripcion": "Completa el epílogo.",
-        "oculto": true
+        "oculto": true,
+        "incluye": [
+          "Achievement9"
+        ]
       },
       {
         "id": "Achievement11",
@@ -5071,12 +5584,465 @@
         "texto": "4 logros piden jugar en cooperativo. «Poliamor» necesita cuatro jugadores."
       }
     ],
+    "ruta": {
+      "resumen": "Basta con una partida. Casi todas las guías dicen que no se pierde ningún logro, pero termina las secundarias de los Barrios Bajos antes de «El Hoyo»: ahí se van personajes y dejan de salir algunos encuentros. Solo no podrás con cuatro logros, que piden cooperativo.",
+      "pasos": [
+        {
+          "id": "historia",
+          "nombre": "Historia",
+          "corto": "Historia",
+          "porCapitulo": true,
+          "trofeos": true,
+          "apuntes": true,
+          "texto": "Cada tramo tiene su logro y se marca solo. Antes de pasar al siguiente, mira qué conviene dejar hecho."
+        },
+        {
+          "id": "secundarias",
+          "nombre": "Las 44 secundarias",
+          "texto": "En el menú principal, Extras y Estadísticas, está la lista: las hechas salen en gris. Hazlas en tu partida, porque en cooperativo pueden no contar.",
+          "metas": {
+            "3": [
+              "ACH_10"
+            ]
+          },
+          "casillas": [
+            {
+              "id": "sec:barrios",
+              "nombre": "Las de los Barrios Bajos",
+              "nota": "Son 31, contando la siguiente. Antes de «El Hoyo»."
+            },
+            {
+              "id": "sec:bruja",
+              "nombre": "La reina bruja",
+              "nota": "Es la que más se atasca. Si no te da otro encargo, tómate una poción suya fuera de la zona segura y vuelve."
+            },
+            {
+              "id": "sec:vieja",
+              "nombre": "Las de Ciudad Vieja",
+              "nota": "Son 13. Se van abriendo hasta «La Clínica»."
+            }
+          ]
+        },
+        {
+          "id": "cuarentena",
+          "nombre": "Las 8 zonas de cuarentena",
+          "texto": "Holy Year Tunnel y Three Moons Restaurant son de DLC y no cuentan.",
+          "metas": {
+            "8": [
+              "ACH_19"
+            ]
+          },
+          "casillas": [
+            {
+              "id": "zona:turtle",
+              "nombre": "Stuffed Turtle",
+              "nota": "Al norte. La más fácil: cinco paquetes de ayuda."
+            },
+            {
+              "id": "zona:sunny",
+              "nombre": "Sunny Apartments",
+              "nota": "Al sur de la estación de autobuses. Agáchate con el humo y lleva botiquines."
+            },
+            {
+              "id": "zona:parking",
+              "nombre": "Underground Parking",
+              "nota": "Al este de la estación. La más difícil de los Barrios Bajos: no hagas ruido."
+            },
+            {
+              "id": "zona:tunnel",
+              "nombre": "Bright Mountain Tunnel",
+              "nota": "Al final de la vía del tren, hacia el sur."
+            },
+            {
+              "id": "zona:chemical",
+              "nombre": "Chemical Storage",
+              "nota": "En el extremo oeste. Se abre durante «Pacto con Rais»."
+            },
+            {
+              "id": "zona:dragon",
+              "nombre": "Striped Dragon Hotel",
+              "nota": "Ciudad Vieja. Cinco paquetes."
+            },
+            {
+              "id": "zona:lot",
+              "nombre": "Parking Lot",
+              "nota": "Ciudad Vieja, al oeste del bar 24 horas. Mata a los 45 infectados."
+            },
+            {
+              "id": "zona:antalya",
+              "nombre": "New Antalya Apartments",
+              "nota": "Ciudad Vieja, en el borde sur. Cuatro paquetes."
+            }
+          ]
+        },
+        {
+          "id": "mapa",
+          "nombre": "Por el mapa",
+          "texto": "Ve haciéndolos de camino a las misiones.",
+          "casillas": [
+            {
+              "id": "ACH_20",
+              "nombre": "A salvo",
+              "nota": "Son 17: 12 en los Barrios Bajos y 5 en Ciudad Vieja. Solo cuentan las que limpias tú, no las que abre una misión."
+            },
+            {
+              "id": "ACH_13",
+              "nombre": "Homo Homini Lupus Est",
+              "nota": "Hazlo en los Barrios Bajos: tras «El Hoyo» solo salen en los tejados de Ciudad Vieja, y menos."
+            },
+            {
+              "id": "ACH_12",
+              "nombre": "Estamos todos juntos en esto",
+              "nota": "Encuentros al azar. Donde más salen es en los Barrios Bajos."
+            },
+            {
+              "id": "ACH_11",
+              "nombre": "Recuperación de catástrofes",
+              "nota": "Aviones a las 10:00 y a las 16:00. Stuffed Turtle da cinco cada vez que entras. Llévalos al intendente."
+            },
+            {
+              "id": "ACH_15",
+              "nombre": "Soy un corredor y un luchador",
+              "nota": "Mezcla los que quieras. En los de Agilidad, usar el garfio te hace fallar."
+            },
+            {
+              "id": "ACH_45",
+              "nombre": "Todo por escrito",
+              "nota": "Son 67: 34 notas, 17 diarios y 16 grabaciones. Coge la nota 34 antes de acabar «Zona de aficionados»."
+            }
+          ]
+        },
+        {
+          "id": "noche",
+          "nombre": "De noche",
+          "texto": "Duerme en una zona segura hasta que anochezca y no te alejes mucho de ella.",
+          "casillas": [
+            {
+              "id": "ACH_36",
+              "nombre": "Fiesta de graduación",
+              "nota": "Tras la segunda caja de «Suministro aéreo»: deja que la persecución suba a 2 y llega a la Torre o a una zona segura."
+            },
+            {
+              "id": "ACH_50",
+              "nombre": "Caída interminable",
+              "nota": "Corre por el puente roto y salta al mar desde el final."
+            },
+            {
+              "id": "ACH_14",
+              "nombre": "Cacería de liebres",
+              "nota": "Desde «Hermanos». Hay uno al oeste de la Torre, junto a una farmacia. Apaga la linterna para acercarte."
+            },
+            {
+              "id": "ACH_27",
+              "nombre": "Boquiabierto",
+              "nota": "Con un arma de fuego, al lado de una zona segura."
+            },
+            {
+              "id": "ACH_33",
+              "nombre": "Cegado por la luz",
+              "nota": "Con la linterna ultravioleta o con bengalas. Las trampas no cuentan."
+            },
+            {
+              "id": "ACH_37",
+              "nombre": "¡Iluminación!",
+              "nota": "En las dos trampas de luz de la carretera que pasa al sur de la Torre."
+            }
+          ]
+        },
+        {
+          "id": "combate",
+          "nombre": "Trampas y combate",
+          "texto": "Los petardos juntan a los zombis donde tú quieras.",
+          "casillas": [
+            {
+              "id": "ACH_24",
+              "nombre": "¡Todos a bailar!",
+              "nota": "Junta a cinco en un charco con un cable y dale al interruptor."
+            },
+            {
+              "id": "ACH_29",
+              "nombre": "Barbacoa",
+              "nota": "Préndele fuego con un molotov y mándalo de una patada a los pinchos."
+            },
+            {
+              "id": "ACH_32",
+              "nombre": "¡Electrificado!",
+              "nota": "Pide la habilidad de las vallas eléctricas, Superviviente 7."
+            },
+            {
+              "id": "ACH_35",
+              "nombre": "Maestro de judo",
+              "nota": "El gancho se aprende con Agilidad 3."
+            },
+            {
+              "id": "ACH_34",
+              "nombre": "Altos vuelos",
+              "nota": "Golpe terrestre se aprende con Potencia 7."
+            },
+            {
+              "id": "ACH_48",
+              "nombre": "Fontanero",
+              "nota": "Pide Agilidad 4 y Potencia 10. Guarda una llave inglesa."
+            },
+            {
+              "id": "ACH_25",
+              "nombre": "Intocable",
+              "nota": "De día, a distancia y solo contra zombis lentos."
+            },
+            {
+              "id": "ACH_26",
+              "nombre": "¡Esto es Harraaaan!",
+              "nota": "En los tejados de Ciudad Vieja sale solo."
+            },
+            {
+              "id": "ACH_28",
+              "nombre": "Cierra el pico",
+              "nota": "Corre hacia él y pulsa el botón que sale. Hay uno en «Rostro público»."
+            },
+            {
+              "id": "ACH_30",
+              "nombre": "Balón prisionero",
+              "nota": "Estrellas y cuchillos arrojadizos, a la cabeza."
+            },
+            {
+              "id": "ACH_31",
+              "nombre": "Club de tiro de Harran",
+              "nota": "Déjalo para más adelante: al principio casi no hay armas ni munición."
+            },
+            {
+              "id": "ACH_49",
+              "nombre": "Espada de Gabriel",
+              "nota": "Con el plano Puke'N'Nuke, al noreste de los Barrios Bajos."
+            }
+          ]
+        },
+        {
+          "id": "contadores",
+          "nombre": "Contadores y niveles",
+          "texto": "Salen casi solos. Mira al final cuáles te faltan.",
+          "casillas": [
+            {
+              "id": "ACH_40",
+              "nombre": "Ábrete, Sésamo",
+              "nota": "Fabrica ganzúas desde el principio."
+            },
+            {
+              "id": "ACH_39",
+              "nombre": "Maestro artesano",
+              "nota": "Lo más barato son las ganzúas."
+            },
+            {
+              "id": "ACH_18",
+              "nombre": "Sociedad mercantil",
+              "nota": "Vende algo caro, vuelve a comprarlo y repite."
+            },
+            {
+              "id": "ACH_21",
+              "nombre": "Filípides",
+              "nota": "Sale solo."
+            },
+            {
+              "id": "ACH_22",
+              "nombre": "Monte Everest",
+              "nota": "Trepando a mano: el garfio no cuenta. Sube y baja una torre alta."
+            },
+            {
+              "id": "ACH_41",
+              "nombre": "Todo el mundo conoce a Kyle",
+              "nota": "Sale con las misiones."
+            },
+            {
+              "id": "ACH_42",
+              "nombre": "La leyenda de Harran",
+              "nota": "Paquetes de ayuda, rescates y desafíos. Morir te quita puntos."
+            },
+            {
+              "id": "ACH_43",
+              "nombre": "Ágil",
+              "nota": "Corre y trepa de noche: da el doble."
+            },
+            {
+              "id": "ACH_44",
+              "nombre": "Fuerte",
+              "nota": "Sale peleando."
+            }
+          ]
+        },
+        {
+          "id": "cooperativo",
+          "nombre": "En cooperativo",
+          "texto": "Pide conexión. Los tres primeros salen con una persona más; «Poliamor», con otras tres.",
+          "casillas": [
+            {
+              "id": "ACH_46",
+              "nombre": "Yo te cubro",
+              "nota": "Lo más rápido es repetir juntos Stuffed Turtle."
+            },
+            {
+              "id": "ACH_17",
+              "nombre": "Mundial de Atletismo de Harran",
+              "nota": "Perder también cuenta. Pon la frecuencia de las competiciones al máximo."
+            },
+            {
+              "id": "ACH_16",
+              "nombre": "El 7 de la suerte",
+              "nota": "El empate cuenta como victoria para todos."
+            },
+            {
+              "id": "ACH_47",
+              "nombre": "Poliamor",
+              "nota": "Dejad cinco secundarias listas para entregar y entregadlas juntos, por ejemplo Pirómano o Gaseados. Si uno se va, se empieza de cero."
+            }
+          ]
+        }
+      ],
+      "capitulos": [
+        {
+          "id": "despertar",
+          "nombre": "Despertar y Apagón",
+          "trofeo": "ACH_1",
+          "apuntes": [
+            [
+              "De paso",
+              "Recoge metal y fabrica ganzúas: suben «Maestro artesano» y «Ábrete, Sésamo»."
+            ]
+          ]
+        },
+        {
+          "id": "pacto",
+          "nombre": "Suministro aéreo y Pacto con Rais",
+          "trofeo": "ACH_2",
+          "apuntes": [
+            [
+              "Día de la madre",
+              "Habla con Gazi antes de coger las pastillas, o la misión se puede quedar atascada."
+            ],
+            [
+              "De noche",
+              "«Fiesta de graduación» sale en la segunda caja."
+            ]
+          ]
+        },
+        {
+          "id": "hoyo",
+          "nombre": "Hermanos y El Hoyo",
+          "trofeo": "ACH_3",
+          "apuntes": [
+            [
+              "Antes de Hermanos",
+              "Termina Nace un bebé y Cañones eléctricos."
+            ],
+            [
+              "Antes de El Hoyo",
+              "Acaba las demás secundarias de los Barrios Bajos, sobre todo Manual de supervivencia de Zombilandia. El límite es hablar con Brecken al volver a la Torre."
+            ],
+            [
+              "También",
+              "Adelanta los rescates de los hombres de Rais y los paquetes de los aviones."
+            ]
+          ]
+        },
+        {
+          "id": "salvadores",
+          "nombre": "Los Salvadores",
+          "trofeo": "ACH_4",
+          "apuntes": [
+            [
+              "Antes de irte",
+              "Acepta lo que te quede en los Barrios Bajos: hay quien ya no pudo cogerlo al volver."
+            ]
+          ]
+        },
+        {
+          "id": "rostro",
+          "nombre": "De los rescoldos a Rostro público",
+          "trofeo": "ACH_5",
+          "apuntes": [
+            [
+              "Zona de aficionados",
+              "Coge la nota 34 en la sala de emisión antes de acabarla: luego puede que no te dejen entrar."
+            ],
+            [
+              "Puestos",
+              "Son dos sitios y solo se entra una vez. Regístralo todo."
+            ]
+          ]
+        },
+        {
+          "id": "museo",
+          "nombre": "Encuentro y El Museo",
+          "trofeo": "ACH_6",
+          "apuntes": [
+            [
+              "Rupert",
+              "Su cadena se abre tras Educación superior: Poción curativa, Bloques para el niño, Mazmorra y Trol."
+            ]
+          ]
+        },
+        {
+          "id": "antena",
+          "nombre": "Retransmisión",
+          "trofeo": "ACH_8",
+          "apuntes": [
+            [
+              "Al terminar",
+              "Se abre Botadura, que también cuenta como secundaria."
+            ]
+          ]
+        },
+        {
+          "id": "clinica",
+          "nombre": "La Clínica",
+          "trofeo": "ACH_7",
+          "apuntes": [
+            [
+              "Al terminar",
+              "Ishaq te da las dos últimas: ¿Eres creyente? y La sombra del rey."
+            ]
+          ]
+        },
+        {
+          "id": "extraccion",
+          "nombre": "Extracción",
+          "trofeo": "ACH_9",
+          "apuntes": [
+            [
+              "Sin vuelta atrás",
+              "Una vez dentro no hay secundarias ni cooperativo hasta los créditos. Después sigues jugando con todo abierto."
+            ]
+          ]
+        }
+      ],
+      "nota": "Los sitios del mapa están en inglés.",
+      "fuentes": [
+        {
+          "nombre": "Hundopath",
+          "url": "https://hundopath.com/games/dying-light/guide/trophies"
+        },
+        {
+          "nombre": "la comunidad de Steam",
+          "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2882328771"
+        },
+        {
+          "nombre": "TrueAchievements",
+          "url": "https://www.trueachievements.com/a196644/the-whole-story-achievement"
+        },
+        {
+          "nombre": "Eliteguías",
+          "url": "https://www.eliteguias.com/trucos/d/dying-light.php"
+        }
+      ]
+    },
     "objetivos": [
       {
         "id": "ACH_1",
         "nombre": "Salto mortal",
         "descripcion": "Salta desde la grúa.",
-        "oculto": true
+        "oculto": true,
+        "incluye": [
+          "ACH_23",
+          "ACH_38"
+        ]
       },
       {
         "id": "ACH_2",

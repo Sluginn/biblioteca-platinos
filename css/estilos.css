@@ -215,6 +215,7 @@ h1 .copa { color: var(--amarillo); }
 #ahora p { font-weight: 600; max-width: 70ch; }
 #ahora strong { margin-block: 2px 4px; color: var(--amarillo); font: 400 clamp(26px, 3vw, 36px)/1.05 var(--titulos); }
 
+#figuras:empty { display: none; }
 #figuras { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px 28px; margin-top: 22px; }
 #figuras li { display: flex; align-items: center; gap: 12px; color: var(--suave); line-height: 1.35; }
 #figuras img { flex: none; width: 76px; height: 76px; object-fit: contain; }

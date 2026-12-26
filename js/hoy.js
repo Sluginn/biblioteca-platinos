@@ -23,10 +23,10 @@ function calcularPropuestas() {
     .slice(0, PROPUESTAS);
 }
 
-// Si el juego tiene ruta, lo que toca en ella. Si no, su logro pendiente más común,
-// sin contar los ocultos ni los que piden jugar con más gente.
+// En los de Steam, el logro pendiente más común, sin contar los ocultos ni los que piden jugar
+// con más gente. En los demás no se sabe cuánta gente los tiene: sale lo que toca en la ruta.
 function siguienteDe(juego) {
-  if (juego.ruta) {
+  if (juego.ruta && !juego.steam) {
     const paso = pasosDe(juego).find((otro) => !otro.completo);
     return paso && { nombre: primeraPendiente(paso).nombre, texto: paso.nombre };
   }

@@ -90,16 +90,18 @@ Para que un juego de Steam se marque solo, pon su número en `steam` (está en l
 
 ## Qué jugar hoy
 
-De los juegos que tienes a medias, enseña tres propuestas. Si un juego tiene ruta, propone lo que toca en ella. Si no, el logro pendiente con más `rareza`: el porcentaje de jugadores que lo tiene en Steam, apuntado en `juegos.json` el 26 de diciembre de 2026. No propone los ocultos, los de DLC ni los que piden jugar con más gente.
+De los juegos que tienes a medias, enseña tres propuestas. En los de Steam propone el logro pendiente con más `rareza`: el porcentaje de jugadores que lo tiene, apuntado en `juegos.json` el 26 de diciembre de 2026. En los demás, lo que toca en su ruta. No propone los ocultos, los de DLC ni los que piden jugar con más gente.
 
 El último juego que has abierto sale el primero. Los demás, de más a menos gente que tiene ese logro.
 
 ## Ruta al 100 %
 
-Un juego puede llevar en `ruta` una guía por pasos, con casillas para no repetir niveles. De momento la tienen los cinco juegos de Skylanders.
+Un juego puede llevar en `ruta` una guía por pasos, con casillas para no repetir niveles. De momento la tienen los cinco juegos de Skylanders, Dying Light y Red Dead Redemption 2.
 
 - `capitulos`: los niveles, con lo que hay que hacer en cada uno (`apuntes`, pares de título y texto) y, si hace falta, el tiempo de las 3 estrellas en contrarreloj (`tiempo`).
-- `pasos`: con `porCapitulo`, el paso tiene una casilla por capítulo y sale como columna de la tabla. Los demás llevan su lista de `casillas`.
+- `pasos`: con `"porCapitulo": true`, el paso tiene una casilla por capítulo y sale como columna de la tabla. Si es una lista, como `["2", "3"]`, solo la tienen esos capítulos. Los demás pasos llevan su lista de `casillas`.
+- En los juegos de Steam, una casilla con el `id` de un logro se marca sola al conseguirlo.
+- `figuras`, las que hacen falta en los Skylanders; `nota`, una aclaración sobre los nombres; y `sinNumeros`, para que la tabla no numere los capítulos.
 - `trofeos`: en ese paso, la casilla de cada capítulo es su propio trofeo (`trofeo`).
 - `metas`: los objetivos que se cumplen al marcar cierto número de casillas. `{ "3": ["speed-demon"] }` quiere decir que con tres se consigue «Speed Demon».
 
