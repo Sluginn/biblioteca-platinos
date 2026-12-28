@@ -8,8 +8,9 @@ const WEB_DEL_PC = "http://localhost:8765/";
 
 // Zero usa los nombres de la lista de figuras de Cemu. Algunos se escriben de otra forma.
 const BIEN_ESCRITOS = {
-  "Bushwack": "Bushwhack", "Cobra Candabra": "Cobra Cadabra", "Deja Vu": "Déjà Vu", "Hurricane Jet Vac": "Hurricane Jet-Vac",
-  "Jet Vac": "Jet-Vac", "Ka Boom": "Ka-Boom", "Lob Star": "Lob-Star", "Pet Vac": "Pet-Vac", "Wind Up": "Wind-Up",
+  "Bushwack": "Bushwhack", "Cobra Candabra": "Cobra Cadabra", "Deja Vu": "Déjà Vu", "Dino Rang": "Dino-Rang",
+  "Drill Seargeant": "Drill Sergeant", "Hurricane Jet Vac": "Hurricane Jet-Vac", "Jet Vac": "Jet-Vac", "Ka Boom": "Ka-Boom",
+  "Lob Star": "Lob-Star", "Pet Vac": "Pet-Vac", "Wham Shell": "Wham-Shell", "Wind Up": "Wind-Up",
 };
 const bienEscrito = (nombre) => BIEN_ESCRITOS[nombre] ?? nombre;
 
