@@ -1,6 +1,6 @@
 {
-  "actualizado": "2026-12-28T23:42",
-  "ultimo": "red-dead-redemption-2",
+  "actualizado": "2026-12-28T23:53",
+  "ultimo": "skylanders-giants",
   "juegos": {
     "red-dead-redemption-2": {
       "minutos": 991,
@@ -17,22 +17,32 @@
     "dying-light": {
       "minutos": 133,
       "ultima": "2026-08-31"
+    },
+    "skylanders-giants": {
+      "minutos": 1,
+      "veces": 5,
+      "ultima": "2026-12-28"
+    },
+    "skylanders-swap-force": {
+      "minutos": 0,
+      "veces": 1,
+      "ultima": "2026-12-28"
     }
   },
   "uso": {},
   "figuras": [
     {
-      "clave": "100-0",
-      "id": 100,
-      "nombre": "Jet Vac",
+      "clave": "32-0",
+      "id": 32,
+      "nombre": "Cynder",
       "nivel": 1,
       "oro": 0,
       "segundos": 0
     },
     {
-      "clave": "32-6145",
-      "id": 32,
-      "nombre": "Series 2 Cynder",
+      "clave": "100-0",
+      "id": 100,
+      "nombre": "Jet Vac",
       "nivel": 1,
       "oro": 0,
       "segundos": 0
