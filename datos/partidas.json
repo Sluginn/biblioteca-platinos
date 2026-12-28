@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-24T20:13",
+  "actualizado": "2026-12-28T23:42",
   "ultimo": "red-dead-redemption-2",
   "juegos": {
     "red-dead-redemption-2": {
@@ -20,5 +20,30 @@
     }
   },
   "uso": {},
-  "figuras": []
+  "figuras": [
+    {
+      "clave": "100-0",
+      "id": 100,
+      "nombre": "Jet Vac",
+      "nivel": 1,
+      "oro": 0,
+      "segundos": 0
+    },
+    {
+      "clave": "32-6145",
+      "id": 32,
+      "nombre": "Series 2 Cynder",
+      "nivel": 1,
+      "oro": 0,
+      "segundos": 0
+    },
+    {
+      "clave": "112-0",
+      "id": 112,
+      "nombre": "Tree Rex",
+      "nivel": 1,
+      "oro": 0,
+      "segundos": 0
+    }
+  ]
 }
