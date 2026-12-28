@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-28T23:53",
+  "actualizado": "2026-12-29T00:49",
   "ultimo": "skylanders-giants",
   "juegos": {
     "red-dead-redemption-2": {
@@ -19,8 +19,8 @@
       "ultima": "2026-08-31"
     },
     "skylanders-giants": {
-      "minutos": 1,
-      "veces": 5,
+      "minutos": 38,
+      "veces": 6,
       "ultima": "2026-12-28"
     },
     "skylanders-swap-force": {
@@ -29,12 +29,55 @@
       "ultima": "2026-12-28"
     }
   },
-  "uso": {},
+  "uso": {
+    "skylanders-giants": {
+      "112-0": {
+        "segundos": 10,
+        "nivel": 1
+      },
+      "26-0": {
+        "segundos": 57,
+        "nivel": 1
+      },
+      "5-0": {
+        "segundos": 4,
+        "nivel": 1
+      },
+      "114-0": {
+        "segundos": 4,
+        "nivel": 1
+      }
+    }
+  },
   "figuras": [
+    {
+      "clave": "106-0",
+      "id": 106,
+      "nombre": "Chill",
+      "nivel": 1,
+      "oro": 0,
+      "segundos": 0
+    },
     {
       "clave": "32-0",
       "id": 32,
       "nombre": "Cynder",
+      "nivel": 1,
+      "oro": 0,
+      "segundos": 0
+    },
+    {
+      "clave": "114-0",
+      "id": 114,
+      "nombre": "Eye Brawl",
+      "nivel": 1,
+      "oro": 0,
+      "segundos": 4
+    },
+    {
+      "clave": "103-0",
+      "id": 103,
+      "nombre": "Flashwing",
       "nivel": 1,
       "oro": 0,
       "segundos": 0
@@ -48,12 +91,28 @@
       "segundos": 0
     },
     {
+      "clave": "26-0",
+      "id": 26,
+      "nombre": "Stealth Elf",
+      "nivel": 1,
+      "oro": 0,
+      "segundos": 57
+    },
+    {
+      "clave": "5-0",
+      "id": 5,
+      "nombre": "Terrafin",
+      "nivel": 1,
+      "oro": 0,
+      "segundos": 4
+    },
+    {
       "clave": "112-0",
       "id": 112,
       "nombre": "Tree Rex",
       "nivel": 1,
-      "oro": 0,
-      "segundos": 0
+      "oro": 119,
+      "segundos": 10
     }
   ]
 }
