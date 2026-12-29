@@ -1,6 +1,6 @@
 {
-  "actualizado": "2026-12-29T00:49",
-  "ultimo": "skylanders-giants",
+  "actualizado": "2026-12-29T17:22",
+  "ultimo": "skylanders-swap-force",
   "juegos": {
     "red-dead-redemption-2": {
       "minutos": 991,
@@ -24,9 +24,9 @@
       "ultima": "2026-12-28"
     },
     "skylanders-swap-force": {
-      "minutos": 0,
-      "veces": 1,
-      "ultima": "2026-12-28"
+      "minutos": 79,
+      "veces": 4,
+      "ultima": "2026-12-29"
     }
   },
   "uso": {
@@ -47,16 +47,130 @@
         "segundos": 4,
         "nivel": 1
       }
+    },
+    "skylanders-swap-force": {
+      "1005-0": {
+        "segundos": 180,
+        "nivel": 1
+      },
+      "2005-0": {
+        "segundos": 1424,
+        "nivel": 3
+      },
+      "1014-0": {
+        "segundos": 914,
+        "nivel": 1
+      },
+      "2014-0": {
+        "segundos": 87,
+        "nivel": 1
+      },
+      "1002-0": {
+        "segundos": 14,
+        "nivel": 1
+      },
+      "2002-0": {
+        "segundos": 166,
+        "nivel": 1
+      },
+      "106-0": {
+        "segundos": 7,
+        "nivel": 1
+      },
+      "1008-0": {
+        "segundos": 14,
+        "nivel": 1
+      },
+      "2008-0": {
+        "segundos": 90,
+        "nivel": 1
+      },
+      "1013-0": {
+        "segundos": 180,
+        "nivel": 1
+      },
+      "2013-0": {
+        "segundos": 60,
+        "nivel": 1
+      },
+      "1001-0": {
+        "segundos": 360,
+        "nivel": 1
+      },
+      "2001-0": {
+        "segundos": 382,
+        "nivel": 1
+      },
+      "1015-0": {
+        "segundos": 540,
+        "nivel": 1
+      },
+      "2015-0": {
+        "segundos": 60,
+        "nivel": 1
+      },
+      "105-0": {
+        "segundos": 7,
+        "nivel": 1
+      },
+      "1004-0": {
+        "segundos": 840,
+        "nivel": 1
+      },
+      "2004-0": {
+        "segundos": 480,
+        "nivel": 1
+      },
+      "1011-0": {
+        "segundos": 60,
+        "nivel": 1
+      },
+      "2009-0": {
+        "segundos": 1320,
+        "nivel": 2
+      },
+      "1006-0": {
+        "segundos": 134,
+        "nivel": 1
+      },
+      "2006-0": {
+        "segundos": 136,
+        "nivel": 1
+      },
+      "112-0": {
+        "segundos": 17,
+        "nivel": 1
+      },
+      "1007-0": {
+        "segundos": 900,
+        "nivel": 1
+      }
     }
   },
   "figuras": [
+    {
+      "clave": "1004-0",
+      "id": 1004,
+      "nombre": "Blast Zone (abajo)",
+      "nivel": 1,
+      "oro": 0,
+      "segundos": 840
+    },
+    {
+      "clave": "2004-0",
+      "id": 2004,
+      "nombre": "Blast Zone (arriba)",
+      "nivel": 1,
+      "oro": 0,
+      "segundos": 480
+    },
     {
       "clave": "106-0",
       "id": 106,
       "nombre": "Chill",
       "nivel": 1,
-      "oro": 0,
-      "segundos": 0
+      "oro": 11,
+      "segundos": 7
     },
     {
       "clave": "32-0",
@@ -75,12 +189,108 @@
       "segundos": 4
     },
     {
+      "clave": "1005-0",
+      "id": 1005,
+      "nombre": "Fire Kraken (abajo)",
+      "nivel": 1,
+      "oro": 0,
+      "segundos": 180
+    },
+    {
+      "clave": "2005-0",
+      "id": 2005,
+      "nombre": "Fire Kraken (arriba)",
+      "nivel": 3,
+      "oro": 1800,
+      "segundos": 1424
+    },
+    {
       "clave": "103-0",
       "id": 103,
       "nombre": "Flashwing",
       "nivel": 1,
       "oro": 0,
       "segundos": 0
+    },
+    {
+      "clave": "1001-0",
+      "id": 1001,
+      "nombre": "Free Ranger (abajo)",
+      "nivel": 1,
+      "oro": 0,
+      "segundos": 360
+    },
+    {
+      "clave": "2001-0",
+      "id": 2001,
+      "nombre": "Free Ranger (arriba)",
+      "nivel": 1,
+      "oro": 87,
+      "segundos": 382
+    },
+    {
+      "clave": "1014-0",
+      "id": 1014,
+      "nombre": "Freeze Blade (abajo)",
+      "nivel": 1,
+      "oro": 0,
+      "segundos": 914
+    },
+    {
+      "clave": "2014-0",
+      "id": 2014,
+      "nombre": "Freeze Blade (arriba)",
+      "nivel": 1,
+      "oro": 5,
+      "segundos": 87
+    },
+    {
+      "clave": "3004-0",
+      "id": 3004,
+      "nombre": "Fryno",
+      "nivel": 1,
+      "oro": 0,
+      "segundos": 0
+    },
+    {
+      "clave": "1007-0",
+      "id": 1007,
+      "nombre": "Grilla Drilla (abajo)",
+      "nivel": 1,
+      "oro": 0,
+      "segundos": 900
+    },
+    {
+      "clave": "2007-0",
+      "id": 2007,
+      "nombre": "Grilla Drilla (arriba)",
+      "nivel": 1,
+      "oro": 0,
+      "segundos": 0
+    },
+    {
+      "clave": "1008-0",
+      "id": 1008,
+      "nombre": "Hoot Loop (abajo)",
+      "nivel": 1,
+      "oro": 0,
+      "segundos": 14
+    },
+    {
+      "clave": "2008-0",
+      "id": 2008,
+      "nombre": "Hoot Loop (arriba)",
+      "nivel": 1,
+      "oro": 0,
+      "segundos": 90
+    },
+    {
+      "clave": "105-0",
+      "id": 105,
+      "nombre": "Hot Dog",
+      "nivel": 1,
+      "oro": 0,
+      "segundos": 7
     },
     {
       "clave": "100-0",
@@ -91,12 +301,76 @@
       "segundos": 0
     },
     {
+      "clave": "1010-0",
+      "id": 1010,
+      "nombre": "Magna Charge (abajo)",
+      "nivel": 1,
+      "oro": 0,
+      "segundos": 0
+    },
+    {
+      "clave": "1013-0",
+      "id": 1013,
+      "nombre": "Rattle Shake (abajo)",
+      "nivel": 1,
+      "oro": 0,
+      "segundos": 180
+    },
+    {
+      "clave": "2013-0",
+      "id": 2013,
+      "nombre": "Rattle Shake (arriba)",
+      "nivel": 1,
+      "oro": 0,
+      "segundos": 60
+    },
+    {
+      "clave": "1002-0",
+      "id": 1002,
+      "nombre": "Rubble Rouser (abajo)",
+      "nivel": 1,
+      "oro": 0,
+      "segundos": 14
+    },
+    {
+      "clave": "2002-0",
+      "id": 2002,
+      "nombre": "Rubble Rouser (arriba)",
+      "nivel": 1,
+      "oro": 66,
+      "segundos": 166
+    },
+    {
+      "clave": "1011-0",
+      "id": 1011,
+      "nombre": "Spy Rise (abajo)",
+      "nivel": 1,
+      "oro": 0,
+      "segundos": 60
+    },
+    {
       "clave": "26-0",
       "id": 26,
       "nombre": "Stealth Elf",
       "nivel": 1,
       "oro": 0,
       "segundos": 57
+    },
+    {
+      "clave": "1006-0",
+      "id": 1006,
+      "nombre": "Stink Bomb (abajo)",
+      "nivel": 1,
+      "oro": 0,
+      "segundos": 134
+    },
+    {
+      "clave": "2006-0",
+      "id": 2006,
+      "nombre": "Stink Bomb (arriba)",
+      "nivel": 1,
+      "oro": 26,
+      "segundos": 136
     },
     {
       "clave": "5-0",
@@ -107,12 +381,44 @@
       "segundos": 4
     },
     {
+      "clave": "107-0",
+      "id": 107,
+      "nombre": "Thumpback",
+      "nivel": 1,
+      "oro": 0,
+      "segundos": 0
+    },
+    {
+      "clave": "2009-0",
+      "id": 2009,
+      "nombre": "Trap Shadow (arriba)",
+      "nivel": 2,
+      "oro": 61,
+      "segundos": 1320
+    },
+    {
       "clave": "112-0",
       "id": 112,
       "nombre": "Tree Rex",
       "nivel": 1,
-      "oro": 119,
-      "segundos": 10
+      "oro": 234,
+      "segundos": 27
+    },
+    {
+      "clave": "1015-0",
+      "id": 1015,
+      "nombre": "Wash Buckler (abajo)",
+      "nivel": 1,
+      "oro": 0,
+      "segundos": 540
+    },
+    {
+      "clave": "2015-0",
+      "id": 2015,
+      "nombre": "Wash Buckler (arriba)",
+      "nivel": 1,
+      "oro": 0,
+      "segundos": 60
     }
   ]
 }
