@@ -1,7 +1,7 @@
 // Ranking de los personajes más usados, en general y en cada juego.
 //
-// Cada figura guarda cuántos segundos ha estado en el portal. El programa reparte
-// ese tiempo entre los juegos mirando cuál está abierto (partidas.uso).
+// El programa mide cuánto tiempo pasa cada figura en el portal y lo apunta al juego
+// que está abierto (partidas.uso).
 
 const ES_MITAD = (id) => id >= 1000 && id < 3000;
 

@@ -42,6 +42,7 @@ SEGUNDOS_ENTRE_VUELTAS = 20
 SEGUNDOS_PARA_PUBLICAR = 180  # sin cambios durante este rato
 SEGUNDOS_ENTRE_COPIAS = 600
 SEGUNDOS_MAXIMOS_DE_USO = 24 * 3600  # un salto mayor es un dato mal guardado
+MINUTOS_MAXIMOS_DE_GOLPE = 3  # si han pasado más, se jugó sin el programa y no se sabe con quién
 
 cerrojo = threading.RLock()  # la web y el vigilante no escriben a la vez
 
@@ -77,7 +78,7 @@ class Vigilante:
         cuentas = steam.cuentas(self.steam)
         self.cuenta = str(config["cuenta_steam"]) or (cuentas[0] if len(cuentas) == 1 else None)
         # Lo que se vio la última vez, para saber qué ha cambiado.
-        self.estado = {"tiempos": {}, "huellas": {}, "segundos": None, "juego": None, "ultimo": None, "copias": {}} | leer_json(ESTADO, {})
+        self.estado = {"tiempos": {}, "huellas": {}, "segundos": None, "medidos": {}, "juego": None, "ultimo": None, "copias": {}} | leer_json(ESTADO, {})
         self.partidas_vistas = {}
         self.sin_publicar = config["publicar"]
         self.ultimo_cambio = time.time()
@@ -88,10 +89,10 @@ class Vigilante:
             juegos = leer_json(DATOS / "juegos.json", [])
             de_cemu = self.leer_tiempos(juegos)
             tiempos = de_cemu | self.leer_tiempos_steam(juegos)
-            self.averiguar_juego(tiempos, de_cemu)
+            minutos = self.averiguar_juego(tiempos, de_cemu)
             todas, tocadas = self.leer_figuras()
             nuevos = self.marcar_objetivos(juegos, todas, tocadas) + self.marcar_logros(juegos)
-            self.guardar_partidas(juegos, tiempos, todas, self.medir_uso(todas))
+            self.guardar_partidas(juegos, tiempos, todas, self.medir_uso(todas, minutos))
             self.copiar_partidas(juegos)
             escribir_json(ESTADO, self.estado)
         for nombre in nuevos:
@@ -119,7 +120,7 @@ class Vigilante:
         return {j["id"]: por_numero[j["steam"]] for j in juegos if j.get("steam") in por_numero}
 
     def averiguar_juego(self, tiempos, de_cemu):
-        """El último juego es el que ha movido su contador de tiempo."""
+        """El último juego es el que ha movido su contador de tiempo. Devuelve cuántos minutos ha sumado en Cemu."""
         movidos = [id_ for id_, t in tiempos.items() if t != self.estado["tiempos"].get(id_)]
         if movidos:
             self.estado["ultimo"] = max(movidos, key=lambda id_: tiempos[id_]["ultima"])
@@ -127,7 +128,11 @@ class Vigilante:
         en_cemu = [id_ for id_ in movidos if id_ in de_cemu]
         if en_cemu:
             self.estado["juego"] = en_cemu[0] if len(en_cemu) == 1 else None
+        minutos = 0
+        if len(en_cemu) == 1:
+            minutos = tiempos[en_cemu[0]]["minutos"] - self.estado["tiempos"].get(en_cemu[0], {"minutos": 0})["minutos"]
         self.estado["tiempos"] = tiempos
+        return minutos if 0 < minutos <= MINUTOS_MAXIMOS_DE_GOLPE else 0
 
     def leer_figuras(self):
         """Todas las figuras, y las que han cambiado desde la vuelta anterior."""
@@ -138,6 +143,7 @@ class Vigilante:
                 if figura is None:
                     continue
                 huella = hashlib.sha256(json.dumps(figura).encode()).hexdigest()
+                figura["en_portal"] = cemu.en_el_portal(ruta)
             except OSError:
                 continue  # el emulador la está usando: se leerá en la siguiente vuelta
             todas.append(figura)
@@ -178,22 +184,31 @@ class Vigilante:
             self.anotar_cambio()
         return [o["nombre"] for o in nuevos]
 
-    def medir_uso(self, todas):
+    def medir_uso(self, todas, minutos):
         """Segundos que ha sumado cada personaje desde la vuelta anterior.
 
-        La figura solo guarda su tiempo total. Mirando cuánto crece se sabe
-        cuánto se ha usado en el juego que está abierto.
+        Cemu apunta cada minuto de juego: se lo lleva quien esté en el portal. El juego también
+        guarda el tiempo en la figura, pero muy de vez en cuando, y si la quitas antes, lo pierde.
+        Por eso de la figura solo se suma lo que no se haya medido ya.
         """
-        antes = self.estado["segundos"]
+        antes, medidos = self.estado["segundos"], self.estado["medidos"]
         primera_vez = antes is None  # lo jugado antes de tener el programa no se puede repartir
         antes = antes or {}
         sumados = {}
         for figura in todas:
             if not figuras.es_personaje(figura["id"]):
                 continue
-            diferencia = figura["segundos"] - antes.get(figura["clave"], 0)
+            clave = figura["clave"]
+            segundos = minutos * 60 if figura["en_portal"] else 0
+            medidos[clave] = medidos.get(clave, 0) + segundos
+            diferencia = figura["segundos"] - antes.get(clave, 0)
             if not primera_vez and 0 < diferencia < SEGUNDOS_MAXIMOS_DE_USO:
-                sumados[figura["clave"]] = {"segundos": diferencia, "nivel": figura["nivel"]}
+                segundos += max(0, diferencia - medidos[clave])
+                medidos[clave] = max(0, medidos[clave] - diferencia)
+            if not figura["en_portal"]:
+                medidos.pop(clave)  # lo que el juego no haya guardado ya no lo guardará
+            if segundos:
+                sumados[clave] = {"segundos": segundos, "nivel": figura["nivel"]}
         self.estado["segundos"] = antes | {f["clave"]: f["segundos"] for f in todas}
         return sumados
 
@@ -211,6 +226,9 @@ class Vigilante:
         minutos = {id_: t for id_, t in (antes.get("juegos", {}) | tiempos).items() if id_ in se_leen}
         lista = [{campo: f[campo] for campo in ("clave", "id", "nombre", "nivel", "oro", "segundos")}
                  for f in todas if figuras.es_personaje(f["id"])]
+        for figura in lista:
+            medido = sum(del_juego.get(figura["clave"], {"segundos": 0})["segundos"] for del_juego in uso.values())
+            figura["segundos"] = max(figura["segundos"], medido)
         ahora = {"ultimo": self.estado["ultimo"] or antes.get("ultimo"),
                  "juegos": minutos, "uso": uso,
                  "figuras": lista or antes.get("figuras", [])}

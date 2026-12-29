@@ -124,7 +124,10 @@ Se puede enlazar a una parte de la página: `#skylanders-giants/tierlist`. Tambi
 
 ## Ranking
 
-Cada figura guarda cuánto tiempo ha pasado en el portal. El programa mira cuánto crece y se lo apunta al juego que está abierto.
+Cemu apunta cada minuto que juegas. El programa mira en ese momento qué figuras hay en el portal y les suma el minuto, en el juego que está abierto. Sabe cuáles son porque Cemu tiene abierto el archivo de cada una mientras está puesta.
+
+El juego también guarda en la figura su tiempo, su nivel y su oro, pero solo de vez en cuando: por ejemplo, al terminar un nivel o al reunir bastante oro. Si la quitas o cierras el juego antes, eso se pierde. Por eso el tiempo se mide aparte; el nivel y el oro solo salen de la figura.
+
 En Swap Force cada figura son dos mitades: cuentan como un solo personaje, con el tiempo de la mitad más usada.
 
 Las imágenes están en `img/personajes/`, con el número de la figura como nombre, y en `mini/` hay una copia pequeña.
