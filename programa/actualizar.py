@@ -2,12 +2,14 @@
 
 Cada 20 segundos mira lo que guardan Cemu, las figuras y Steam, marca los
 objetivos que puede comprobar y guarda el resultado en datos/.
+Si este código cambia, se reinicia solo.
 También abre la web en este PC, donde lo que marques se guarda solo.
 """
 
 import hashlib
 import json
 import os
+import struct
 import subprocess
 import sys
 import threading
@@ -23,6 +25,7 @@ from urllib.request import urlopen
 import cemu
 import figuras
 import steam
+import swapforce
 
 PROGRAMA = Path(__file__).resolve().parent
 WEB = PROGRAMA.parent
@@ -61,6 +64,10 @@ def escribir_json(ruta, contenido):
     os.replace(temporal, ruta)
 
 
+def codigo():
+    return {ruta.name: ruta.read_bytes() for ruta in PROGRAMA.glob("*.py")}
+
+
 def cargar_config():
     ruta = PROGRAMA / "config.json"
     config = CONFIG_INICIAL | leer_json(ruta, {})
@@ -80,6 +87,7 @@ class Vigilante:
         # Lo que se vio la última vez, para saber qué ha cambiado.
         self.estado = {"tiempos": {}, "huellas": {}, "segundos": None, "medidos": {}, "juego": None, "ultimo": None, "copias": {}} | leer_json(ESTADO, {})
         self.partidas_vistas = {}
+        self.partida_leida = None  # cuál fue la última partida de Swap Force que se leyó, y de cuándo era
         self.sin_publicar = config["publicar"]
         self.ultimo_cambio = time.time()
 
@@ -91,7 +99,7 @@ class Vigilante:
             tiempos = de_cemu | self.leer_tiempos_steam(juegos)
             minutos = self.averiguar_juego(tiempos, de_cemu)
             todas, tocadas = self.leer_figuras()
-            nuevos = self.marcar_objetivos(juegos, todas, tocadas) + self.marcar_logros(juegos)
+            nuevos = self.marcar_objetivos(juegos, todas, tocadas) + self.marcar_partida(juegos) + self.marcar_logros(juegos)
             self.guardar_partidas(juegos, tiempos, todas, self.medir_uso(todas, minutos))
             self.copiar_partidas(juegos)
             escribir_json(ESTADO, self.estado)
@@ -165,6 +173,31 @@ class Vigilante:
             escribir_json(DATOS / "progreso.json", progreso)
             self.anotar_cambio()
         return [o["nombre"] for o in nuevos]
+
+    def marcar_partida(self, juegos):
+        """Apunta los capítulos de Swap Force que ya están pasados en la partida, y sus estrellas."""
+        juego = next((j for j in juegos if j["id"] == swapforce.ID), None)
+        if not juego:
+            return []
+        carpetas = [cemu.carpeta_partida(self.mlc, titulo) for titulo in juego["titulosCemu"]]
+        try:
+            # Hay una por cada ranura del menú: se mira la última que se ha guardado.
+            fecha, partida = max((ruta.stat().st_mtime, ruta) for carpeta in carpetas
+                                 for ruta in carpeta.rglob("SWAPFORCE_*.sav") if ruta.stem[-1].isdigit())
+            if self.partida_leida == (fecha, partida):
+                return []
+            casillas = swapforce.casillas(partida.read_bytes(), juego)
+        except (OSError, ValueError, IndexError, struct.error):
+            return []  # no hay ninguna, o Cemu la está escribiendo: se mira en la siguiente vuelta
+        self.partida_leida = fecha, partida
+        progreso = leer_json(DATOS / "progreso.json", {})
+        hechos = progreso.setdefault(juego["id"], {})
+        nuevas = [casilla for casilla in casillas if casilla not in hechos]
+        if nuevas:
+            hechos.update({casilla: date.today().isoformat() for casilla in nuevas})
+            escribir_json(DATOS / "progreso.json", progreso)
+            self.anotar_cambio()
+        return nuevas
 
     def marcar_logros(self, juegos):
         """Apunta los logros de Steam con la fecha en que se consiguieron."""
@@ -314,6 +347,13 @@ def ordenar_listas(cambiadas):
     return listas
 
 
+def comprobar_valor(valor):
+    """Lo que se guarda de cada cosa: el día en que se consiguió o, en las cuentas del 100 %, cuántas se llevan."""
+    if type(valor) is int and 0 < valor < 100_000:
+        return valor
+    return date.fromisoformat(valor).isoformat()
+
+
 def aplicar_cambios(cambios):
     """Guarda lo que se ha marcado, añadido o movido en la web."""
     with cerrojo:
@@ -326,11 +366,11 @@ def aplicar_cambios(cambios):
         progreso = leer_json(DATOS / "progreso.json", {})
         for id_juego, marcas in cambios["progreso"].items():
             hechos = progreso.setdefault(id_juego, {})
-            for id_objetivo, fecha in marcas.items():
-                if fecha:
-                    hechos[id_objetivo] = date.fromisoformat(fecha).isoformat()
+            for id_, valor in marcas.items():
+                if valor:
+                    hechos[id_] = comprobar_valor(valor)
                 else:
-                    hechos.pop(id_objetivo, None)
+                    hechos.pop(id_, None)
         escribir_json(DATOS / "progreso.json", progreso)
         if cambios.get("listas"):
             escribir_json(DATOS / "tierlists.json", listas)  # Zero lee este mismo archivo
@@ -358,7 +398,7 @@ def crear_servidor(vigilante):
 
         def do_GET(self):
             if self.path == "/estado":
-                return self.responder(200, {"programa": True, "listas": True})
+                return self.responder(200, {"programa": True, "listas": True, "cuentas": True})
             super().do_GET()
 
         def send_head(self):
@@ -402,7 +442,17 @@ def ya_abierto(web):
         return False
 
 
+def arranca():
+    """¿Se puede cargar el código que hay ahora en el disco? Se prueba antes de cambiarse por él."""
+    sin_ventana = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+    prueba = subprocess.run([sys.executable, __file__, "--probar"], capture_output=True, timeout=60, creationflags=sin_ventana)
+    return prueba.returncode == 0
+
+
 def principal():
+    if "--probar" in sys.argv:
+        return  # si ha llegado hasta aquí, el código se puede cargar
+    visto = codigo()
     config = cargar_config()
     web = f"http://localhost:{config['puerto']}/"
     abrir_web = "--sin-abrir" not in sys.argv  # al arrancar con Windows, se queda en segundo plano
@@ -427,7 +477,14 @@ def principal():
         while True:
             try:
                 vigilante.vuelta()
-            except (OSError, ValueError) as error:
+                antes, visto = visto, codigo()  # cambia al llegar una versión nueva con git pull
+                if visto != antes and arranca():
+                    print("Hay una versión nueva del programa. Me reinicio.")
+                    servidor.shutdown()
+                    servidor.server_close()
+                    subprocess.Popen([sys.executable, __file__, "--sin-abrir"])
+                    return
+            except (OSError, ValueError, subprocess.SubprocessError) as error:
                 print("Fallo en esta vuelta, lo intento otra vez:", error)
             time.sleep(SEGUNDOS_ENTRE_VUELTAS)
     except KeyboardInterrupt:

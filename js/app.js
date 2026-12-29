@@ -101,11 +101,14 @@ function prepararEventos() {
     });
   }
 
-  // Objetivos y casillas de la ruta
+  // Objetivos, casillas de la ruta y lo del 100 %
   $("ver").addEventListener("change", repintar);
-  for (const id of ["objetivos", "ruta"]) {
+  for (const id of ["objetivos", "ruta", "completo"]) {
     $(id).addEventListener("change", ({ target }) => {
-      marcar(juegoElegido(), target.dataset.objetivo, target.checked);
+      const juego = juegoElegido();
+      const { objetivo, parte } = target.dataset;
+      if (parte) target.value = contar(juego, juego.completo.partes.find((otra) => otra.id === parte), target.valueAsNumber);
+      else marcar(juego, objetivo, target.checked);
       repintar();
       guardar();
     });

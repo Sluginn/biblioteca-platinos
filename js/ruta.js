@@ -1,4 +1,4 @@
-// Ruta al 100 %: la guía por pasos de un juego, con casillas para saber por dónde vas.
+// La ruta: la guía por pasos de un juego, con casillas para saber por dónde vas.
 
 function pintarRuta(juego) {
   const { ruta } = juego;
@@ -10,6 +10,7 @@ function pintarRuta(juego) {
   const extras = pasos.filter((paso) => !paso.porCapitulo);
   const actual = pasos.find((paso) => !paso.completo);
 
+  $("titulo-ruta").textContent = tituloDeRuta(juego);
   poner("ahora", ahoraToca(ruta, actual));
   $("ruta-resumen").textContent = ruta.resumen;
   poner("figuras", (ruta.figuras ?? []).map((figura) => `
@@ -29,6 +30,9 @@ function pintarRuta(juego) {
     `<a href="${enlace(fuente.url)}">${escapar(fuente.nombre)}</a>`).join("; ")}. ${escapar(ruta.nota)} Lo que marques aquí se marca solo en los objetivos.`);
 }
 
+// Si el juego tiene su propio 100 %, la ruta lleva solo al platino.
+const tituloDeRuta = (juego) => (juego.completo ? "Ruta al platino" : "Ruta al 100 %");
+
 // Los juegos sin capítulos dicen en "tramo" cómo se llaman los suyos: misión, etapa...
 const tramoDe = (juego) => juego.ruta.tramo ?? "capítulo";
 const mayuscula = (texto) => texto[0].toUpperCase() + texto.slice(1);
@@ -37,8 +41,7 @@ function pintarTramos(juego, vueltas, actual) {
   $("titulo-tramos").textContent = `${mayuscula(tramoDe(juego))} a ${tramoDe(juego)}`;
   poner("vueltas", vueltas.map((paso) => `
     <li${paso === actual ? ` aria-current="step"` : ""}><h4>${escapar(paso.nombre)}</h4>${cuentaDe(paso)}<p>${escapar(paso.texto)}</p></li>`).join(""));
-  poner("capitulos", tablaDeCapitulos(juego, vueltas, actual));
-  $("capitulos").style.setProperty("--columnas", vueltas.length);
+  pintarTabla("capitulos", juego, vueltas, { actual });
 }
 
 const miniatura = (imagen) => `<img src="img/personajes/mini/${escapar(imagen)}.webp" alt="" width="56" height="56" loading="lazy">`;
@@ -46,10 +49,10 @@ const miniatura = (imagen) => `<img src="img/personajes/mini/${escapar(imagen)}.
 const cuentaDe = (paso) => `<p class="cuenta"><b>${Math.min(paso.hechas.size, paso.necesarias)}</b> de ${paso.necesarias}</p>`;
 
 // Si el paso entero se ha marcado abajo, en los objetivos, sus casillas no se pueden quitar de una en una.
-function casillaDe(juego, paso, casilla, nombre = "") {
+function casillaDe(juego, paso, casilla, nombre = "", tabla = "ruta") {
   const hecha = paso.hechas.has(casilla.id);
   const bloqueada = !editando || (hecha && !fechaDe(juego, casilla));
-  return `<input type="checkbox" id="r-${escapar(casilla.id)}" data-objetivo="${escapar(casilla.id)}"
+  return `<input type="checkbox" id="${tabla}-${escapar(casilla.id)}" data-objetivo="${escapar(casilla.id)}"
     ${nombre ? `aria-label="${escapar(nombre)}"` : ""} ${hecha ? "checked" : ""} ${bloqueada ? "disabled" : ""}>`;
 }
 
@@ -67,26 +70,29 @@ function ahoraToca(ruta, paso) {
     <p>Ahora toca<strong>${escapar(casilla.nombre)}</strong>${escapar(paso.nombre)}.${tiempo}${paso.apuntes ? apuntesDe(casilla) : ""}</p>`;
 }
 
+const apuntesConFigura = (capitulo) => (capitulo.apuntes
+  ? `<div>${capitulo.figura ? miniatura(capitulo.figura) : ""}<p>${apuntesDe(capitulo)}</p></div>` : "");
+
 // Una fila por capítulo y una columna por paso. En el móvil los apuntes bajan a su propia línea (css);
 // los "role" hacen que, aun así, los lectores de pantalla la lean como una tabla.
-function tablaDeCapitulos(juego, vueltas, actual) {
+function pintarTabla(id, juego, vueltas, { actual, cabecera = "Qué hacer", apuntes = apuntesConFigura } = {}) {
   const columnas = vueltas.map((paso) => `
-    <th role="columnheader" scope="col"${paso === actual ? ` aria-current="step"` : ""}>${escapar(paso.corto)}</th>`).join("");
+    <th role="columnheader" scope="col"${paso === actual ? ` aria-current="step"` : ""}>${escapar(paso.corto ?? paso.nombre)}</th>`).join("");
   const filas = juego.ruta.capitulos.map((capitulo, i) => {
     const celdas = vueltas.map((paso) => {
       const casilla = paso.casillas.find((otra) => otra.capitulo === capitulo.id);
       if (!casilla) return `<td role="cell"></td>`;
       return `
-      <td role="cell"><label>${casillaDe(juego, paso, casilla, `${capitulo.nombre}, ${paso.nombre}`)}${paso.conTiempo ? escapar(capitulo.tiempo) : ""}</label></td>`;
+      <td role="cell"><label>${casillaDe(juego, paso, casilla, `${capitulo.nombre}, ${paso.nombre}`, id)}${paso.conTiempo ? escapar(capitulo.tiempo) : ""}</label></td>`;
     }).join("");
-    const apuntes = capitulo.apuntes ? `<div>${capitulo.figura ? miniatura(capitulo.figura) : ""}<p>${apuntesDe(capitulo)}</p></div>` : "";
     return `
       <tr role="row">
         <th role="rowheader" scope="row"><div>${juego.ruta.sinNumeros ? "" : `<i>${i + 1}</i>`}<span>${escapar(capitulo.nombre)}${capitulo.jefe ? " <small>Jefe</small>" : ""}</span></div></th>
-        <td role="cell" class="apuntes">${apuntes}</td>${celdas}
+        <td role="cell" class="apuntes">${apuntes(capitulo)}</td>${celdas}
       </tr>`;
   }).join("");
-  return `
-    <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">${mayuscula(escapar(tramoDe(juego)))}</th><th role="columnheader" scope="col" class="apuntes">Qué hacer</th>${columnas}</tr></thead>
-    <tbody role="rowgroup">${filas}</tbody>`;
+  poner(id, `
+    <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">${mayuscula(escapar(tramoDe(juego)))}</th><th role="columnheader" scope="col" class="apuntes">${cabecera}</th>${columnas}</tr></thead>
+    <tbody role="rowgroup">${filas}</tbody>`);
+  $(id).style.setProperty("--columnas", vueltas.length);
 }

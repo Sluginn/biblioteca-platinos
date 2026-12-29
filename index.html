@@ -14,6 +14,7 @@
 <script defer src="js/pintar.js"></script>
 <script defer src="js/hoy.js"></script>
 <script defer src="js/ruta.js"></script>
+<script defer src="js/completo.js"></script>
 <script defer src="js/tierlist.js"></script>
 <script defer src="js/ranking.js"></script>
 <script defer src="js/app.js"></script>
@@ -85,17 +86,17 @@
   <!-- Solo sale en los juegos que tienen ruta -->
   <section id="ruta" class="hoja" aria-labelledby="titulo-ruta" tabindex="-1" hidden>
     <div class="ancho">
-      <h2 id="titulo-ruta">Ruta al 100 %</h2>
+      <h2 id="titulo-ruta"></h2>
       <div id="ahora"></div>
       <p id="ruta-resumen"></p>
       <ul id="figuras"></ul>
       <div id="tramos">
         <h3 id="titulo-tramos"></h3>
-        <ol id="vueltas"></ol>
-        <table id="capitulos" role="table" aria-labelledby="titulo-tramos"></table>
+        <ol id="vueltas" class="vueltas"></ol>
+        <table id="capitulos" class="capitulos" role="table" aria-labelledby="titulo-tramos"></table>
       </div>
       <h3 id="titulo-extras"></h3>
-      <div id="extras"></div>
+      <div id="extras" class="extras"></div>
       <p id="ruta-fuentes" class="fuentes"></p>
     </div>
   </section>
@@ -114,6 +115,22 @@
       <div id="avisos"></div>
       <ul id="objetivos"></ul>
       <p id="fuentes" class="fuentes"></p>
+    </div>
+  </section>
+
+  <!-- Solo sale en los juegos que llevan la cuenta de todo, aparte de los logros -->
+  <section id="completo" class="hoja" aria-labelledby="titulo-completo" tabindex="-1" hidden>
+    <div class="ancho">
+      <h2 id="titulo-completo">100 % del juego</h2>
+      <div id="completo-total"></div>
+      <div id="de-capitulos">
+        <h3 id="titulo-estrellas"></h3>
+        <ul id="estrellas" class="vueltas"></ul>
+        <table id="estrellas-capitulos" class="capitulos" role="table" aria-labelledby="titulo-estrellas"></table>
+      </div>
+      <h3 id="titulo-partes"></h3>
+      <div id="partes" class="extras"></div>
+      <p id="completo-fuentes" class="fuentes"></p>
     </div>
   </section>
 

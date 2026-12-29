@@ -13,12 +13,13 @@ Web estática para seguir mi progreso hacia el platino o el 100 % de cada juego,
 | `js/datos.js` | Carga los datos, calcula los porcentajes y guarda los cambios |
 | `js/pintar.js` | Convierte los datos en HTML |
 | `js/hoy.js` | Propone qué jugar hoy, según lo que llevas |
-| `js/ruta.js` | Pinta la ruta al 100 % de los juegos que la tienen |
+| `js/ruta.js` | Pinta la ruta al platino de cada juego |
+| `js/completo.js` | Pinta el 100 % de los juegos que lo llevan aparte del platino |
 | `js/tierlist.js` | La tier list de cada juego: pintarla y mover personajes |
 | `js/ranking.js` | Calcula y pinta el ranking de personajes |
 | `js/app.js` | El arranque y lo que pasa al pulsar cada cosa |
 | `datos/juegos.json` | Los juegos y sus objetivos |
-| `datos/progreso.json` | Los objetivos conseguidos y las casillas de la ruta, con su fecha |
+| `datos/progreso.json` | Los objetivos conseguidos y las casillas de la ruta, con su fecha, y las cuentas del 100 % |
 | `datos/partidas.json` | Horas jugadas y uso de cada personaje; lo escribe el programa |
 | `datos/personajes.json` | Nombre, elemento e imágenes de cada personaje |
 | `datos/tierlists.json` | Las tier lists, con cada fila ordenada del mejor al peor |
@@ -39,9 +40,11 @@ Abre `programa/iniciar.bat` antes de jugar. Necesita Python. El programa:
 - marca los logros de Steam con la fecha en que los conseguiste;
 - mide cuánto usas cada personaje en cada juego, para el ranking;
 - lee el nivel, el oro y las mejoras de cada figura, y marca los objetivos que dicen «Se marca solo»;
+- lee en la partida de Swap Force los capítulos pasados, con sus estrellas y su dificultad, y los marca;
 - abre la web en `http://localhost:8765`, donde lo que marques se guarda solo;
-- guarda copias de las partidas, para averiguar más adelante cómo apunta cada juego los capítulos;
-- si `publicar` es `true`, sube los cambios a GitHub cuando dejas de jugar.
+- guarda copias de las partidas, para averiguar cómo apunta cada juego los capítulos;
+- si `publicar` es `true`, sube los cambios a GitHub cuando dejas de jugar;
+- si llega una versión nueva suya con un `git pull`, se reinicia solo. Antes prueba que arranca; si no, sigue con la que tenía.
 
 La primera vez crea `programa/config.json` con las carpetas. Si Cemu está en modo portable, pon su carpeta en `carpeta_cemu`.
 Si en el PC se usan varias cuentas de Steam, pon el número de la tuya en `cuenta_steam`. El programa te dice cuáles hay y no mira las demás.
@@ -98,9 +101,9 @@ De los juegos que tienes a medias, enseña tres propuestas. En los de Steam prop
 
 El último juego que has abierto sale el primero. Los demás, de más a menos gente que tiene ese logro.
 
-## Ruta al 100 %
+## Ruta al platino
 
-Un juego puede llevar en `ruta` una guía por pasos, con casillas para no repetir niveles. La tienen los once juegos.
+Un juego puede llevar en `ruta` una guía por pasos, con casillas para no repetir niveles. La tienen los once juegos. En los que no llevan un 100 % aparte se titula «Ruta al 100 %».
 
 - `capitulos`: los niveles, con lo que hay que hacer en cada uno (`apuntes`, pares de título y texto) y, si hace falta, el tiempo de las 3 estrellas en contrarreloj (`tiempo`). Un juego sin orden fijo, como Outer Wilds, no los lleva: solo salen sus listas.
 - `tramo`: cómo se llaman esos niveles si no son capítulos. Con `"misión"`, la web titula «Misión a misión».
@@ -112,6 +115,19 @@ Un juego puede llevar en `ruta` una guía por pasos, con casillas para no repeti
 
 La web enseña arriba el siguiente paso sin hacer. Las casillas se guardan en `progreso.json`, por ejemplo `"dificil:mount-cloudbreak": "2026-12-26"`, y marcan solas sus objetivos.
 
+## 100 % del juego
+
+El porcentaje grande es el del platino: solo cuenta los logros. Los Skylanders llevan además otro, con todo lo que se puede hacer en el juego: `completo`, en `juegos.json`.
+
+- `estrellas`: las que da cada capítulo. Salen como una tabla, igual que la ruta, y `capitulos` dice qué pide cada una. La de `historia` es la del capítulo terminado, así que se marca sola con la ruta o con el logro.
+- `partes`: lo demás. Con `total` se apunta con un número; con `paso` sale de un paso de la ruta, y `cada` dice cuánto vale cada casilla.
+- `pasoEstrellas`: el paso de la ruta que da por hechas todas las estrellas de un capítulo.
+- `resumen`, `nota` y `fuentes`: los textos.
+
+Cada parte vale lo mismo, tenga 10 cosas o 266. En `progreso.json` las estrellas llevan fecha, `"estrella-desafios:mount-cloudbreak": "2026-12-29"`, y las cuentas, un número: `"cuenta:zonas-swap": 12`.
+
+En Swap Force las estrellas de los capítulos se marcan solas: `programa/swapforce.py` explica cómo se lee la partida.
+
 ## Tier lists
 
 Cada juego de Skylanders tiene la suya. En modo edición, un personaje se mueve de tres formas: arrastrándolo (en el móvil, manteniendo el dedo), pulsándolo y pulsando después su sitio, o eligiéndolo con Intro y moviéndolo con las flechas.
@@ -120,7 +136,7 @@ Las usa también Zero, mi asistente de voz: lee `datos/tierlists.json` en el PC 
 
 El programa solo acepta listas con los mismos personajes que había, para no perder ninguno. Para añadir uno nuevo, escríbelo en la fila `Sin colocar`, con el nombre que tenga en `personajes.json`.
 
-Se puede enlazar a una parte de la página: `#skylanders-giants/tierlist`. También valen `ruta`, `lista` y `ranking`.
+Se puede enlazar a una parte de la página: `#skylanders-giants/tierlist`. También valen `ruta`, `lista`, `completo` y `ranking`.
 
 ## Ranking
 

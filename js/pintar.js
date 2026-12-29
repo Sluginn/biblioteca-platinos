@@ -59,6 +59,7 @@ function pintar() {
   pintarHoy();
   pintarRuta(juego);
   pintarLista(juego);
+  pintarCompleto(juego);
   pintarTierlist(juego);
 
   // Solo hay ranking en las sagas con personajes.
@@ -94,11 +95,11 @@ function pintarPestanas(juego) {
 }
 
 // Enlaces a las partes de la página que tiene este juego.
-const PARTES = { ruta: "Ruta al 100 %", lista: "Objetivos", tierlist: "Tier list", ranking: "Más usados" };
+const PARTES = { ruta: "Ruta al 100 %", lista: "Objetivos", completo: "100 % del juego", tierlist: "Tier list", ranking: "Más usados" };
 
 function pintarAtajos(juego) {
   poner("atajos", Object.entries(PARTES).filter(([id]) => !$(id).hidden)
-    .map(([id, texto]) => `<a href="#${escapar(juego.id)}/${id}">${texto}</a>`).join(""));
+    .map(([id, texto]) => `<a href="#${escapar(juego.id)}/${id}">${id === "ruta" ? tituloDeRuta(juego) : texto}</a>`).join(""));
 }
 
 // ---------- El juego elegido ----------
@@ -148,7 +149,7 @@ function pintarJuego(juego) {
     jugado && horas ? `${jugado} de ${horas}` : jugado || (horas && `${horas} para el 100 %`),
     partida && `última partida: ${fecha(partida.ultima)}`,
   ].filter(Boolean);
-  poner("trofeos", `${barra(porcentaje)}${grados ? `<ul>${grados}</ul>` : ""}<p>${datos.map(escapar).join(" · ")}</p>`);
+  poner("trofeos", `${barra(porcentaje)}${grados ? `<ul>${grados}</ul>` : ""}${resumenCompleto(juego)}<p>${datos.map(escapar).join(" · ")}</p>`);
 }
 
 // ---------- Estantería ----------

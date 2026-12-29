@@ -1,7 +1,8 @@
 // Datos: cargarlos, combinarlos con lo que se edita y hacer las cuentas.
 //
 //   datos/juegos.json      los juegos y sus objetivos
-//   datos/progreso.json    lo conseguido: { "id-juego": { "id-objetivo": "2026-12-24" } }, y las casillas de la ruta
+//   datos/progreso.json    lo conseguido: { "id-juego": { "id-objetivo": "2026-12-24" } }, las casillas de la ruta
+//                          y las cuentas del 100 % ("cuenta:zonas-swap": 12)
 //   datos/partidas.json    horas jugadas y uso de cada personaje; lo escribe programa/actualizar.py
 //   datos/personajes.json  { "id": [nombre, elemento, variantes con imagen propia] }
 //   datos/tierlists.json   { "Giants": { "S": [nombres, del mejor al peor], "A": ... } }; lo lee también Zero
@@ -20,6 +21,7 @@ let apodos = {};
 let listasPublicadas = {};
 let conPrograma = false; // true si la web la sirve programa/actualizar.py
 let programaViejo = false; // true si ese programa aún no sabe guardar las tier lists
+let programaSinCuentas = false; // true si aún no sabe guardar las cuentas del 100 %
 
 const sinCambios = () => ({ progreso: {}, juegos: [], listas: {} });
 let cambios = sinCambios(); // en progreso, null = objetivo desmarcado
@@ -44,6 +46,7 @@ async function buscarPrograma() {
     const estado = await cargar("estado");
     conPrograma = estado.programa === true;
     programaViejo = conPrograma && !estado.listas;
+    programaSinCuentas = conPrograma && !estado.cuentas;
   } catch { /* se ve en el PC con otro servidor, como Live Server */ }
 }
 
@@ -143,6 +146,60 @@ function pasosDe(juego) {
 
 const primeraPendiente = (paso) => paso.casillas.find((casilla) => !paso.hechas.has(casilla.id));
 
+// ---------- 100 % del juego ----------
+// Aparte del platino, algunos juegos llevan la cuenta de todo lo que se puede hacer en ellos ("completo"):
+//   estrellas  las que da cada capítulo; se marcan con casillas, como las de la ruta
+//   partes     lo demás: se apunta con un número, hasta "total", o sale de un paso de la ruta ("paso")
+
+// Los capítulos ya pasados, se hayan marcado en la ruta o en los objetivos.
+function capitulosPasados(juego) {
+  const ids = conseguidos(juego);
+  const deLaRuta = pasosDe(juego).filter((paso) => paso.historia)
+    .flatMap((paso) => paso.casillas.filter((casilla) => paso.hechas.has(casilla.id)).map((casilla) => casilla.capitulo));
+  return new Set([...deLaRuta, ...juego.ruta.capitulos.filter(({ objetivo }) => ids.has(objetivo)).map(({ id }) => id)]);
+}
+
+// Cada estrella es como un paso de la ruta con una casilla por capítulo. La de historia es la del propio capítulo.
+function estrellasDe(juego) {
+  const { estrellas = [], pasoEstrellas } = juego.completo;
+  const pasados = capitulosPasados(juego);
+  const conTodas = pasosDe(juego).find((paso) => paso.id === pasoEstrellas)?.hechas ?? new Set();
+  return estrellas.map((estrella) => {
+    const deHistoria = estrella.id === "historia";
+    const casillas = juego.ruta.capitulos.map((capitulo) => ({
+      ...capitulo,
+      capitulo: capitulo.id,
+      id: deHistoria ? capitulo.objetivo ?? `historia:${capitulo.id}` : `estrella-${estrella.id}:${capitulo.id}`,
+    }));
+    const hecha = ({ id, capitulo }) => (deHistoria && pasados.has(capitulo)) || conTodas.has(`${pasoEstrellas}:${capitulo}`)
+      || fechaDe(juego, { id });
+    return { ...estrella, casillas, hechas: new Set(casillas.filter(hecha).map(({ id }) => id)), necesarias: casillas.length };
+  });
+}
+
+const idDeCuenta = (parte) => `cuenta:${parte.id}`;
+
+function partesDe(juego) {
+  const pasos = pasosDe(juego);
+  return juego.completo.partes.map((parte) => {
+    if (!parte.paso) return { ...parte, hechas: Math.min(fechaDe(juego, { id: idDeCuenta(parte) }) ?? 0, parte.total) };
+    const { casillas, hechas } = pasos.find((paso) => paso.id === parte.paso);
+    const { cada = 1 } = parte;
+    return { ...parte, hechas: hechas.size * cada, total: casillas.length * cada };
+  });
+}
+
+// Cada parte vale lo mismo. Si no, los 266 sombreros de SuperChargers contarían más que sus 13 niveles.
+function calcularCompleto(juego) {
+  const estrellas = estrellasDe(juego);
+  const partes = partesDe(juego);
+  const suma = (dato) => estrellas.reduce((total, estrella) => total + dato(estrella), 0);
+  const capitulos = { hechas: suma((estrella) => estrella.hechas.size), total: suma((estrella) => estrella.necesarias) };
+  const todas = estrellas.length ? [capitulos, ...partes] : partes;
+  const porcentaje = porciento(todas.reduce((total, parte) => total + parte.hechas / parte.total, 0), todas.length);
+  return { estrellas, partes, capitulos, porcentaje };
+}
+
 // ---------- Porcentajes ----------
 
 // Se redondea hacia abajo para no enseñar 100 % si falta algo.
@@ -188,11 +245,22 @@ function hoy() {
   return `${f.getFullYear()}-${dos(f.getMonth() + 1)}-${dos(f.getDate())}`;
 }
 
-function marcar(juego, idObjetivo, marcado) {
-  const publicado = progresoPublicado[juego.id]?.[idObjetivo];
+function marcar(juego, id, marcado) {
+  const igual = marcado === Boolean(progresoPublicado[juego.id]?.[id]);
+  anotar(juego, id, marcado ? hoy() : null, igual);
+}
+
+// Lo que se cuenta con un número: de 0 al total de esa parte. Devuelve el que ha quedado.
+function contar(juego, parte, cuantas) {
+  const n = Math.min(Math.max(0, Math.floor(cuantas) || 0), parte.total);
+  anotar(juego, idDeCuenta(parte), n || null, n === (progresoPublicado[juego.id]?.[idDeCuenta(parte)] ?? 0));
+  return n;
+}
+
+function anotar(juego, id, valor, igualQueEnLaWeb) {
   const delJuego = (cambios.progreso[juego.id] ??= {});
-  if (!conPrograma && marcado === Boolean(publicado)) delete delJuego[idObjetivo]; // vuelve a estar como en la web
-  else delJuego[idObjetivo] = marcado ? hoy() : null;
+  if (!conPrograma && igualQueEnLaWeb) delete delJuego[id];
+  else delJuego[id] = valor;
   if (!Object.keys(delJuego).length) delete cambios.progreso[juego.id];
 }
 
@@ -244,9 +312,9 @@ function archivosNuevos() {
   const progreso = structuredClone(progresoPublicado);
   for (const [idJuego, marcas] of Object.entries(cambios.progreso)) {
     progreso[idJuego] ??= {};
-    for (const [idObjetivo, fecha] of Object.entries(marcas)) {
-      if (fecha) progreso[idJuego][idObjetivo] = fecha;
-      else delete progreso[idJuego][idObjetivo];
+    for (const [id, valor] of Object.entries(marcas)) {
+      if (valor) progreso[idJuego][id] = valor;
+      else delete progreso[idJuego][id];
     }
   }
   const archivos = [];

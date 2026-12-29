@@ -865,7 +865,62 @@
         "grado": "bronce",
         "descripcion": "Consigue 10 sombreros."
       }
-    ]
+    ],
+    "completo": {
+      "resumen": "Las estrellas de los capítulos y lo que se hace desde el barco. Cada parte vale lo mismo.",
+      "estrellas": [
+        {
+          "id": "historia",
+          "nombre": "Historia",
+          "texto": "Completa los objetivos del capítulo."
+        },
+        {
+          "id": "desafios",
+          "nombre": "Desafíos",
+          "texto": "Acaba antes del tiempo, derrota a los enemigos que pide y que no caiga ningún Skylander."
+        },
+        {
+          "id": "colecciones",
+          "nombre": "Colecciones",
+          "corto": "Colección",
+          "texto": "En cada capítulo: los cofres, 2 sombreros, una gema, un tesoro, un pergamino, un zafiro y una ruleta."
+        }
+      ],
+      "partes": [
+        {
+          "id": "arenas",
+          "nombre": "Pruebas de arena",
+          "paso": "arenas",
+          "cada": 7,
+          "unidad": "pruebas",
+          "texto": "Sale de lo que marcas en la ruta."
+        },
+        {
+          "id": "skystones",
+          "nombre": "Skystones",
+          "total": 80,
+          "unidad": "piedras",
+          "texto": "Casi todas se ganan jugando partidas en los capítulos y en el barco. Alguna hay que comprársela a Auric."
+        },
+        {
+          "id": "misiones",
+          "nombre": "Misiones heroicas",
+          "total": 45,
+          "unidad": "misiones",
+          "texto": "La lista tiene 50, pero 5 no se pueden jugar en Giants. Casi todas se abren al poner en el portal a su Skylander."
+        }
+      ],
+      "fuentes": [
+        {
+          "nombre": "StrategyWiki",
+          "url": "https://strategywiki.org/wiki/Skylanders:_Giants/Walkthrough"
+        },
+        {
+          "nombre": "DarkSpyro",
+          "url": "https://www.darkspyro.net/giants/"
+        }
+      ]
+    }
   },
   {
     "id": "skylanders-swap-force",
@@ -899,7 +954,7 @@
       "0005000010139200"
     ],
     "ruta": {
-      "resumen": "Son cuatro vueltas a los 17 capítulos, cinco misiones extra, tres arenas y tres trofeos sueltos. Nada se puede perder, porque los capítulos se repiten cuando quieras. Ningún objetivo pide recoger los tesoros, sombreros o gemas de cada nivel, así que no te pares a buscarlos.",
+      "resumen": "Son cuatro vueltas a los 17 capítulos, cinco misiones extra, tres arenas y tres trofeos sueltos. Nada se puede perder, porque los capítulos se repiten cuando quieras. Ningún logro pide recoger los tesoros, sombreros o gemas de cada nivel: eso solo cuenta para el 100 % del juego.",
       "figuras": [
         {
           "imagen": "1015",
@@ -1588,7 +1643,255 @@
         "grado": "bronce",
         "descripcion": "Completa tu primera arena de supervivencia en equipo."
       }
-    ]
+    ],
+    "completo": {
+      "resumen": "Todo lo que el juego cuenta con estrellas. Cada parte vale lo mismo.",
+      "nota": "Con el programa abierto en el PC, las estrellas de los capítulos se marcan solas. Lo demás se apunta con un número, el que sale en el menú del juego.",
+      "estrellas": [
+        {
+          "id": "historia",
+          "nombre": "Historia",
+          "texto": "Completa el capítulo, en cualquier dificultad."
+        },
+        {
+          "id": "desafios",
+          "nombre": "Desafíos",
+          "texto": "Encuentra los objetos del capítulo, derrota a 50 enemigos y que no caiga ningún Skylander."
+        },
+        {
+          "id": "colecciones",
+          "nombre": "Colecciones",
+          "corto": "Colección",
+          "texto": "Lo de la tabla más un mapa, un zafiro y un pergamino en cada capítulo. En los jefes, no recibir ningún golpe."
+        }
+      ],
+      "capitulos": {
+        "mount-cloudbreak": [
+          [
+            "Desafíos",
+            "5 objetos de Flynn."
+          ],
+          [
+            "Colecciones",
+            "13 zonas, 3 cofres, 2 gemas, 1 tesoro y 3 sombreros."
+          ]
+        ],
+        "cascade-glade": [
+          [
+            "Desafíos",
+            "5 sobres de semillas."
+          ],
+          [
+            "Colecciones",
+            "13 zonas, 4 cofres, 3 gemas, 1 tesoro y 1 sombrero."
+          ]
+        ],
+        "mudwater-hollow": [
+          [
+            "Desafíos",
+            "5 cosas de Flynn."
+          ],
+          [
+            "Colecciones",
+            "26 zonas, 6 cofres, 3 gemas, 2 tesoros y 2 sombreros."
+          ]
+        ],
+        "rampant-ruins": [
+          [
+            "Desafíos",
+            "5 tótems de mono."
+          ],
+          [
+            "Colecciones",
+            "Todas las zonas, 5 cofres, 2 gemas, 2 tesoros y 2 sombreros."
+          ]
+        ],
+        "jungle-rumble": [
+          [
+            "Desafíos",
+            "Que no caiga ningún Skylander."
+          ],
+          [
+            "Tercera estrella",
+            "No recibas ningún golpe."
+          ]
+        ],
+        "iron-jaw-gulch": [
+          [
+            "Desafíos",
+            "5 peluches de Wheellock."
+          ],
+          [
+            "Colecciones",
+            "16 zonas, 3 cofres, 3 gemas, 2 tesoros y 2 sombreros."
+          ]
+        ],
+        "motleyville": [
+          [
+            "Desafíos",
+            "5 trenes de juguete."
+          ],
+          [
+            "Colecciones",
+            "23 zonas, 5 cofres, 3 gemas, 2 tesoros y 2 sombreros."
+          ]
+        ],
+        "twisty-tunnels": [
+          [
+            "Desafíos",
+            "5 patitos de goma."
+          ],
+          [
+            "Colecciones",
+            "16 zonas, 5 cofres, 3 gemas, 2 tesoros y 2 sombreros."
+          ]
+        ],
+        "serpents-peak": [
+          [
+            "Desafíos",
+            "Que no caiga ningún Skylander."
+          ],
+          [
+            "Tercera estrella",
+            "No recibas ningún golpe."
+          ]
+        ],
+        "boney-islands": [
+          [
+            "Desafíos",
+            "5 recuerdos del museo."
+          ],
+          [
+            "Colecciones",
+            "16 zonas, 5 cofres, 2 gemas, 2 tesoros y 2 sombreros."
+          ]
+        ],
+        "winter-keep": [
+          [
+            "Desafíos",
+            "4 mitones."
+          ],
+          [
+            "Colecciones",
+            "16 zonas, 4 cofres, 2 gemas, 2 tesoros y 2 sombreros."
+          ]
+        ],
+        "frostfest-mountains": [
+          [
+            "Desafíos",
+            "5 animales de globo."
+          ],
+          [
+            "Colecciones",
+            "18 zonas, 7 cofres, 2 gemas, 2 tesoros y 2 sombreros."
+          ]
+        ],
+        "mesmeraldas-show": [
+          [
+            "Desafíos",
+            "Que no caiga ningún Skylander."
+          ],
+          [
+            "Tercera estrella",
+            "No recibas ningún golpe."
+          ]
+        ],
+        "fantasm-forest": [
+          [
+            "Desafíos",
+            "6 dálmatas de madera."
+          ],
+          [
+            "Colecciones",
+            "16 zonas, 5 cofres, 3 gemas, 3 tesoros y 2 sombreros."
+          ]
+        ],
+        "kaos-fortress": [
+          [
+            "Desafíos",
+            "4 jerséis de lana."
+          ],
+          [
+            "Colecciones",
+            "20 zonas, 5 cofres, 2 gemas, 2 tesoros y 2 sombreros."
+          ]
+        ],
+        "motherly-mayhem": [
+          [
+            "Desafíos",
+            "Que no caiga ningún Skylander."
+          ],
+          [
+            "Tercera estrella",
+            "No recibas ningún golpe."
+          ]
+        ],
+        "cloudbreak-core": [
+          [
+            "Desafíos",
+            "Que no caiga ningún Skylander."
+          ],
+          [
+            "Tercera estrella",
+            "No recibas ningún golpe."
+          ]
+        ]
+      },
+      "partes": [
+        {
+          "id": "zonas-swap",
+          "nombre": "Zonas SWAP",
+          "total": 126,
+          "unidad": "estrellas",
+          "texto": "Son 42 zonas, con 3 estrellas cada una. Cada una pide las dos mitades del mismo movimiento."
+        },
+        {
+          "id": "misiones",
+          "nombre": "Misiones extra",
+          "total": 60,
+          "unidad": "estrellas",
+          "texto": "Son 20: 16 salen de los mapas de los capítulos y 4 se compran en la tienda de Tuk."
+        },
+        {
+          "id": "supervivencia",
+          "nombre": "Supervivencia individual",
+          "total": 36,
+          "unidad": "estrellas",
+          "texto": "Son 12 arenas, con 3 estrellas cada una."
+        },
+        {
+          "id": "supervivencia-equipo",
+          "nombre": "Supervivencia en equipo",
+          "total": 36,
+          "unidad": "estrellas",
+          "texto": "Las mismas 12 arenas, con dos figuras."
+        },
+        {
+          "id": "contrarreloj",
+          "nombre": "Contrarreloj",
+          "paso": "contrarreloj",
+          "unidad": "capítulos con 3 estrellas",
+          "texto": "Sale de lo que marcas en la ruta."
+        },
+        {
+          "id": "puntuacion",
+          "nombre": "Puntuación",
+          "paso": "puntuacion",
+          "unidad": "capítulos con 3 estrellas",
+          "texto": "Sale de lo que marcas en la ruta."
+        }
+      ],
+      "fuentes": [
+        {
+          "nombre": "Skylanders Wiki",
+          "url": "https://skylanderswiki.com/wiki/Mount_Cloudbreak"
+        },
+        {
+          "nombre": "DarkSpyro",
+          "url": "https://www.darkspyro.net/swapforce/"
+        }
+      ]
+    }
   },
   {
     "id": "skylanders-trap-team",
@@ -2385,7 +2688,56 @@
         "grado": "bronce",
         "descripcion": "Completa la misión de un villano capturado."
       }
-    ]
+    ],
+    "completo": {
+      "resumen": "Las estrellas del juego, sin contar las expansiones. Cada parte vale lo mismo.",
+      "estrellas": [
+        {
+          "id": "historia",
+          "nombre": "Historia",
+          "texto": "Completa los objetivos del capítulo."
+        },
+        {
+          "id": "desafios",
+          "nombre": "Desafíos",
+          "texto": "Los desafíos que salen en el menú de pausa."
+        },
+        {
+          "id": "colecciones",
+          "nombre": "Colecciones",
+          "corto": "Colección",
+          "texto": "Todo lo que se recoge en el capítulo."
+        },
+        {
+          "id": "desafios-dificiles",
+          "nombre": "Desafíos difíciles",
+          "corto": "Difíciles",
+          "texto": "Se abren al terminar la historia."
+        }
+      ],
+      "partes": [
+        {
+          "id": "arenas",
+          "nombre": "Arenas",
+          "total": 30,
+          "unidad": "estrellas",
+          "texto": "Son seis arenas. Habla con Brock en la Academia."
+        },
+        {
+          "id": "kaos",
+          "nombre": "Modo Kaos",
+          "paso": "kaos",
+          "unidad": "zonas",
+          "texto": "Son las 100 oleadas, que dan 50 estrellas. Sale de lo que marcas en la ruta."
+        }
+      ],
+      "fuentes": [
+        {
+          "nombre": "Prima Games",
+          "url": "https://primagames.com/eguides/skylanders-trap-team-signature-series-strategy-guide/portal-mastery/portal-master-rank"
+        }
+      ]
+    }
   },
   {
     "id": "skylanders-superchargers",
@@ -3162,7 +3514,102 @@
         "grado": "bronce",
         "descripcion": "Completa 10 misiones de Tessa."
       }
-    ]
+    ],
+    "completo": {
+      "resumen": "Los emblemas del juego al máximo, menos el de carreras en línea. Cada parte vale lo mismo.",
+      "partes": [
+        {
+          "id": "niveles",
+          "nombre": "Niveles",
+          "paso": "historia",
+          "unidad": "niveles",
+          "texto": "Sale de lo que marcas en la ruta."
+        },
+        {
+          "id": "cofres",
+          "nombre": "Cofres épicos",
+          "total": 66,
+          "unidad": "cofres",
+          "texto": "Están escondidos por los niveles."
+        },
+        {
+          "id": "carreras",
+          "nombre": "Estrellas de vehículos",
+          "total": 126,
+          "unidad": "estrellas",
+          "texto": "Son 42 de tierra, 42 de mar y 42 de aire."
+        },
+        {
+          "id": "misiones",
+          "nombre": "Estrellas de misiones",
+          "total": 33,
+          "unidad": "estrellas",
+          "texto": "Las misiones se dan en la Academia."
+        },
+        {
+          "id": "gemas",
+          "nombre": "Gemas del alma",
+          "total": 18,
+          "unidad": "gemas",
+          "texto": "Cada una abre el poder especial de un Skylander."
+        },
+        {
+          "id": "cartas",
+          "nombre": "Skystones Overdrive",
+          "total": 15,
+          "unidad": "partidas ganadas",
+          "texto": "Es el juego de cartas."
+        },
+        {
+          "id": "cerraduras",
+          "nombre": "Cerraduras",
+          "total": 15,
+          "unidad": "cerraduras",
+          "texto": "Coge las tres chispas en cada una."
+        },
+        {
+          "id": "reliquias",
+          "nombre": "Reliquias",
+          "total": 150,
+          "unidad": "reliquias",
+          "texto": "Skystones, diarios de Kaos y tesoros legendarios."
+        },
+        {
+          "id": "piezas",
+          "nombre": "Piezas de vehículo",
+          "total": 126,
+          "unidad": "piezas",
+          "texto": "Las modificaciones para los vehículos."
+        },
+        {
+          "id": "sombreros",
+          "nombre": "Sombreros",
+          "total": 266,
+          "unidad": "sombreros",
+          "texto": "El emblema más largo."
+        },
+        {
+          "id": "enemigos",
+          "nombre": "Enemigos",
+          "total": 3750,
+          "unidad": "derrotados",
+          "texto": "Salen solos con el resto."
+        },
+        {
+          "id": "cooperativo",
+          "nombre": "Misiones en cooperativo",
+          "total": 15,
+          "unidad": "misiones",
+          "texto": "Hacen falta dos mandos."
+        }
+      ],
+      "fuentes": [
+        {
+          "nombre": "Prima Games",
+          "url": "https://primagames.com/eguides/skylanders-superchargers-eguide/portal-mastery"
+        }
+      ]
+    }
   },
   {
     "id": "skylanders-imaginators",
@@ -3796,7 +4243,134 @@
         "grado": "bronce",
         "descripcion": "Equipa un arma épica a un Imaginator."
       }
-    ]
+    ],
+    "completo": {
+      "resumen": "Las estrellas de los diez niveles y los santuarios, sin contar las expansiones. Cada parte vale lo mismo.",
+      "pasoEstrellas": "estrellas",
+      "estrellas": [
+        {
+          "id": "historia",
+          "nombre": "Historia",
+          "texto": "Completa los objetivos del nivel."
+        },
+        {
+          "id": "desafios",
+          "nombre": "Desafíos",
+          "texto": "Acaba antes del tiempo, no pierdas ninguna vida, derrota a los enemigos que pide, descubre todas las zonas y supera el gong."
+        },
+        {
+          "id": "colecciones",
+          "nombre": "Colecciones",
+          "corto": "Colección",
+          "texto": "Lo de la tabla."
+        }
+      ],
+      "capitulos": {
+        "cradle-of-creation": [
+          [
+            "Colecciones",
+            "3 cofres, 3 gemas y 1 marco."
+          ],
+          [
+            "Santuario",
+            "El de los Brawler."
+          ]
+        ],
+        "mushroom-river": [
+          [
+            "Colecciones",
+            "3 cofres, 3 gemas, 1 marco y 1 radio trol."
+          ],
+          [
+            "Santuario",
+            "El de los Ninja."
+          ]
+        ],
+        "scholarville": [
+          [
+            "Colecciones",
+            "3 cofres, 3 gemas, 1 marco y 1 radio trol."
+          ],
+          [
+            "Santuarios",
+            "Los de los Sorcerer y los Sentinel."
+          ]
+        ],
+        "shellmont-shores": [
+          [
+            "Colecciones",
+            "3 cofres, 3 gemas, 1 marco y 1 radio trol."
+          ],
+          [
+            "Santuarios",
+            "Los de los Knight y los Bowslinger."
+          ]
+        ],
+        "sky-fortress": [
+          [
+            "Colecciones",
+            "3 cofres, 3 gemas, 1 marco y 1 radio trol."
+          ],
+          [
+            "Santuarios",
+            "Los de los Smasher y los Quickshot."
+          ]
+        ],
+        "fizzland": [
+          [
+            "Colecciones",
+            "3 cofres, 3 gemas, 1 marco y 1 radio trol."
+          ],
+          [
+            "Santuario",
+            "El de los Swashbuckler."
+          ]
+        ],
+        "golden-arcade": [
+          [
+            "Colecciones",
+            "3 cofres, 3 gemas, 1 marco y 1 radio trol."
+          ],
+          [
+            "Santuario",
+            "El de los Bazooker."
+          ]
+        ],
+        "dragon-temple": [
+          [
+            "Colecciones",
+            "3 cofres, 2 gemas, 1 marco y 1 radio trol."
+          ]
+        ],
+        "abandoned-amusement-park": [
+          [
+            "Colecciones",
+            "3 cofres, 2 gemas, 1 marco y 1 radio trol."
+          ]
+        ],
+        "the-lair-of-kaos": [
+          [
+            "Colecciones",
+            "3 cofres, 2 gemas, 1 marco y 1 radio trol."
+          ]
+        ]
+      },
+      "partes": [
+        {
+          "id": "santuarios",
+          "nombre": "Santuarios",
+          "total": 10,
+          "unidad": "santuarios",
+          "texto": "Hay uno por cada clase. Lleva un Sensei de esa clase y desbloquea ahí su ataque especial."
+        }
+      ],
+      "fuentes": [
+        {
+          "nombre": "DarkSpyro",
+          "url": "https://www.darkspyro.net/imaginators/walkthrough/"
+        }
+      ]
+    }
   },
   {
     "id": "red-dead-redemption-2",
