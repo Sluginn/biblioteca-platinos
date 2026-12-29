@@ -411,7 +411,8 @@ input[type="color"] { padding: 4px; }
   #nombre { justify-content: center; height: 130px; }
   #porcentaje { display: block; align-self: end; margin: 0 0 18px; font-size: 17px; }
   #porcentaje span { display: block; margin-top: 4px; }
-  #personaje { --alto: 215px; }
+  /* Aquí va encima de la biblioteca, no a su lado: si acompañara al bajar, la taparía. */
+  #personaje { position: static; --alto: 215px; }
   #personaje figcaption { margin-top: 0; padding: 4px 10px; font-size: 13px; background: none; }
   #personaje figcaption strong { font-size: 18px; }
   #trofeos ul { justify-content: space-between; gap: 8px; }
